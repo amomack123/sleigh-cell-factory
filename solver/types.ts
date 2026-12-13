@@ -84,7 +84,7 @@ export interface Tool {
   tcp: PoseSpec;
   /** Capsule radius of the gun body, m. */
   radius_m: number;
-  /** The gun capsule stops this far short of the TCP (the throat around the sheet flange is not collision-checked). */
+  /** The gun capsule surface stops this far short of the TCP (the throat around the sheet flange is not collision-checked). */
   throat_m: number;
   /** Servo gun close time; overlaps the approach move. */
   close_s: number;

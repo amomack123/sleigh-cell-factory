@@ -162,7 +162,7 @@ describe("placed robot with base pose and gun TCP", () => {
     expect(caps.map((c) => c.name)).toEqual(["base", "upper_arm", "forearm", "gun"]);
     expect(dist(caps[1].a, caps[1].b)).toBeCloseTo(K.c2_m, 9);
     expect(dist(caps[2].a, caps[2].b)).toBeCloseTo(Math.hypot(K.a2_m, K.c3_m), 9);
-    expect(dist(caps[3].b, fk(rob, q).tip.p)).toBeLessThan(1e-12);
+    expect(dist(caps[3].b, fk(rob, q).tip.p)).toBeCloseTo(inst.tool.throat_m + caps[3].r, 12);
     expect(dist(caps[0].a, matVec(I3(), poseFromSpec(inst.base).p))).toBe(0);
   });
 });

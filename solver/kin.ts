@@ -6,7 +6,7 @@
 
 import {
   add, col, compose, cross, dist, fromCols, invert, matMul, matVec, normalize, poseFromSpec,
-  rotAngle, rotAxis, scale, wrapPi,
+  rotAngle, rotAxis, scale, sub, wrapPi,
 } from "./math";
 import type { Mat3, OpwParams, Pose, RobotInstance, RobotModel, Vec3 } from "./types";
 
@@ -213,13 +213,18 @@ export interface Capsule { name: string; a: Vec3; b: Vec3; r: number }
 
 /** Collision capsules: base column, upper arm, forearm, gun. Radii from the robot library/tool. */
 export function capsules(r: PlacedRobot, q: Q): Capsule[] {
-  const j = fk(r, q).joints;
+  const f = fk(r, q);
+  const j = f.joints;
   const rad = r.model.link_radii_m;
+  // the gun capsule's surface stops `throat_m` back from the TCP along the approach axis: the throat
+  // that straddles the sheet flange is not collision-checked (labelled simplification)
+  const gunR = Math.max(rad.wrist, r.inst.tool.radius_m);
+  const gunEnd = sub(f.tip.p, scale(col(f.tip.R, 2), r.inst.tool.throat_m + gunR));
   return [
     { name: "base", a: j[0], b: j[1], r: rad.base },
     { name: "upper_arm", a: j[1], b: j[2], r: rad.upper_arm },
     { name: "forearm", a: j[2], b: j[3], r: rad.forearm },
-    { name: "gun", a: j[3], b: j[5], r: Math.max(rad.wrist, r.inst.tool.radius_m) },
+    { name: "gun", a: j[3], b: gunEnd, r: gunR },
   ];
 }
 
