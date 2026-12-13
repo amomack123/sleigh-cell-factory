@@ -26,3 +26,13 @@ export const HMI = {
   steel: "#8d959e",
   electrode: "#cfd4d9",
 } as const;
+
+/**
+ * Non-weld motion is drawn hollow and hatched so it never reads as a weld, whatever the robot's
+ * tone (a light-grey robot's welds sit next to grey travel otherwise). Use as a CSS `background`
+ * plus `boxShadow`.
+ */
+export const FILL = {
+  travel: { background: "repeating-linear-gradient(135deg, #5d6670 0 1px, transparent 1px 4px)", boxShadow: "inset 0 0 0 1px #4a525c" },
+  home: { background: "repeating-linear-gradient(135deg, #3d434b 0 1px, transparent 1px 4px)", boxShadow: "inset 0 0 0 1px #343a42" },
+} as const;

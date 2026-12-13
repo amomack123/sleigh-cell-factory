@@ -118,7 +118,7 @@ export default function Page() {
         </div>
       )}
       <div className="flex min-h-0 flex-1 flex-col lg:flex-row">
-        <div className="relative h-[58svh] min-h-[320px] min-w-0 flex-1 lg:h-auto">
+        <div className="relative h-[58svh] min-h-[320px] min-w-0 flex-none lg:h-auto lg:flex-1">
           <CellScene model={model} toggles={toggles} onSelectSpot={handleSelectSpot} />
           <div className="absolute left-3 top-3 z-10 flex flex-wrap gap-x-3 gap-y-1 border border-rule bg-panel/90 px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-wider text-ink-2">
             {(

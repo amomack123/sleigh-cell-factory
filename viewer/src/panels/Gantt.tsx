@@ -7,7 +7,7 @@ import type { SimRobot, SimSegment, SimulationModel } from "@/data/adapt";
 import { useClock } from "@/sim/clock";
 import { useClockFrame } from "./useClockFrame";
 import { GANTT_LABEL_W } from "./ganttLayout";
-import { HMI, robotTone } from "./theme";
+import { FILL, HMI, robotTone } from "./theme";
 
 const OP_STYLE: Record<SimSegment["op"], { bg: string; label: string }> = {
   weld: { bg: "", label: "weld" }, // filled with the robot colour
@@ -73,12 +73,12 @@ export function Gantt({
               {r.segments.map((s, i) => {
                 const left = (s.t_start_s / duration) * 100;
                 const width = Math.max(((s.t_end_s - s.t_start_s) / duration) * 100, 0.15);
-                const bg = s.op === "weld" ? robotTone(r.color) : OP_STYLE[s.op].bg;
+                const fill = s.op === "travel" ? FILL.travel : s.op === "home" ? FILL.home : { background: s.op === "weld" ? robotTone(r.color) : OP_STYLE[s.op].bg };
                 return (
                   <button
                     key={i}
                     className="absolute top-1.5 h-5 cursor-pointer hover:outline hover:outline-1 hover:outline-ink"
-                    style={{ left: `${left}%`, width: `${width}%`, background: bg }}
+                    style={{ left: `${left}%`, width: `${width}%`, ...fill }}
                     onClick={() => {
                       useClock.getState().seek(s.t_start_s);
                       if (s.spot) onSelectSpot(s.spot);
@@ -111,9 +111,9 @@ export function Gantt({
       )}
       <div className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 font-mono text-[9.5px] text-ink-3" style={{ paddingLeft: GANTT_LABEL_W }}>
         <span><span className="mr-1 inline-block h-2 w-2 align-[-1px]" style={{ background: HMI.steel }} />weld (robot tone)</span>
-        <span><span className="mr-1 inline-block h-2 w-2 align-[-1px]" style={{ background: HMI.travel }} />travel</span>
+        <span><span className="mr-1 inline-block h-2 w-3 align-[-1px]" style={FILL.travel} />travel</span>
         <span><span className="mr-1 inline-block h-2 w-2 align-[-1px]" style={{ background: HMI.amber }} />wait</span>
-        <span><span className="mr-1 inline-block h-2 w-2 align-[-1px]" style={{ background: HMI.home }} />home move</span>
+        <span><span className="mr-1 inline-block h-2 w-3 align-[-1px]" style={FILL.home} />home move</span>
         {derived && <span className="italic">segments derived from waypoints by the viewer</span>}
       </div>
     </div>

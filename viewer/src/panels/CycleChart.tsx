@@ -4,7 +4,7 @@
 // (takt minus transfer) and the takt itself, with the contract section 6 labels plus
 // model_note and timing_calibration printed underneath.
 import type { SimulationModel } from "@/data/adapt";
-import { HMI, robotTone } from "./theme";
+import { FILL, HMI, robotTone } from "./theme";
 
 const LABELS = [
   "The body and fixtures are boxes, not the real mesh.",
@@ -36,7 +36,7 @@ export function CycleChart({ model }: { model: SimulationModel }) {
               </span>
               <div className={`relative h-3.5 flex-1 bg-well ${over ? "outline outline-1 outline-fail" : ""}`}>
                 <div className="absolute inset-y-0 left-0 flex" style={{ width: pct(res.cycle_s) }}>
-                  <div style={{ width: `${(res.travel_s / res.cycle_s) * 100}%`, background: HMI.travel }} />
+                  <div style={{ width: `${(res.travel_s / res.cycle_s) * 100}%`, ...FILL.travel }} />
                   <div style={{ width: `${(res.weld_s / res.cycle_s) * 100}%`, background: robotTone(r.color) }} />
                   <div style={{ width: `${(res.wait_s / res.cycle_s) * 100}%`, background: HMI.amber }} />
                 </div>
@@ -53,7 +53,7 @@ export function CycleChart({ model }: { model: SimulationModel }) {
         })}
       </div>
       <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 font-mono text-[9.5px] text-ink-3">
-        <span><span className="mr-1 inline-block h-2 w-2 align-[-1px]" style={{ background: HMI.travel }} />travel</span>
+        <span><span className="mr-1 inline-block h-2 w-3 align-[-1px]" style={FILL.travel} />travel</span>
         <span><span className="mr-1 inline-block h-2 w-2 align-[-1px]" style={{ background: HMI.steel }} />weld</span>
         <span><span className="mr-1 inline-block h-2 w-2 align-[-1px]" style={{ background: HMI.amber }} />wait</span>
         {available !== undefined && (
