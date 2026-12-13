@@ -132,8 +132,8 @@ export function transfer(
   const pts: Q[] = [a.q];
   let fallback = false;
   if (!sameSeam && opt.retract_m > 0) {
-    if (a.sp) { const ra = retractQ(r, a.sp, opt.retract_m); if (ra) pts.push(ra); else fallback = true; }
-    if (b.sp) { const rb = retractQ(r, b.sp, opt.retract_m); if (rb) pts.push(rb); else fallback = true; }
+    if (a.sp) { const ra = retractCached(r, a.sp, opt.retract_m); if (ra) pts.push(ra); else fallback = true; }
+    if (b.sp) { const rb = retractCached(r, b.sp, opt.retract_m); if (rb) pts.push(rb); else fallback = true; }
   }
   pts.push(b.q);
   const legs: Leg[] = [];
@@ -177,8 +177,29 @@ export function dwell(spot: Spot, cell: Cell, open_s: number): Dwell {
   };
 }
 
-/** Servo gun closes during the approach; only the part that does not fit in the approach adds time. */
-export const closeExtra = (close_s: number, approach_s: number) => Math.max(0, close_s - approach_s);
+/**
+ * Servo gun closes while the robot approaches and settles; only the part that does not fit in
+ * (approach motion + settle) adds time. Settle and close are therefore never both counted in full.
+ */
+export const closeExtra = (close_s: number, approach_s: number, settle_s = 0) => Math.max(0, close_s - approach_s - settle_s);
+
+/**
+ * Time from leaving the previous pose to the gun opening at this spot. Each component counted once:
+ *   motion (all legs) + settle + close not hidden by approach+settle + squeeze/weld/hold + open.
+ */
+export function arrivalCost(t: Transfer, d: Dwell | null, close_s: number, settle_s: number): number {
+  if (!d) return t.T_s; // returning home: motion only
+  return t.T_s + closeExtra(close_s, t.approach_s, settle_s) + d.dwell_s;
+}
+
+// retract poses depend only on (robot, spot pose): cache them
+const retractCache = new WeakMap<SpotPose, Map<number, Q | null>>();
+function retractCached(r: PlacedRobot, sp: SpotPose, h: number): Q | null {
+  let m = retractCache.get(sp);
+  if (!m) { m = new Map(); retractCache.set(sp, m); }
+  if (!m.has(h)) m.set(h, retractQ(r, sp, h));
+  return m.get(h)!;
+}
 
 // ---------------------------------------------------------------- calibration
 

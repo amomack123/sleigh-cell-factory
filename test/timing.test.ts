@@ -5,7 +5,7 @@ import { fk, placeRobot, withinLimits } from "../solver/kin";
 import { dist, rng } from "../solver/math";
 import { reachOne } from "../solver/reach";
 import {
-  amax, benchmarkMotion, benchmarkSeam, calibrateSettle, closeExtra, dwell, FANUC_BENCHMARK, jointTime,
+  amax, arrivalCost, benchmarkMotion, benchmarkSeam, calibrateSettle, closeExtra, dwell, FANUC_BENCHMARK, jointTime,
   sampleMove, syncMove, timingOf, transfer, travelOptions, type SpotPose,
 } from "../solver/timing";
 import type { Cell, RobotInstance, Spot } from "../solver/types";
@@ -130,8 +130,19 @@ describe("weld dwell", () => {
     expect(d.dwell_s).toBeCloseTo(25 / 60 + 0.1, 12);
     expect(dwell({ ...s, weld_schedule: { weld_cycles: 14 } }, cell, 0).source).toBe("mixed");
   });
-  it("gun close overlaps the approach move", () => {
+  it("gun close overlaps approach and settle: never double-counted with settle", () => {
     expect(closeExtra(0.15, 0.4)).toBe(0);
     expect(closeExtra(0.15, 0.1)).toBeCloseTo(0.05, 12);
+    expect(closeExtra(0.15, 0.1, 0.2953)).toBe(0); // settle alone covers the close
+    expect(closeExtra(0.5, 0.1, 0.3)).toBeCloseTo(0.1, 12);
+  });
+
+  it("arrival cost counts each component exactly once", () => {
+    const s: Spot = { id: "S", p_m: [0, 0, 0], n: [0, 0, 1], sheet_stack: stack(1, 1) };
+    const d = dwell(s, cell, 0.1);
+    const t = { legs: [], T_s: 0.12 + 0.2953, approach_s: 0.12, retracted: false, retractFallback: false };
+    // motion 0.12 + settle 0.2953 + close hidden (0.15 < 0.12 + 0.2953) + 18 cycles @60 Hz + open 0.1
+    expect(arrivalCost(t, d, 0.15, 0.2953)).toBeCloseTo(0.12 + 0.2953 + 0 + 0.3 + 0.1, 12);
+    expect(arrivalCost(t, null, 0.15, 0.2953)).toBeCloseTo(0.4153, 12);
   });
 });
