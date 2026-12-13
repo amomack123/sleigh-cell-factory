@@ -122,6 +122,11 @@ export interface Cell {
    * has one). A standard cell-design rule that keeps robots on opposite sides out of each other's way.
    */
   sectors?: Record<string, { min_m: Vec3; max_m: Vec3 }>;
+  /**
+   * Plant's accepted tilt of the gun axis off the surface normal, deg. Used by the fix proposals
+   * (approach-tolerance lever); the base plan always welds on the normal. Absent: 10 (assumption).
+   */
+  approach_tolerance_deg?: number;
   /** Discretize shared zones into cubes of this size (m). Used when `zones` is absent. Default 0.5. */
   zone_grid_m?: number;
   /** Retract / approach distance along the spot normal between seams, m. Default 0.05. */
