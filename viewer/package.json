@@ -7,10 +7,12 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "predev": "node scripts/sync-data.mjs",
-    "prebuild": "node scripts/sync-data.mjs",
+    "predev": "node scripts/sync-data.mjs && node scripts/sync-solver.mjs",
+    "prebuild": "node scripts/sync-data.mjs && node scripts/sync-solver.mjs",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "pretest": "node scripts/sync-solver.mjs",
+    "pretypecheck": "node scripts/sync-solver.mjs"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",
