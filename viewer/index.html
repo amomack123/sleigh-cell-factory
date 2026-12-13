@@ -1,4 +1,5 @@
-<title>Station reach viewer</title>
+<meta charset="utf-8">
+<title>Station cycle viewer</title>
 <meta name="claude:search" content="A 3D viewer of a four-robot spot-welding station over a car underbody, showing which weld spots each robot can reach. Click a spot to pose every robot that reaches it and read its gun angle, clearance and joint values; unreachable spots show why. Below, a seam-by-robot coverage table and the list of failures. Like a robot reachability study or offline-programming cell view.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -63,6 +64,44 @@ tbody tr{cursor:pointer}
 .fail{border-left:3px solid var(--coral);padding:8px 0 8px 14px;margin-bottom:10px;font-size:14px}
 .fail b{font-variant-numeric:tabular-nums}
 .note{font-size:13px;color:var(--mute);margin-top:18px;max-width:80ch}
+/* cycle plan */
+.sceneCol{display:flex;flex-direction:column;gap:8px}
+.transport{display:flex;align-items:center;gap:10px;background:var(--g2);border-radius:6px;padding:8px 12px;color:#fff;font-size:14px}
+.transport[hidden]{display:none}
+.transport button{font:600 14px Inter,sans-serif;background:var(--lime);color:var(--g);border:0;border-radius:999px;min-width:44px;min-height:36px;padding:0 14px;cursor:pointer}
+.transport button:focus-visible,.transport input:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+.transport{flex-wrap:wrap}.transport input[type=range]{flex:1 1 140px;accent-color:var(--lime);min-height:28px}
+.transport .t{font-variant-numeric:tabular-nums;white-space:nowrap;color:#cfe3dc}
+.transport .sp{display:flex;gap:4px}
+.transport .sp button{background:transparent;color:#cfe3dc;border:1px solid #4f8c80;min-width:0;padding:0 8px;font-weight:500}
+.transport .sp button[aria-pressed=true]{background:var(--lime);color:var(--g);border-color:var(--lime)}
+.pfigs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin-bottom:24px}
+.pfigs>div{padding:12px 14px;border-right:1px solid var(--rule)}.pfigs>div:last-child{border-right:0}
+.pfigs b{display:block;font:700 clamp(22px,2.6vw,30px)/1.1 "Inter Tight",sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pfigs span{font-size:13px;color:var(--mute)}
+.pfigs .ok b{color:light-dark(#00745f,#8be0c4)}.pfigs .bad b{color:var(--coral)}
+.gantt{position:relative;user-select:none;-webkit-user-select:none;touch-action:pan-y}
+.grow{display:grid;grid-template-columns:44px minmax(0,1fr) 64px;align-items:center;gap:8px;height:34px}
+.grow .lab{font-weight:600;font-size:14px;display:flex;align-items:center}
+.grow .cy{font-size:13px;text-align:right;font-variant-numeric:tabular-nums;color:var(--mute)}
+.gtrack{position:relative;height:22px;background:light-dark(#eef3f1,#14221f);border-radius:3px;cursor:pointer}
+.gtrack i{position:absolute;top:0;bottom:0}
+.gseg-m{background:light-dark(#9cc3b9,#3f6f65)}
+.gseg-s{background:var(--g);box-shadow:inset 0 0 0 1px light-dark(#00463c,#2ea88f)}
+:root{--weld:light-dark(#00463c,#2ea88f)}.gseg-s{background:var(--weld)}
+.gseg-h{background:repeating-linear-gradient(135deg,var(--coral) 0 3px,transparent 3px 6px)}
+.gaxis{position:relative;height:20px;margin-left:52px;margin-right:72px;font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
+.gaxis span{position:absolute;transform:translateX(-50%)}
+.gover{position:absolute;top:0;bottom:20px;left:52px;right:72px;pointer-events:none}
+.gline{position:absolute;top:0;bottom:0;width:0;border-left:2px dashed var(--coral)}
+.gline em{position:absolute;top:-18px;left:4px;font:600 12px Inter,sans-serif;font-style:normal;color:var(--coral);white-space:nowrap}
+.ghead{position:absolute;top:0;bottom:0;width:2px;background:var(--ink);margin-left:-1px}
+.gleg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin:4px 0 22px}
+.gleg i{display:inline-block;width:18px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+tr.kept td{background:color-mix(in srgb,var(--lime) 55%,transparent)}
+.plist{font-size:14px;margin:0;padding:0;list-style:none}
+.plist li{border-left:3px solid var(--amber);padding:6px 0 6px 12px;margin-bottom:8px}
+.plist li.w{border-color:var(--coral)}
 @media(max-width:900px){.head,.stage,.cols{grid-template-columns:minmax(0,1fr)}.scene{height:56svh}}
 @media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.cov span{min-width:28px;padding:0 6px}}
 </style>
@@ -77,11 +116,41 @@ tbody tr{cursor:pointer}
       <div class="figs" id="figs"></div>
     </div>
     <div class="stage">
-      <div class="scene" id="scene">
-        <div class="legend" id="legend"></div>
-        <div class="hint">Drag to orbit · scroll to zoom · click a spot</div>
+      <div class="sceneCol">
+        <div class="scene" id="scene">
+          <div class="legend" id="legend"></div>
+          <div class="hint">Drag to orbit · scroll to zoom · click a spot</div>
+        </div>
+        <div class="transport" id="transport" hidden>
+          <button id="play" aria-label="Play cycle">Play</button>
+          <input type="range" id="scrub" min="0" max="1" step="0.01" value="0" aria-label="Cycle time">
+          <span class="t" id="tread">0.0 s</span>
+          <span class="sp" id="speeds"></span>
+        </div>
       </div>
       <aside class="panel" id="panel" aria-live="polite"></aside>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="planband" hidden>
+  <div class="wrap">
+    <h2 class="sec">Cycle plan</h2>
+    <p class="lede" id="planlede"></p>
+    <div class="pfigs" id="pfigs"></div>
+    <div class="gantt" id="gantt"></div>
+    <div class="gleg"><span><i class="gseg-m"></i>Move</span><span><i class="gseg-s"></i>Weld</span><span><i class="gseg-h"></i>Wait for another robot</span><span><i style="border-left:2px dashed var(--coral);width:0;height:12px;border-radius:0"></i>Available time (takt minus transfer)</span></div>
+    <div class="cols">
+      <div>
+        <h2 class="sec" style="font-size:22px">Rebalancing log</h2>
+        <p class="lede">Each move the solver tried after the allocation MILP, in order. Highlighted rows were kept because they shortened the makespan.</p>
+        <div class="scroll"><table id="moves"></table></div>
+      </div>
+      <div>
+        <h2 class="sec" style="font-size:22px">Interlocks and warnings</h2>
+        <p class="lede">Times one robot held for another in a shared zone, then solver warnings.</p>
+        <ul class="plist" id="ilocks"></ul>
+      </div>
     </div>
   </div>
 </section>
@@ -115,6 +184,8 @@ const covCol = (n) => n === 0 ? "#ff6f59" : n === 1 ? "#ffc94a" : "#e6f5c8";
 fetch("data.json").then((r) => r.json()).then(start).catch((e) => { $("sub").textContent = "Could not load data.json: " + e.message; });
 
 function start(D) {
+  const PL = D.plan && D.plan.robots ? D.plan : null;
+  let planMode = false, pause = () => {};
   const spots = D.spots, nUn = spots.filter((s) => !s.reach.length).length, nOne = spots.filter((s) => s.reach.length === 1).length;
   $("sub").textContent = `${D.robots.length} × ${D.robot_model} over a sedan underbody. Every arm pose below is the solver's chosen IK solution, verified against joint limits and a ${D.margin_mm} mm clearance margin.`;
   $("figs").innerHTML = [
@@ -159,6 +230,13 @@ function start(D) {
     const m = new THREE.Mesh(spotGeo, new THREE.MeshBasicMaterial({ color: covCol(s.reach.length) }));
     m.position.set(...s.p); m.userData.spot = s; scene.add(m); return m;
   });
+  let colorByRobot = false;
+  function recolor() {
+    spotMeshes.forEach((m) => { const s = m.userData.spot, a = PL && PL.assign[s.id];
+      m.material.color.set(colorByRobot ? (a ? ROBOT_COL[a] : "#ff6f59") : covCol(s.reach.length)); });
+    $("legend").innerHTML = (colorByRobot ? [["#ff6f59","unassigned"]] : [["#ff6f59","unreachable"],["#ffc94a","1 robot"],["#e6f5c8","2+ robots"]]).map(([c,l]) => `<span><i style="background:${c}"></i>${l}</span>`).join("")
+      + D.robots.map((r) => `<span><i style="background:${ROBOT_COL[r.id]}"></i>${esc(r.id)}${colorByRobot ? ` (${PL.robots.find((x) => x.id === r.id)?.spots.length ?? 0})` : ""}</span>`).join("");
+  }
   const ring = new THREE.Mesh(new THREE.TorusGeometry(0.045, 0.008, 8, 32), new THREE.MeshBasicMaterial({ color: "#ffffff" }));
   ring.visible = false; scene.add(ring);
 
@@ -195,6 +273,7 @@ function start(D) {
   // ------------------------------------------------------------ selection
   let sel = null;
   function select(s) {
+    if (s && PL) { pause(); planMode = false; Object.values(window.__halos || {}).forEach((h) => (h.visible = false)); }
     sel = s; homeAll();
     ring.visible = !!s;
     if (s) { ring.position.set(...s.p); ring.lookAt(s.p[0] + s.n[0], s.p[1] + s.n[1], s.p[2] + s.n[2]); s.reach.forEach((r) => pose(r.robot, r.joints)); }
@@ -202,8 +281,11 @@ function start(D) {
   }
   function renderPanel() {
     const P = $("panel");
-    const toggles = `<div class="toggles"><label><input type="checkbox" id="tz" ${zoneGroup.visible ? "checked" : ""}> Shared zones</label></div>`;
-    if (!sel) {
+    const toggles = `<div class="toggles"><label><input type="checkbox" id="tz" ${zoneGroup.visible ? "checked" : ""}> Shared zones</label>${PL ? `<label><input type="checkbox" id="tc" ${colorByRobot ? "checked" : ""}> Colour spots by assigned robot</label>` : ""}</div>`;
+    if (!sel && planMode) {
+      P.innerHTML = `<h2>Cycle playback</h2><p class="meta">Each robot follows its planned visit order. A ring in the robot's colour marks the spot it is welding. Click any spot to leave playback and see its reach.</p>` +
+        PL.robots.map((r) => `<div class="rob"><b><span class="dot" style="background:${ROBOT_COL[r.id]}"></span>${esc(r.id)}</b> · ${r.spots.length} spots · cycle ${Number(r.cycle_s).toFixed(1)} s<div class="q">move ${Number(r.travel_s).toFixed(1)} s · weld ${Number(r.weld_s).toFixed(1)} s · wait ${Number(r.wait_s).toFixed(1)} s</div></div>`).join("") + toggles;
+    } else if (!sel) {
       P.innerHTML = `<h2>No spot selected</h2><p class="meta">All robots are at home. Click a spot in the scene or a seam in the table. The seed selection shows a spot only one robot can reach.</p>${toggles}`;
     } else {
       const s = sel;
@@ -218,6 +300,7 @@ function start(D) {
       $("clr").onclick = () => select(null);
     }
     $("tz").onchange = (e) => { zoneGroup.visible = e.target.checked; };
+    if (PL) $("tc").onchange = (e) => { colorByRobot = e.target.checked; recolor(); };
   }
 
   // seam table
@@ -255,6 +338,83 @@ function start(D) {
   (function loop() { ctl.update(); renderer.render(scene, cam); requestAnimationFrame(loop); })();
 
   select(spots.find((s) => s.reach.length === 1) || spots[0]);
+  if (PL) initPlan();
+
+  // ------------------------------------------------------------ cycle plan
+  function initPlan() {
+    const P = PL, byId = Object.fromEntries(spots.map((s) => [s.id, s]));
+    const f1 = (x) => Number(x).toFixed(1), f2 = (x) => Number(x).toFixed(2);
+    const span = Math.max(P.makespan_s, P.available_s) * 1.04, pct = (t) => (100 * t / span) + "%";
+    $("planband").hidden = false; $("transport").hidden = false;
+    colorByRobot = true; recolor(); renderPanel();
+
+    // figures
+    const meets = !P.infeasible && P.makespan_s <= P.available_s, nf = P.checks.failing.length;
+    $("pfigs").innerHTML = [
+      [f1(P.makespan_s) + " s", `makespan vs ${f1(P.available_s)} s available`, meets ? "ok" : "bad"],
+      [meets ? "Meets takt" : "Misses takt", meets ? `${f1(P.available_s - P.makespan_s)} s spare in a ${P.takt_s} s takt` : `${f1(P.makespan_s - P.available_s)} s over`, meets ? "ok" : "bad"],
+      [f1(P.lower_bound_s) + " s", "lower bound (no plan can beat this)", ""],
+      [`${nf} of ${P.checks.total}`, "checks failing", nf ? "bad" : "ok"],
+      [P.ms + " ms", `full solve · MILP ${P.milp}`, ""],
+    ].map(([v, l, c]) => `<div class="${c}"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("");
+    $("planlede").textContent = `${Object.keys(P.assign).length} spots assigned across ${P.robots.length} robots. Press play to watch the cycle, or drag the scrubber. Click a bar in the chart to jump to that moment.`;
+
+    // gantt
+    const step = span > 40 ? 10 : 5, ticks = [];
+    for (let t = 0; t <= span; t += step) ticks.push(t);
+    const kindName = { m: "Move to", s: "Weld", h: "Wait for" };
+    $("gantt").innerHTML = P.robots.map((r) => `<div class="grow"><span class="lab"><span class="dot" style="background:${ROBOT_COL[r.id]}"></span>${esc(r.id)}</span><div class="gtrack" data-r="${esc(r.id)}">` +
+      r.segs.map(([k, t0, t1, at]) => `<i class="gseg-${esc(k)}" style="left:${pct(t0)};width:max(1px,${pct(t1 - t0)})" title="${esc(kindName[k] || k)} ${esc(at ?? "")} · ${f2(t0)}–${f2(t1)} s"></i>`).join("") +
+      `</div><span class="cy">${f1(r.cycle_s)} s</span></div>`).join("") +
+      `<div class="gaxis">${ticks.map((t) => `<span style="left:${pct(t)}">${t}</span>`).join("")}<span style="left:100%;transform:translateX(4px)">s</span></div>` +
+      `<div class="gover"><div class="gline" style="left:${pct(P.available_s)}"><em>${f1(P.available_s)} s</em></div><div class="ghead" id="ghead"></div></div>`;
+    $("gantt").querySelectorAll(".gtrack").forEach((tr) => {
+      const seekAt = (e) => { const b = tr.getBoundingClientRect(); seek(Math.max(0, Math.min(1, (e.clientX - b.left) / b.width)) * span); };
+      tr.addEventListener("pointerdown", (e) => { pause(); seekAt(e); tr.setPointerCapture(e.pointerId); tr.onpointermove = seekAt; });
+      tr.addEventListener("pointerup", () => { tr.onpointermove = null; });
+    });
+
+    // tables
+    $("moves").innerHTML = `<thead><tr><th>#</th><th>Move</th><th>From → to</th><th class="n">Before</th><th class="n">After</th><th>Result</th></tr></thead><tbody>` +
+      (P.moves.length ? P.moves.map((m, i) => `<tr class="${m.kept ? "kept" : ""}" style="cursor:default"><td class="n">${i + 1}</td><td><b>${esc(m.spot)}</b></td><td>${m.spot.startsWith("(") ? "" : `${esc(m.from)} → ${esc(m.to)}`}</td><td class="n">${f2(m.makespan_before_s)} s</td><td class="n">${f2(m.makespan_after_s)} s</td><td>${m.kept ? "<b>Kept</b>" : "Rejected"}</td></tr>`).join("")
+        : `<tr><td colspan="6">No moves tried.</td></tr>`) + "</tbody>";
+    $("ilocks").innerHTML = P.interlocks.map((x) => `<li><b>${esc(x.robot)}</b> held ${f1(x.wait_s)} s after ${esc(x.after)} for ${esc(x.by)}, at ${f1(x.t_s)} s</li>`).join("")
+      + (P.interlocks.length ? "" : "<li>No interlock waits.</li>")
+      + P.warnings.map((w) => `<li class="w">${esc(w)}</li>`).join("");
+
+    // playback
+    const halos = {};
+    P.robots.forEach((r) => { const h = new THREE.Mesh(new THREE.TorusGeometry(0.05, 0.009, 8, 32), new THREE.MeshBasicMaterial({ color: ROBOT_COL[r.id] })); h.visible = false; scene.add(h); halos[r.id] = h; });
+    window.__halos = halos;
+    const end = P.makespan_s, scrub = $("scrub");
+    scrub.max = end; scrub.step = P.dt / 2;
+    let t = 0, playing = false, speed = 1, last = 0;
+    function frameAt(r, t) {
+      const N = r.track.length, x = Math.max(0, Math.min(N - 1, t / P.dt)), i = Math.min(N - 2, Math.floor(x)), u = Math.min(1, x - i);
+      const a = r.track[i], b = r.track[i + 1] || a, J = [];
+      for (let k = 0; k < 6; k++) J.push([0, 1, 2].map((c) => a[k * 3 + c] + (b[k * 3 + c] - a[k * 3 + c]) * u));
+      return J;
+    }
+    function seek(nt) {
+      t = Math.max(0, Math.min(end, nt));
+      if (!planMode) { planMode = true; sel = null; ring.visible = false; renderPanel(); markRow(); }
+      P.robots.forEach((r) => {
+        pose(r.id, frameAt(r, t));
+        const sg = r.segs.find((g) => g[0] === "s" && t >= g[1] && t < g[2]), s = sg && byId[sg[3]], h = halos[r.id];
+        h.visible = !!s; if (s) { h.position.set(...s.p); h.lookAt(s.p[0] + s.n[0], s.p[1] + s.n[1], s.p[2] + s.n[2]); }
+      });
+      scrub.value = t; $("tread").textContent = `${f1(t)} / ${f1(end)} s`;
+      $("ghead").style.left = pct(t);
+    }
+    pause = () => { playing = false; $("play").textContent = "Play"; $("play").setAttribute("aria-label", "Play cycle"); };
+    const play = () => { if (t >= end - 1e-6) seek(0); playing = true; last = performance.now(); $("play").textContent = "Pause"; $("play").setAttribute("aria-label", "Pause cycle"); requestAnimationFrame(tick); };
+    function tick(now) { if (!playing) return; const dtw = (now - last) / 1000; last = now; seek(t + dtw * speed); if (t >= end) { pause(); return; } requestAnimationFrame(tick); }
+    $("play").onclick = () => (playing ? pause() : play());
+    scrub.oninput = () => { pause(); seek(Number(scrub.value)); };
+    $("speeds").innerHTML = [0.5, 1, 2, 4].map((v) => `<button data-v="${v}" aria-pressed="${v === 1}">${v}×</button>`).join("");
+    $("speeds").querySelectorAll("button").forEach((b) => b.onclick = () => { speed = Number(b.dataset.v); $("speeds").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b)); });
+    seek(0);
+  }
 }
 }
 </script>
