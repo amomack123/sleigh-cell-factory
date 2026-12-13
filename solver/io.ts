@@ -99,10 +99,12 @@ export function loadCell(raw: unknown, file = "cell"): Loaded<Cell> {
       else {
         needVec3(r.tool.tcp, "p_m", `${where}.tool.tcp`, problems);
         needVec3(r.tool.tcp, "rpy_rad", `${where}.tool.tcp`, problems);
-        needNum(r.tool, "radius_m", `${where}.tool`, problems, 0);
+        for (const key of ["radius_m", "throat_m", "close_s", "open_s"]) needNum(r.tool, key, `${where}.tool`, problems, 0);
       }
     });
   }
+  if (raw.mains_hz !== undefined && raw.mains_hz !== 50 && raw.mains_hz !== 60) problems.push("mains_hz must be 50 or 60");
+  if (raw.retract_m !== undefined) needNum(raw, "retract_m", "cell", problems, 0);
   if (raw.fixtures !== undefined) checkBoxes(raw.fixtures, "fixtures", problems);
   if (raw.zones !== undefined) {
     if (!Array.isArray(raw.zones)) problems.push("zones must be an array");

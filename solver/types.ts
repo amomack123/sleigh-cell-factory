@@ -84,8 +84,14 @@ export interface Tool {
   tcp: PoseSpec;
   /** Capsule radius of the gun body, m. */
   radius_m: number;
-  close_s?: number;
-  open_s?: number;
+  /** The gun capsule stops this far short of the TCP (the throat around the sheet flange is not collision-checked). */
+  throat_m: number;
+  /** Servo gun close time; overlaps the approach move. */
+  close_s: number;
+  /** Gun open time after hold; adds to dwell. */
+  open_s: number;
+  /** Free-text provenance, e.g. "ASSUMPTION: generic servo C-gun". */
+  source?: string;
 }
 
 export interface RobotInstance {
@@ -98,16 +104,6 @@ export interface RobotInstance {
 
 export interface Zone { id: string; box: Box }
 
-/** Regression-only: bypass geometry with fixed numbers. */
-export interface Overrides {
-  /** travel_override_s[robot][from][to], keys are spot ids or "HOME". */
-  travel_override_s?: Record<string, Record<string, Record<string, number>>>;
-  /** Fixed occupancy intervals per robot per spot visit. */
-  zone_override?: { robot: string; zone: string; spot: string; t0_s: number; t1_s: number }[];
-  /** Fixed dwell per spot, s. */
-  dwell_override_s?: Record<string, number>;
-}
-
 export interface Cell {
   schema_version: number;
   cell_id: string;
@@ -118,7 +114,10 @@ export interface Cell {
   robots: RobotInstance[];
   fixtures?: Box[];
   zones?: Zone[];
-  overrides?: Overrides;
+  /** Mains frequency for weld-cycle counts. Default 60. */
+  mains_hz?: number;
+  /** Retract / approach distance along the spot normal between seams, m. Default 0.05. */
+  retract_m?: number;
 }
 
 // ---------------------------------------------------------------- outputs (draft; additive only)
@@ -144,17 +143,30 @@ export interface RobotResult {
   waypoints?: Waypoint[];
 }
 
+export interface SpotResult {
+  spot: string;
+  robot: string | null;
+  /** Gun rotation about its axis chosen by the reach sweep, rad. */
+  psi_rad: number | null;
+  q_rad: number[] | null;
+  dwell_s: number;
+  min_clearance_m: number | null;
+}
+
 export interface Results {
   schema_version: number;
   body_id: string;
   cell_id: string;
-  mode: "geometry" | "override";
   takt_s: number;
   makespan_s: number;
   lower_bound_s: number;
+  /** Human-readable statement of what is approximated, e.g. "trapezoidal profiles standing in for TOPP-RA". */
   model_note: string;
+  /** Calibration tag of the timing model, e.g. "r2000ic-50mm-0.412s v1". */
+  timing_calibration: string;
   robots: RobotResult[];
-  unreachable: { spot: string; reason: string; closest_miss_mm: number | null }[];
+  spots: SpotResult[];
+  unreachable: { spot: string; reason: "out_of_reach" | "joint_limit" | "singular" | "collision"; closest_miss_mm: number | null; detail: string }[];
   interlocks: { robot: string; zone: string; request_after: string; released_by: string }[];
   moves: { spot: string; from: string; to: string; makespan_before_s: number; makespan_after_s: number; kept: boolean }[];
   infeasible: boolean;

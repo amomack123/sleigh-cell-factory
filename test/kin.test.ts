@@ -126,7 +126,7 @@ describe("placed robot with base pose and gun TCP", () => {
     model: model.model_id,
     base: { p_m: [-2.0, 1.2, 0.0], rpy_rad: [0, 0, -Math.PI / 2] },
     home_q_rad: [0, 0, 0, 0, -Math.PI / 2, 0],
-    tool: { id: "servo_c_gun", tcp: { p_m: [0.45, 0, 0.12], rpy_rad: [0, Math.PI / 2, 0] }, radius_m: 0.25 },
+    tool: { id: "servo_c_gun", tcp: { p_m: [0.45, 0, 0.12], rpy_rad: [0, Math.PI / 2, 0] }, radius_m: 0.25, throat_m: 0.15, close_s: 0.15, open_s: 0.1 },
   };
   const rob = placeRobot(inst, model);
 

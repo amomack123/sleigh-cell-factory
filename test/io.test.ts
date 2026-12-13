@@ -11,7 +11,7 @@ const robot = {
   id: "R1", model: "fanuc_r2000ic_210f",
   base: { p_m: [0, 0, 0], rpy_rad: [0, 0, 0] },
   home_q_rad: [0, 0, 0, 0, -1.57, 0],
-  tool: { id: "gun", tcp: { p_m: [0.4, 0, 0], rpy_rad: [0, 1.57, 0] }, radius_m: 0.2 },
+  tool: { id: "gun", tcp: { p_m: [0.4, 0, 0], rpy_rad: [0, 1.57, 0] }, radius_m: 0.2, throat_m: 0.15, close_s: 0.15, open_s: 0.1 },
 };
 const cell = (over: Record<string, unknown> = {}) => ({
   schema_version: 1, cell_id: "c", takt_s: 52, transfer_s: 10, utilization_target: 0.85,
