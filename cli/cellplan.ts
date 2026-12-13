@@ -97,12 +97,16 @@ async function cmdRun(flags: Record<string, string>) {
     inputs: { body_path: relative(process.cwd(), resolve(flags.body)), cell_path: relative(process.cwd(), resolve(flags.cell)) },
     onTiming: process.env.CELLPLAN_DEBUG ? (ms) => console.error("stage ms", JSON.stringify(ms)) : undefined,
   }, warnings);
-  mkdirSync(flags.out, { recursive: true });
+  mkdirSync(join(flags.out, "robots"), { recursive: true });
+  // bundle layout shared with Person B's viewer/validator: inputs travel with the results
+  writeFileSync(join(flags.out, "body.json"), readFileSync(flags.body));
+  writeFileSync(join(flags.out, "cell.json"), readFileSync(flags.cell));
+  for (const [id, m] of Object.entries(models)) writeJson(join(flags.out, "robots", `${id}.json`), m);
   writeJson(join(flags.out, "results.json"), out.results);
   writeJson(join(flags.out, "checks.json"), out.checks);
   writeFileSync(join(flags.out, "report.md"), report(out.results, out.checks, out.warnings));
   for (const w of out.warnings) console.error(`warning: ${w}`);
-  console.error(`wrote ${flags.out}/results.json, checks.json, report.md; makespan ${out.results.makespan_s} s vs ${out.results.available_s} s available`);
+  console.error(`wrote ${flags.out}/ (body, cell, robots/, results, checks, report.md); makespan ${out.results.makespan_s} s vs ${out.results.available_s} s available`);
   return printChecks(out.checks) ? 1 : 0;
 }
 
@@ -110,9 +114,11 @@ function cmdVerify(dir: string | undefined, flags: Record<string, string>) {
   if (!dir) throw new Error("verify: give the output directory, e.g. cellplan verify out/reference_station");
   const res = readJson(join(dir, "results.json")) as Results;
   const inp = (res.inputs ?? {}) as { body_path?: string; cell_path?: string; body_sha256?: string; cell_sha256?: string };
-  const bodyPath = flags.body ?? inp.body_path, cellPath = flags.cell ?? inp.cell_path;
+  // inputs: explicit flags, else the copies in the bundle, else the paths recorded at run time
+  const local = (f: string) => (existsSync(join(dir, f)) ? join(dir, f) : undefined);
+  const bodyPath = flags.body ?? local("body.json") ?? inp.body_path, cellPath = flags.cell ?? local("cell.json") ?? inp.cell_path;
   if (!bodyPath || !cellPath) throw new Error("verify: results.json names no input paths; pass --body and --cell");
-  const { body, cell, models, warnings } = loadInputs(bodyPath, cellPath, flags.robots ?? "robots");
+  const { body, cell, models, warnings } = loadInputs(bodyPath, cellPath, flags.robots ?? (existsSync(join(dir, "robots")) ? join(dir, "robots") : "robots"));
   let problems = 0;
   const hb = sha256Hex(canonicalJson(body)), hc = sha256Hex(canonicalJson(cell));
   if (inp.body_sha256 && inp.body_sha256 !== hb) { console.error(`  FAIL  inputs: body ${bodyPath} changed since the run (sha256 ${hb.slice(0, 12)} != ${inp.body_sha256.slice(0, 12)})`); problems++; }

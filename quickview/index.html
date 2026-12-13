@@ -148,7 +148,7 @@ tr.kept td{background:color-mix(in srgb,var(--lime) 55%,transparent)}
       </div>
       <div>
         <h2 class="sec" style="font-size:22px">Interlocks and warnings</h2>
-        <p class="lede">Times one robot held for another in a shared zone, then solver warnings.</p>
+        <p class="lede">Times one robot held so it stays 50 mm clear of another, with the grid cell where they meet, then solver warnings.</p>
         <ul class="plist" id="ilocks"></ul>
       </div>
     </div>
@@ -376,7 +376,7 @@ function start(D) {
 
     // tables
     $("moves").innerHTML = `<thead><tr><th>#</th><th>Move</th><th>From → to</th><th class="n">Before</th><th class="n">After</th><th>Result</th></tr></thead><tbody>` +
-      (P.moves.length ? P.moves.map((m, i) => `<tr class="${m.kept ? "kept" : ""}" style="cursor:default"><td class="n">${i + 1}</td><td><b>${esc(m.spot)}</b></td><td>${m.spot.startsWith("(") ? "" : `${esc(m.from)} → ${esc(m.to)}`}</td><td class="n">${f2(m.makespan_before_s)} s</td><td class="n">${f2(m.makespan_after_s)} s</td><td>${m.kept ? "<b>Kept</b>" : "Rejected"}</td></tr>`).join("")
+      (P.moves.length ? P.moves.map((m, i) => `<tr class="${m.kept ? "kept" : ""}" style="cursor:default"><td class="n">${i + 1}</td><td><b>${m.kind === "reverse_sequence" ? `Reverse ${esc(m.from)} order` : esc(m.spot)}</b></td><td>${m.kind === "reverse_sequence" ? `now starts at ${esc(m.spot)}` : `${esc(m.from)} → ${esc(m.to)}`}</td><td class="n">${f2(m.makespan_before_s)} s</td><td class="n">${f2(m.makespan_after_s)} s</td><td>${m.kept ? "<b>Kept</b>" : "Rejected"}</td></tr>`).join("")
         : `<tr><td colspan="6">No moves tried.</td></tr>`) + "</tbody>";
     $("ilocks").innerHTML = P.interlocks.map((x) => `<li><b>${esc(x.robot)}</b> held ${f1(x.wait_s)} s after ${esc(x.after)} for ${esc(x.by)}, at ${f1(x.t_s)} s</li>`).join("")
       + (P.interlocks.length ? "" : "<li>No interlock waits.</li>")

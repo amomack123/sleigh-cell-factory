@@ -163,6 +163,8 @@ export interface RobotResult {
   waypoints?: Waypoint[];
   /** Gantt rows: what the robot does when. `at` is the move's destination, the spot welded, or where it waits. */
   timeline?: { kind: "move" | "weld" | "wait"; t0_s: number; t1_s: number; at: string }[];
+  /** Person B's proposed segments (CONTRACT.md section 5): home = moves out of / back to home. */
+  segments?: { op: "travel" | "weld" | "wait" | "home"; t_start_s: number; t_end_s: number; spot?: string; zone?: string }[];
 }
 
 export interface SpotResult {
@@ -189,12 +191,13 @@ export interface Results {
   robots: RobotResult[];
   spots: SpotResult[];
   unreachable: { spot: string; reason: "out_of_reach" | "joint_limit" | "singular" | "collision"; closest_miss_mm: number | null; detail: string }[];
-  interlocks: { robot: string; zone: string; request_after: string; released_by: string; wait_s?: number; t_request_s?: number; cells?: string[] }[];
+  interlocks: { robot: string; zone: string; request_after: string; released_by: string; wait_s?: number; t_request_s?: number; cells?: string[]; waits_for?: string }[];
   /** The zones scheduled against (hand-drawn boxes from the cell, or generated grid cubes). */
   zones_used?: { id: string; min_m: Vec3; max_m: Vec3 }[];
   /** Zone occupancy chart rows. */
   occupancy?: { robot: string; zone: string; t0_s: number; t1_s: number }[];
-  moves: { spot: string; from: string; to: string; makespan_before_s: number; makespan_after_s: number; kept: boolean }[];
+  /** Rebalancing tries. kind "reverse_sequence": robot `from` (= `to`) visits its spots in reverse; `spot` is the new first spot. */
+  moves: { spot: string; from: string; to: string; makespan_before_s: number; makespan_after_s: number; kept: boolean; kind?: "move_spot" | "reverse_sequence" }[];
   infeasible: boolean;
   /** takt_s - transfer_s: the time each robot actually has. */
   available_s?: number;

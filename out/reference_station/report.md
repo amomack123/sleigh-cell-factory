@@ -40,8 +40,8 @@
 
 16 moves tried, 2 kept.
 
-- (reverse R2 sequence): R2 -> R2, makespan 53.8073 -> 48.6073 s
-- (reverse R3 sequence): R3 -> R3, makespan 48.6073 -> 36.5721 s
+- XRL07: R2 -> R2, makespan 53.8073 -> 48.6073 s
+- RKR13: R3 -> R3, makespan 48.6073 -> 36.5721 s
 
 ## Failing checks (3)
 

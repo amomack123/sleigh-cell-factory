@@ -1,0 +1,312 @@
+[
+  {
+    "stage": "inputs",
+    "name": "Spot count matches the source file",
+    "pass": true,
+    "value": 136,
+    "limit": 136,
+    "evidence": {
+      "mock": true,
+      "body_id": "ref_sedan_underbody_v1"
+    }
+  },
+  {
+    "stage": "inputs",
+    "name": "Spot IDs are unique",
+    "pass": true,
+    "value": 0,
+    "limit": 0,
+    "evidence": {
+      "mock": true
+    }
+  },
+  {
+    "stage": "inputs",
+    "name": "Every spot normal is unit length",
+    "pass": true,
+    "value": 0,
+    "limit": 0.000001,
+    "evidence": {
+      "mock": true
+    }
+  },
+  {
+    "stage": "ik",
+    "name": "Every spot has a collision-free IK solution",
+    "pass": false,
+    "value": 10,
+    "limit": 0,
+    "evidence": {
+      "mock": true,
+      "unreachable": [
+        {
+          "spot": "TNL01",
+          "reason": "collision",
+          "closest_miss_mm": 66
+        },
+        {
+          "spot": "TNL02",
+          "reason": "collision",
+          "closest_miss_mm": 66
+        },
+        {
+          "spot": "TNL03",
+          "reason": "collision",
+          "closest_miss_mm": 66
+        },
+        {
+          "spot": "TNL04",
+          "reason": "collision",
+          "closest_miss_mm": 66
+        },
+        {
+          "spot": "TNL05",
+          "reason": "collision",
+          "closest_miss_mm": 66
+        },
+        {
+          "spot": "TNR01",
+          "reason": "collision",
+          "closest_miss_mm": 66
+        },
+        {
+          "spot": "TNR02",
+          "reason": "collision",
+          "closest_miss_mm": 66
+        },
+        {
+          "spot": "TNR03",
+          "reason": "collision",
+          "closest_miss_mm": 66
+        },
+        {
+          "spot": "TNR04",
+          "reason": "collision",
+          "closest_miss_mm": 66
+        },
+        {
+          "spot": "TNR05",
+          "reason": "collision",
+          "closest_miss_mm": 66
+        }
+      ]
+    }
+  },
+  {
+    "stage": "ik",
+    "name": "Forward kinematics of each IK solution lands on the spot (mm)",
+    "pass": true,
+    "value": 0.000001408,
+    "limit": 0.1,
+    "evidence": {
+      "mock": true,
+      "spots_checked": 126,
+      "max_axis_error_deg": 0.000001207
+    }
+  },
+  {
+    "stage": "clearance",
+    "name": "Gun clears body and fixtures by the margin at every weld pose",
+    "pass": false,
+    "value": 10,
+    "limit": 0,
+    "evidence": {
+      "mock": true,
+      "margin_m": 0.02,
+      "failing": [
+        "TNL01",
+        "TNL02",
+        "TNL03",
+        "TNL04",
+        "TNL05",
+        "TNR01",
+        "TNR02",
+        "TNR03",
+        "TNR04",
+        "TNR05"
+      ],
+      "closest_miss_mm": 66,
+      "note": "Failing spots and miss transcribed from Person A contract v1 section 4; the mock computes no clearance for the other spots"
+    }
+  },
+  {
+    "stage": "clearance",
+    "name": "Every interpolated waypoint clears body and fixtures by the margin",
+    "pass": false,
+    "value": "not evaluated",
+    "limit": 0.02,
+    "evidence": {
+      "mock": true,
+      "note": "Mock trajectories are not collision-checked; min_clearance_m is null for every spot"
+    }
+  },
+  {
+    "stage": "allocation",
+    "name": "Each reachable spot assigned exactly once",
+    "pass": true,
+    "value": 126,
+    "limit": 126,
+    "evidence": {
+      "mock": true,
+      "per_robot": {
+        "R1": 39,
+        "R2": 24,
+        "R3": 32,
+        "R4": 31
+      },
+      "solver": "MOCK hand allocation, no MILP"
+    }
+  },
+  {
+    "stage": "allocation",
+    "name": "Spots assigned only to robots that reach them",
+    "pass": true,
+    "value": 0,
+    "limit": 0,
+    "evidence": {
+      "mock": true,
+      "note": "every assigned spot has an IK pose for its robot"
+    }
+  },
+  {
+    "stage": "zones",
+    "name": "No two robots occupy the same zone at the same time",
+    "pass": true,
+    "value": 0,
+    "limit": 0,
+    "evidence": {
+      "mock": true,
+      "holds": [
+        {
+          "zone": "Z_left_mid",
+          "robot": "R1",
+          "t_start_s": 0,
+          "t_end_s": 38.787828,
+          "first_spot": "XFL01",
+          "last_spot": "RKL19"
+        },
+        {
+          "zone": "Z_right_mid",
+          "robot": "R3",
+          "t_start_s": 0,
+          "t_end_s": 27.96876,
+          "first_spot": "XFR07",
+          "last_spot": "RKR19"
+        },
+        {
+          "zone": "Z_rear_centre",
+          "robot": "R2",
+          "t_start_s": 7.700316,
+          "t_end_s": 8.817651,
+          "first_spot": "XRL01",
+          "last_spot": "XRL01"
+        },
+        {
+          "zone": "Z_rear_centre",
+          "robot": "R4",
+          "t_start_s": 8.817651,
+          "t_end_s": 9.934986,
+          "first_spot": "XRR07",
+          "last_spot": "XRR07"
+        },
+        {
+          "zone": "Z_right_mid",
+          "robot": "R4",
+          "t_start_s": 34.556239,
+          "t_end_s": 47.094295,
+          "first_spot": "RKR01",
+          "last_spot": "RKR07"
+        }
+      ]
+    }
+  },
+  {
+    "stage": "timing",
+    "name": "Peak joint speed within limit (% of limit)",
+    "pass": true,
+    "value": 98.010084,
+    "limit": 100,
+    "evidence": {
+      "mock": true,
+      "note": "max over robots and joints of |dq|/dt between waypoints"
+    }
+  },
+  {
+    "stage": "timing",
+    "name": "Waypoint step at most 1 degree per joint",
+    "pass": true,
+    "value": 0.899767,
+    "limit": 1,
+    "evidence": {
+      "mock": true,
+      "waypoints": 3453
+    }
+  },
+  {
+    "stage": "takt",
+    "name": "R1 cycle time under takt (s)",
+    "pass": false,
+    "value": 56.835777,
+    "limit": 52,
+    "evidence": {
+      "mock": true,
+      "travel_s": 21.619102,
+      "weld_s": 35.216675,
+      "wait_s": 0,
+      "spots": 39
+    }
+  },
+  {
+    "stage": "takt",
+    "name": "R2 cycle time under takt (s)",
+    "pass": true,
+    "value": 34.666171,
+    "limit": 52,
+    "evidence": {
+      "mock": true,
+      "travel_s": 16.932843,
+      "weld_s": 17.733328,
+      "wait_s": 0,
+      "spots": 24
+    }
+  },
+  {
+    "stage": "takt",
+    "name": "R3 cycle time under takt (s)",
+    "pass": true,
+    "value": 46.016709,
+    "limit": 52,
+    "evidence": {
+      "mock": true,
+      "travel_s": 18.616703,
+      "weld_s": 27.400006,
+      "wait_s": 0,
+      "spots": 32
+    }
+  },
+  {
+    "stage": "takt",
+    "name": "R4 cycle time under takt (s)",
+    "pass": true,
+    "value": 48.329298,
+    "limit": 52,
+    "evidence": {
+      "mock": true,
+      "travel_s": 21.661966,
+      "weld_s": 25.549997,
+      "wait_s": 1.117335,
+      "spots": 31
+    }
+  },
+  {
+    "stage": "takt",
+    "name": "Makespan under takt (s)",
+    "pass": false,
+    "value": 56.835777,
+    "limit": 52,
+    "evidence": {
+      "mock": true,
+      "lower_bound_s": 46.182655
+    }
+  }
+]

@@ -2,13 +2,17 @@
   "name": "cellplan",
   "version": "0.1.0",
   "private": true,
-  "description": "Weld-cell change-intake solver: reach, allocation, zones, takt",
+  "description": "Weld-cell change-intake solver (Person A) + data contract, mock fixtures and viewer (Person B)",
   "type": "module",
   "scripts": {
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "cellplan": "tsx cli/cellplan.ts",
-    "viewer:data": "tsx scripts/export-viewer.ts"
+    "viewer:data": "tsx scripts/export-viewer.ts",
+    "quickview": "cd quickview && python3 -m http.server 8000",
+    "fixtures:generate": "node fixtures/mock/generate.mjs",
+    "validate:fixtures": "node contract/validate.mjs fixtures",
+    "validate:out": "node contract/validate.mjs out/reference_station"
   },
   "license": "MIT",
   "dependencies": {
@@ -16,6 +20,8 @@
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
+    "ajv": "^8.20.0",
+    "droid": "^1.33.0",
     "tsx": "^4.23.16",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2"

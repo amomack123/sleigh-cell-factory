@@ -1,4 +1,4 @@
-// Runs reach on the reference station and writes viewer/data.json for the quick 3D viewer.
+// Runs reach + the full plan on the reference station and writes quickview/data.json for the quick 3D viewer.
 //   npm run viewer:data
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -109,6 +109,6 @@ const data = {
   }),
 };
 
-mkdirSync(join(root, "viewer"), { recursive: true });
-writeFileSync(join(root, "viewer/data.json"), JSON.stringify(data));
-console.log(`viewer/data.json: ${data.spots.length} spots, reach ${data.reach_ms} ms, plan ${plan.ms} ms, ${(JSON.stringify(data).length / 1024).toFixed(0)} KB`);
+mkdirSync(join(root, "quickview"), { recursive: true });
+writeFileSync(join(root, "quickview/data.json"), JSON.stringify(data));
+console.log(`quickview/data.json: ${data.spots.length} spots, reach ${data.reach_ms} ms, plan ${plan.ms} ms, ${(JSON.stringify(data).length / 1024).toFixed(0)} KB`);

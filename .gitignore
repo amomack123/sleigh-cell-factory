@@ -1,4 +1,9 @@
 node_modules/
 .DS_Store
 *.log
+.env*
 handoff/
+# Person B's Next.js viewer
+.next
+/viewer/out/
+/viewer/public/data/

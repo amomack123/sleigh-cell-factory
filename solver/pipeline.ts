@@ -134,13 +134,13 @@ export async function run(body: Body, cell: Cell, models: Record<string, RobotMo
     // two kinds of move: (1) reverse one robot's sequence, so robots reach shared space at different
     // times (fixes waits); (2) move one spot off the bottleneck to another robot that reaches it
     // (fixes load). Sectors are a preference for the MILP, not a limit for these moves.
-    type Cand = { spot: string; to: number; orders: string[][]; base: Timeline[]; zfree: number; as: (number | null)[] };
+    type Cand = { spot: string; kind: "move_spot" | "reverse_sequence"; to: number; orders: string[][]; base: Timeline[]; zfree: number; as: (number | null)[] };
     const cands: Cand[] = [];
     placed.forEach((_, k) => {
       if (orders[k].length < 2) return;
       const no = orders.map((ord, kk) => (kk === k ? [...ord].reverse() : ord));
       const nb = base.map((tl, kk) => (kk === k ? tlOf(kk, no[kk]) : tl));
-      cands.push({ spot: `(reverse ${placed[k].inst.id} sequence)`, to: k, orders: no, base: nb, zfree: Math.max(...nb.map((t) => t.cycle_s)), as: assign });
+      cands.push({ spot: no[k][0], kind: "reverse_sequence", to: k, orders: no, base: nb, zfree: Math.max(...nb.map((t) => t.cycle_s)), as: assign });
     });
     const nRev = cands.length;
     for (const id of orders[bott]) {
@@ -150,7 +150,7 @@ export async function run(body: Body, cell: Cell, models: Record<string, RobotMo
         const as = [...assign]; as[j] = o;
         const no = orders.map((ord, k) => (k === bott || k === o ? seqFor(k, idsOf(k, as)) : ord));
         const nb = base.map((tl, k) => (k === bott || k === o ? tlOf(k, no[k]) : tl));
-        cands.push({ spot: id, to: o, orders: no, base: nb, zfree: Math.max(...nb.map((t) => t.cycle_s)), as });
+        cands.push({ spot: id, kind: "move_spot", to: o, orders: no, base: nb, zfree: Math.max(...nb.map((t) => t.cycle_s)), as });
       });
     }
     const spotC = cands.slice(nRev).sort((a, b) => a.zfree - b.zfree || a.spot.localeCompare(b.spot) || a.to - b.to);
@@ -160,8 +160,8 @@ export async function run(body: Body, cell: Cell, models: Record<string, RobotMo
     for (const c of tryList) {
       const z = schedule(c.base);
       const m = makespan(z);
-      const isRev = c.spot.startsWith("(reverse");
-      const mv = { spot: c.spot, from: placed[isRev ? c.to : bott].inst.id, to: placed[c.to].inst.id, makespan_before_s: r4(cur), makespan_after_s: r4(m), kept: false };
+      const isRev = c.kind === "reverse_sequence";
+      const mv = { spot: c.spot, kind: c.kind, from: placed[isRev ? c.to : bott].inst.id, to: placed[c.to].inst.id, makespan_before_s: r4(cur), makespan_after_s: r4(m), kept: false };
       moves.push(mv);
       if (m < cur - 1e-6 && (!best || m < best.m - 1e-9)) best = { c, z, m, mv };
     }
@@ -198,6 +198,7 @@ export async function run(body: Body, cell: Cell, models: Record<string, RobotMo
       wait_s: r4(tl.wait_s),
       waypoints: waypoints[i],
       timeline: tl.segs.map((s) => ({ kind: s.kind, t0_s: r4(s.t0), t1_s: r4(s.t1), at: s.at })),
+      segments: segmentsOf(tl, occ),
     })),
     spots: spots.map((s, j) => {
       const i = assign[j];
@@ -212,7 +213,7 @@ export async function run(body: Body, cell: Cell, models: Record<string, RobotMo
       };
     }),
     unreachable: R.unreachable.map((u) => ({ ...u, closest_miss_mm: u.closest_miss_mm === null ? null : r4(u.closest_miss_mm) })),
-    interlocks: Z.waits.map((w) => ({ robot: w.robot, zone: `clearance to ${w.other}`, request_after: w.at, released_by: `${w.other} beyond ${Math.round(dopt.safety_m * 1000)} mm`, wait_s: r4(w.wait_s), t_request_s: r4(w.t_s) })),
+    interlocks: Z.waits.map((w) => ({ robot: w.robot, zone: meetCell(w, occ) ?? zoneList[0]?.id ?? "none", waits_for: w.other, request_after: w.at, released_by: `${w.other} beyond ${Math.round(dopt.safety_m * 1000)} mm`, wait_s: r4(w.wait_s), t_request_s: r4(w.t_s) })),
     occupancy: occ.map((iv) => ({ robot: iv.robot, zone: iv.zone, t0_s: r4(iv.t0), t1_s: r4(iv.t1) }))
       .sort((a, b) => a.t0_s - b.t0_s || a.robot.localeCompare(b.robot) || a.zone.localeCompare(b.zone)),
     moves,
@@ -243,6 +244,30 @@ export async function run(body: Body, cell: Cell, models: Record<string, RobotMo
 // ---------------------------------------------------------------- waypoints
 
 /** Joint-space waypoints, at most 1 deg per step, timed by the synchronized profile. */
+/** The shared grid cell where a wait's two robots meet: the first cell the waiting robot enters after
+ *  the wait that the other robot also occupies around that time. */
+function meetCell(w: { robot: string; other: string; t_s: number; wait_s: number }, occ: Interval[]): string | null {
+  const t1 = w.t_s + w.wait_s + 3;
+  const mine = occ.filter((iv) => iv.robot === w.robot && iv.t1 >= w.t_s && iv.t0 <= t1).sort((a, b) => a.t0 - b.t0 || a.zone.localeCompare(b.zone));
+  for (const iv of mine) if (occ.some((o) => o.robot === w.other && o.zone === iv.zone && o.t1 >= w.t_s - 3 && o.t0 <= t1)) return iv.zone;
+  return mine[0]?.zone ?? null;
+}
+
+/** Gantt segments in Person B's proposed shape: travel / weld / wait / home. */
+function segmentsOf(tl: Timeline, occ: Interval[]): NonNullable<Results["robots"][number]["segments"]> {
+  const firstWeld = tl.segs.findIndex((s) => s.kind === "weld");
+  return tl.segs.map((s, k) => {
+    const base = { t_start_s: r4(s.t0), t_end_s: r4(s.t1) };
+    if (s.kind === "weld") return { op: "weld" as const, ...base, spot: s.at };
+    if (s.kind === "wait") {
+      const z = occ.filter((iv) => iv.robot === tl.robot && iv.t0 >= s.t1 - 1e-6).sort((a, b) => a.t0 - b.t0)[0];
+      return { op: "wait" as const, ...base, ...(z ? { zone: z.zone } : {}) };
+    }
+    const home = s.at === "HOME" || (firstWeld >= 0 && k < firstWeld);
+    return home ? { op: "home" as const, ...base, ...(s.at !== "HOME" ? { spot: s.at } : {}) } : { op: "travel" as const, ...base, spot: s.at };
+  });
+}
+
 export function waypointsOf(tl: Timeline): { t_s: number; q_rad: number[] }[] {
   const out: { t_s: number; q_rad: number[] }[] = [];
   const push = (t: number, q: number[]) => {

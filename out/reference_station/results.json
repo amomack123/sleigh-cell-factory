@@ -24,7 +24,8 @@
       "robot": "R1",
       "t_request_s": 15.5823,
       "wait_s": 0.6,
-      "zone": "clearance to R2"
+      "waits_for": "R2",
+      "zone": "G10_13_1"
     }
   ],
   "lower_bound_s": 31.6053,
@@ -34,38 +35,43 @@
     {
       "from": "R1",
       "kept": false,
+      "kind": "reverse_sequence",
       "makespan_after_s": 53.8073,
       "makespan_before_s": 53.8073,
-      "spot": "(reverse R1 sequence)",
+      "spot": "RKL13",
       "to": "R1"
     },
     {
       "from": "R2",
       "kept": true,
+      "kind": "reverse_sequence",
       "makespan_after_s": 48.6073,
       "makespan_before_s": 53.8073,
-      "spot": "(reverse R2 sequence)",
+      "spot": "XRL07",
       "to": "R2"
     },
     {
       "from": "R3",
       "kept": false,
+      "kind": "reverse_sequence",
       "makespan_after_s": 48.6073,
       "makespan_before_s": 53.8073,
-      "spot": "(reverse R3 sequence)",
+      "spot": "RKR13",
       "to": "R3"
     },
     {
       "from": "R4",
       "kept": false,
+      "kind": "reverse_sequence",
       "makespan_after_s": 48.6073,
       "makespan_before_s": 53.8073,
-      "spot": "(reverse R4 sequence)",
+      "spot": "XRR01",
       "to": "R4"
     },
     {
       "from": "R3",
       "kept": false,
+      "kind": "move_spot",
       "makespan_after_s": 56.3721,
       "makespan_before_s": 53.8073,
       "spot": "FRR02",
@@ -74,6 +80,7 @@
     {
       "from": "R3",
       "kept": false,
+      "kind": "move_spot",
       "makespan_after_s": 56.3721,
       "makespan_before_s": 53.8073,
       "spot": "FRR01",
@@ -82,6 +89,7 @@
     {
       "from": "R3",
       "kept": false,
+      "kind": "move_spot",
       "makespan_after_s": 56.3721,
       "makespan_before_s": 53.8073,
       "spot": "FRR05",
@@ -90,6 +98,7 @@
     {
       "from": "R3",
       "kept": false,
+      "kind": "move_spot",
       "makespan_after_s": 56.3721,
       "makespan_before_s": 53.8073,
       "spot": "FRR04",
@@ -98,38 +107,43 @@
     {
       "from": "R1",
       "kept": false,
+      "kind": "reverse_sequence",
       "makespan_after_s": 54.7073,
       "makespan_before_s": 48.6073,
-      "spot": "(reverse R1 sequence)",
+      "spot": "RKL13",
       "to": "R1"
     },
     {
       "from": "R2",
       "kept": false,
+      "kind": "reverse_sequence",
       "makespan_after_s": 53.8073,
       "makespan_before_s": 48.6073,
-      "spot": "(reverse R2 sequence)",
+      "spot": "RRL10",
       "to": "R2"
     },
     {
       "from": "R3",
       "kept": true,
+      "kind": "reverse_sequence",
       "makespan_after_s": 36.5721,
       "makespan_before_s": 48.6073,
-      "spot": "(reverse R3 sequence)",
+      "spot": "RKR13",
       "to": "R3"
     },
     {
       "from": "R4",
       "kept": false,
+      "kind": "reverse_sequence",
       "makespan_after_s": 41.7721,
       "makespan_before_s": 48.6073,
-      "spot": "(reverse R4 sequence)",
+      "spot": "XRR01",
       "to": "R4"
     },
     {
       "from": "R3",
       "kept": false,
+      "kind": "move_spot",
       "makespan_after_s": 48.6125,
       "makespan_before_s": 48.6073,
       "spot": "FRR02",
@@ -138,6 +152,7 @@
     {
       "from": "R3",
       "kept": false,
+      "kind": "move_spot",
       "makespan_after_s": 37.47,
       "makespan_before_s": 48.6073,
       "spot": "FRR01",
@@ -146,6 +161,7 @@
     {
       "from": "R3",
       "kept": false,
+      "kind": "move_spot",
       "makespan_after_s": 48.6084,
       "makespan_before_s": 48.6073,
       "spot": "FRR05",
@@ -154,6 +170,7 @@
     {
       "from": "R3",
       "kept": false,
+      "kind": "move_spot",
       "makespan_after_s": 48.543,
       "makespan_before_s": 48.6073,
       "spot": "FRR04",
@@ -4636,6 +4653,456 @@
     {
       "cycle_s": 36.4073,
       "robot": "R1",
+      "segments": [
+        {
+          "op": "home",
+          "spot": "FRL11",
+          "t_end_s": 0.7765,
+          "t_start_s": 0
+        },
+        {
+          "op": "home",
+          "spot": "FRL11",
+          "t_end_s": 0.8857,
+          "t_start_s": 0.7765
+        },
+        {
+          "op": "weld",
+          "spot": "FRL11",
+          "t_end_s": 1.6144,
+          "t_start_s": 0.8857
+        },
+        {
+          "op": "travel",
+          "spot": "FRL10",
+          "t_end_s": 1.7959,
+          "t_start_s": 1.6144
+        },
+        {
+          "op": "weld",
+          "spot": "FRL10",
+          "t_end_s": 2.5245,
+          "t_start_s": 1.7959
+        },
+        {
+          "op": "travel",
+          "spot": "FRL09",
+          "t_end_s": 2.7019,
+          "t_start_s": 2.5245
+        },
+        {
+          "op": "weld",
+          "spot": "FRL09",
+          "t_end_s": 3.4305,
+          "t_start_s": 2.7019
+        },
+        {
+          "op": "travel",
+          "spot": "FRL08",
+          "t_end_s": 3.7423,
+          "t_start_s": 3.4305
+        },
+        {
+          "op": "weld",
+          "spot": "FRL08",
+          "t_end_s": 4.4709,
+          "t_start_s": 3.7423
+        },
+        {
+          "op": "travel",
+          "spot": "FRL07",
+          "t_end_s": 4.6379,
+          "t_start_s": 4.4709
+        },
+        {
+          "op": "weld",
+          "spot": "FRL07",
+          "t_end_s": 5.3666,
+          "t_start_s": 4.6379
+        },
+        {
+          "op": "travel",
+          "spot": "FRL06",
+          "t_end_s": 5.5305,
+          "t_start_s": 5.3666
+        },
+        {
+          "op": "weld",
+          "spot": "FRL06",
+          "t_end_s": 6.2591,
+          "t_start_s": 5.5305
+        },
+        {
+          "op": "travel",
+          "spot": "FRL05",
+          "t_end_s": 6.5627,
+          "t_start_s": 6.2591
+        },
+        {
+          "op": "weld",
+          "spot": "FRL05",
+          "t_end_s": 7.2913,
+          "t_start_s": 6.5627
+        },
+        {
+          "op": "travel",
+          "spot": "FRL04",
+          "t_end_s": 7.4471,
+          "t_start_s": 7.2913
+        },
+        {
+          "op": "weld",
+          "spot": "FRL04",
+          "t_end_s": 8.1757,
+          "t_start_s": 7.4471
+        },
+        {
+          "op": "travel",
+          "spot": "FRL03",
+          "t_end_s": 8.3289,
+          "t_start_s": 8.1757
+        },
+        {
+          "op": "weld",
+          "spot": "FRL03",
+          "t_end_s": 9.0575,
+          "t_start_s": 8.3289
+        },
+        {
+          "op": "travel",
+          "spot": "FRL02",
+          "t_end_s": 9.28,
+          "t_start_s": 9.0575
+        },
+        {
+          "op": "weld",
+          "spot": "FRL02",
+          "t_end_s": 10.0087,
+          "t_start_s": 9.28
+        },
+        {
+          "op": "travel",
+          "spot": "FRL01",
+          "t_end_s": 10.4058,
+          "t_start_s": 10.0087
+        },
+        {
+          "op": "weld",
+          "spot": "FRL01",
+          "t_end_s": 11.1344,
+          "t_start_s": 10.4058
+        },
+        {
+          "op": "travel",
+          "spot": "RKL21",
+          "t_end_s": 11.4745,
+          "t_start_s": 11.1344
+        },
+        {
+          "op": "travel",
+          "spot": "RKL21",
+          "t_end_s": 12.0715,
+          "t_start_s": 11.4745
+        },
+        {
+          "op": "travel",
+          "spot": "RKL21",
+          "t_end_s": 12.3838,
+          "t_start_s": 12.0715
+        },
+        {
+          "op": "travel",
+          "spot": "RKL21",
+          "t_end_s": 12.5242,
+          "t_start_s": 12.3838
+        },
+        {
+          "op": "weld",
+          "spot": "RKL21",
+          "t_end_s": 13.4529,
+          "t_start_s": 12.5242
+        },
+        {
+          "op": "travel",
+          "spot": "RKL20",
+          "t_end_s": 13.589,
+          "t_start_s": 13.4529
+        },
+        {
+          "op": "weld",
+          "spot": "RKL20",
+          "t_end_s": 14.5177,
+          "t_start_s": 13.589
+        },
+        {
+          "op": "travel",
+          "spot": "RKL19",
+          "t_end_s": 14.6537,
+          "t_start_s": 14.5177
+        },
+        {
+          "op": "weld",
+          "spot": "RKL19",
+          "t_end_s": 15.5823,
+          "t_start_s": 14.6537
+        },
+        {
+          "op": "wait",
+          "t_end_s": 16.1823,
+          "t_start_s": 15.5823,
+          "zone": "G9_12_2"
+        },
+        {
+          "op": "travel",
+          "spot": "RKL18",
+          "t_end_s": 16.3181,
+          "t_start_s": 16.1823
+        },
+        {
+          "op": "weld",
+          "spot": "RKL18",
+          "t_end_s": 17.2468,
+          "t_start_s": 16.3181
+        },
+        {
+          "op": "travel",
+          "spot": "RKL17",
+          "t_end_s": 17.3822,
+          "t_start_s": 17.2468
+        },
+        {
+          "op": "weld",
+          "spot": "RKL17",
+          "t_end_s": 18.3108,
+          "t_start_s": 17.3822
+        },
+        {
+          "op": "travel",
+          "spot": "RKL16",
+          "t_end_s": 18.4457,
+          "t_start_s": 18.3108
+        },
+        {
+          "op": "weld",
+          "spot": "RKL16",
+          "t_end_s": 19.3743,
+          "t_start_s": 18.4457
+        },
+        {
+          "op": "travel",
+          "spot": "RKL15",
+          "t_end_s": 19.5085,
+          "t_start_s": 19.3743
+        },
+        {
+          "op": "weld",
+          "spot": "RKL15",
+          "t_end_s": 20.4372,
+          "t_start_s": 19.5085
+        },
+        {
+          "op": "travel",
+          "spot": "RKL14",
+          "t_end_s": 20.5706,
+          "t_start_s": 20.4372
+        },
+        {
+          "op": "weld",
+          "spot": "RKL14",
+          "t_end_s": 21.4992,
+          "t_start_s": 20.5706
+        },
+        {
+          "op": "travel",
+          "spot": "XFL07",
+          "t_end_s": 21.6379,
+          "t_start_s": 21.4992
+        },
+        {
+          "op": "travel",
+          "spot": "XFL07",
+          "t_end_s": 21.8357,
+          "t_start_s": 21.6379
+        },
+        {
+          "op": "travel",
+          "spot": "XFL07",
+          "t_end_s": 21.9743,
+          "t_start_s": 21.8357
+        },
+        {
+          "op": "weld",
+          "spot": "XFL07",
+          "t_end_s": 22.6363,
+          "t_start_s": 21.9743
+        },
+        {
+          "op": "travel",
+          "spot": "XFL06",
+          "t_end_s": 23.0548,
+          "t_start_s": 22.6363
+        },
+        {
+          "op": "travel",
+          "spot": "XFL06",
+          "t_end_s": 24.1051,
+          "t_start_s": 23.0548
+        },
+        {
+          "op": "travel",
+          "spot": "XFL06",
+          "t_end_s": 24.4588,
+          "t_start_s": 24.1051
+        },
+        {
+          "op": "weld",
+          "spot": "XFL06",
+          "t_end_s": 25.1207,
+          "t_start_s": 24.4588
+        },
+        {
+          "op": "travel",
+          "spot": "XFL05",
+          "t_end_s": 25.2879,
+          "t_start_s": 25.1207
+        },
+        {
+          "op": "weld",
+          "spot": "XFL05",
+          "t_end_s": 25.9499,
+          "t_start_s": 25.2879
+        },
+        {
+          "op": "travel",
+          "spot": "XFL04",
+          "t_end_s": 26.1206,
+          "t_start_s": 25.9499
+        },
+        {
+          "op": "weld",
+          "spot": "XFL04",
+          "t_end_s": 26.7825,
+          "t_start_s": 26.1206
+        },
+        {
+          "op": "travel",
+          "spot": "XFL03",
+          "t_end_s": 26.9567,
+          "t_start_s": 26.7825
+        },
+        {
+          "op": "weld",
+          "spot": "XFL03",
+          "t_end_s": 27.6187,
+          "t_start_s": 26.9567
+        },
+        {
+          "op": "travel",
+          "spot": "XFL02",
+          "t_end_s": 27.866,
+          "t_start_s": 27.6187
+        },
+        {
+          "op": "weld",
+          "spot": "XFL02",
+          "t_end_s": 28.528,
+          "t_start_s": 27.866
+        },
+        {
+          "op": "travel",
+          "spot": "XFL01",
+          "t_end_s": 28.7019,
+          "t_start_s": 28.528
+        },
+        {
+          "op": "weld",
+          "spot": "XFL01",
+          "t_end_s": 29.3639,
+          "t_start_s": 28.7019
+        },
+        {
+          "op": "travel",
+          "spot": "RKL09",
+          "t_end_s": 29.4814,
+          "t_start_s": 29.3639
+        },
+        {
+          "op": "travel",
+          "spot": "RKL09",
+          "t_end_s": 29.9728,
+          "t_start_s": 29.4814
+        },
+        {
+          "op": "travel",
+          "spot": "RKL09",
+          "t_end_s": 30.1026,
+          "t_start_s": 29.9728
+        },
+        {
+          "op": "weld",
+          "spot": "RKL09",
+          "t_end_s": 31.0312,
+          "t_start_s": 30.1026
+        },
+        {
+          "op": "travel",
+          "spot": "RKL10",
+          "t_end_s": 31.2014,
+          "t_start_s": 31.0312
+        },
+        {
+          "op": "weld",
+          "spot": "RKL10",
+          "t_end_s": 32.13,
+          "t_start_s": 31.2014
+        },
+        {
+          "op": "travel",
+          "spot": "RKL11",
+          "t_end_s": 32.298,
+          "t_start_s": 32.13
+        },
+        {
+          "op": "weld",
+          "spot": "RKL11",
+          "t_end_s": 33.2266,
+          "t_start_s": 32.298
+        },
+        {
+          "op": "travel",
+          "spot": "RKL12",
+          "t_end_s": 33.3924,
+          "t_start_s": 33.2266
+        },
+        {
+          "op": "weld",
+          "spot": "RKL12",
+          "t_end_s": 34.3211,
+          "t_start_s": 33.3924
+        },
+        {
+          "op": "travel",
+          "spot": "RKL13",
+          "t_end_s": 34.4848,
+          "t_start_s": 34.3211
+        },
+        {
+          "op": "weld",
+          "spot": "RKL13",
+          "t_end_s": 35.4134,
+          "t_start_s": 34.4848
+        },
+        {
+          "op": "home",
+          "t_end_s": 35.5509,
+          "t_start_s": 35.4134
+        },
+        {
+          "op": "home",
+          "t_end_s": 36.4073,
+          "t_start_s": 35.5509
+        }
+      ],
       "spots": [
         "FRL11",
         "FRL10",
@@ -10971,6 +11438,480 @@
     {
       "cycle_s": 36.5721,
       "robot": "R2",
+      "segments": [
+        {
+          "op": "home",
+          "spot": "XRL07",
+          "t_end_s": 0.6607,
+          "t_start_s": 0
+        },
+        {
+          "op": "weld",
+          "spot": "XRL07",
+          "t_end_s": 1.3227,
+          "t_start_s": 0.6607
+        },
+        {
+          "op": "travel",
+          "spot": "XRL06",
+          "t_end_s": 1.581,
+          "t_start_s": 1.3227
+        },
+        {
+          "op": "weld",
+          "spot": "XRL06",
+          "t_end_s": 2.243,
+          "t_start_s": 1.581
+        },
+        {
+          "op": "travel",
+          "spot": "XRL05",
+          "t_end_s": 2.4152,
+          "t_start_s": 2.243
+        },
+        {
+          "op": "weld",
+          "spot": "XRL05",
+          "t_end_s": 3.0772,
+          "t_start_s": 2.4152
+        },
+        {
+          "op": "travel",
+          "spot": "XRL04",
+          "t_end_s": 3.326,
+          "t_start_s": 3.0772
+        },
+        {
+          "op": "weld",
+          "spot": "XRL04",
+          "t_end_s": 3.9879,
+          "t_start_s": 3.326
+        },
+        {
+          "op": "travel",
+          "spot": "XRL03",
+          "t_end_s": 4.16,
+          "t_start_s": 3.9879
+        },
+        {
+          "op": "weld",
+          "spot": "XRL03",
+          "t_end_s": 4.822,
+          "t_start_s": 4.16
+        },
+        {
+          "op": "travel",
+          "spot": "XRL02",
+          "t_end_s": 5.0655,
+          "t_start_s": 4.822
+        },
+        {
+          "op": "weld",
+          "spot": "XRL02",
+          "t_end_s": 5.7275,
+          "t_start_s": 5.0655
+        },
+        {
+          "op": "travel",
+          "spot": "XRL01",
+          "t_end_s": 5.8995,
+          "t_start_s": 5.7275
+        },
+        {
+          "op": "weld",
+          "spot": "XRL01",
+          "t_end_s": 6.5615,
+          "t_start_s": 5.8995
+        },
+        {
+          "op": "travel",
+          "spot": "RKL01",
+          "t_end_s": 6.6892,
+          "t_start_s": 6.5615
+        },
+        {
+          "op": "travel",
+          "spot": "RKL01",
+          "t_end_s": 7.2051,
+          "t_start_s": 6.6892
+        },
+        {
+          "op": "travel",
+          "spot": "RKL01",
+          "t_end_s": 7.3505,
+          "t_start_s": 7.2051
+        },
+        {
+          "op": "weld",
+          "spot": "RKL01",
+          "t_end_s": 8.2791,
+          "t_start_s": 7.3505
+        },
+        {
+          "op": "travel",
+          "spot": "RKL02",
+          "t_end_s": 8.4346,
+          "t_start_s": 8.2791
+        },
+        {
+          "op": "weld",
+          "spot": "RKL02",
+          "t_end_s": 9.3632,
+          "t_start_s": 8.4346
+        },
+        {
+          "op": "travel",
+          "spot": "RKL03",
+          "t_end_s": 9.5207,
+          "t_start_s": 9.3632
+        },
+        {
+          "op": "weld",
+          "spot": "RKL03",
+          "t_end_s": 10.4493,
+          "t_start_s": 9.5207
+        },
+        {
+          "op": "travel",
+          "spot": "RKL04",
+          "t_end_s": 10.6089,
+          "t_start_s": 10.4493
+        },
+        {
+          "op": "weld",
+          "spot": "RKL04",
+          "t_end_s": 11.5376,
+          "t_start_s": 10.6089
+        },
+        {
+          "op": "travel",
+          "spot": "RKL05",
+          "t_end_s": 11.6992,
+          "t_start_s": 11.5376
+        },
+        {
+          "op": "weld",
+          "spot": "RKL05",
+          "t_end_s": 12.6278,
+          "t_start_s": 11.6992
+        },
+        {
+          "op": "travel",
+          "spot": "RKL06",
+          "t_end_s": 12.7915,
+          "t_start_s": 12.6278
+        },
+        {
+          "op": "weld",
+          "spot": "RKL06",
+          "t_end_s": 13.7201,
+          "t_start_s": 12.7915
+        },
+        {
+          "op": "travel",
+          "spot": "RKL07",
+          "t_end_s": 13.8859,
+          "t_start_s": 13.7201
+        },
+        {
+          "op": "weld",
+          "spot": "RKL07",
+          "t_end_s": 14.8146,
+          "t_start_s": 13.8859
+        },
+        {
+          "op": "travel",
+          "spot": "RKL08",
+          "t_end_s": 14.9825,
+          "t_start_s": 14.8146
+        },
+        {
+          "op": "weld",
+          "spot": "RKL08",
+          "t_end_s": 15.9111,
+          "t_start_s": 14.9825
+        },
+        {
+          "op": "travel",
+          "spot": "RLU04",
+          "t_end_s": 16.0429,
+          "t_start_s": 15.9111
+        },
+        {
+          "op": "travel",
+          "spot": "RLU04",
+          "t_end_s": 16.8729,
+          "t_start_s": 16.0429
+        },
+        {
+          "op": "travel",
+          "spot": "RLU04",
+          "t_end_s": 17.1263,
+          "t_start_s": 16.8729
+        },
+        {
+          "op": "weld",
+          "spot": "RLU04",
+          "t_end_s": 18.0549,
+          "t_start_s": 17.1263
+        },
+        {
+          "op": "travel",
+          "spot": "RLU03",
+          "t_end_s": 18.3205,
+          "t_start_s": 18.0549
+        },
+        {
+          "op": "weld",
+          "spot": "RLU03",
+          "t_end_s": 19.2491,
+          "t_start_s": 18.3205
+        },
+        {
+          "op": "travel",
+          "spot": "RLU02",
+          "t_end_s": 19.4206,
+          "t_start_s": 19.2491
+        },
+        {
+          "op": "weld",
+          "spot": "RLU02",
+          "t_end_s": 20.3493,
+          "t_start_s": 19.4206
+        },
+        {
+          "op": "travel",
+          "spot": "RLU01",
+          "t_end_s": 20.5259,
+          "t_start_s": 20.3493
+        },
+        {
+          "op": "weld",
+          "spot": "RLU01",
+          "t_end_s": 21.4546,
+          "t_start_s": 20.5259
+        },
+        {
+          "op": "travel",
+          "spot": "RRL11",
+          "t_end_s": 21.7042,
+          "t_start_s": 21.4546
+        },
+        {
+          "op": "travel",
+          "spot": "RRL11",
+          "t_end_s": 22.5315,
+          "t_start_s": 21.7042
+        },
+        {
+          "op": "travel",
+          "spot": "RRL11",
+          "t_end_s": 22.6613,
+          "t_start_s": 22.5315
+        },
+        {
+          "op": "weld",
+          "spot": "RRL11",
+          "t_end_s": 23.3066,
+          "t_start_s": 22.6613
+        },
+        {
+          "op": "travel",
+          "spot": "RRL12",
+          "t_end_s": 23.4385,
+          "t_start_s": 23.3066
+        },
+        {
+          "op": "weld",
+          "spot": "RRL12",
+          "t_end_s": 24.0838,
+          "t_start_s": 23.4385
+        },
+        {
+          "op": "travel",
+          "spot": "RRL13",
+          "t_end_s": 24.2155,
+          "t_start_s": 24.0838
+        },
+        {
+          "op": "weld",
+          "spot": "RRL13",
+          "t_end_s": 24.8608,
+          "t_start_s": 24.2155
+        },
+        {
+          "op": "travel",
+          "spot": "RRL09",
+          "t_end_s": 24.9903,
+          "t_start_s": 24.8608
+        },
+        {
+          "op": "travel",
+          "spot": "RRL09",
+          "t_end_s": 25.4041,
+          "t_start_s": 24.9903
+        },
+        {
+          "op": "travel",
+          "spot": "RRL09",
+          "t_end_s": 25.5232,
+          "t_start_s": 25.4041
+        },
+        {
+          "op": "weld",
+          "spot": "RRL09",
+          "t_end_s": 26.1685,
+          "t_start_s": 25.5232
+        },
+        {
+          "op": "travel",
+          "spot": "RRL08",
+          "t_end_s": 26.2905,
+          "t_start_s": 26.1685
+        },
+        {
+          "op": "weld",
+          "spot": "RRL08",
+          "t_end_s": 26.9358,
+          "t_start_s": 26.2905
+        },
+        {
+          "op": "travel",
+          "spot": "RRL07",
+          "t_end_s": 27.0574,
+          "t_start_s": 26.9358
+        },
+        {
+          "op": "weld",
+          "spot": "RRL07",
+          "t_end_s": 27.7027,
+          "t_start_s": 27.0574
+        },
+        {
+          "op": "travel",
+          "spot": "RRL06",
+          "t_end_s": 27.8237,
+          "t_start_s": 27.7027
+        },
+        {
+          "op": "weld",
+          "spot": "RRL06",
+          "t_end_s": 28.469,
+          "t_start_s": 27.8237
+        },
+        {
+          "op": "travel",
+          "spot": "RRL01",
+          "t_end_s": 28.5873,
+          "t_start_s": 28.469
+        },
+        {
+          "op": "travel",
+          "spot": "RRL01",
+          "t_end_s": 28.9205,
+          "t_start_s": 28.5873
+        },
+        {
+          "op": "travel",
+          "spot": "RRL01",
+          "t_end_s": 29.0328,
+          "t_start_s": 28.9205
+        },
+        {
+          "op": "weld",
+          "spot": "RRL01",
+          "t_end_s": 29.6781,
+          "t_start_s": 29.0328
+        },
+        {
+          "op": "travel",
+          "spot": "RRL02",
+          "t_end_s": 29.7925,
+          "t_start_s": 29.6781
+        },
+        {
+          "op": "weld",
+          "spot": "RRL02",
+          "t_end_s": 30.4378,
+          "t_start_s": 29.7925
+        },
+        {
+          "op": "travel",
+          "spot": "RRL03",
+          "t_end_s": 30.5531,
+          "t_start_s": 30.4378
+        },
+        {
+          "op": "weld",
+          "spot": "RRL03",
+          "t_end_s": 31.1984,
+          "t_start_s": 30.5531
+        },
+        {
+          "op": "travel",
+          "spot": "RRL04",
+          "t_end_s": 31.9328,
+          "t_start_s": 31.1984
+        },
+        {
+          "op": "travel",
+          "spot": "RRL04",
+          "t_end_s": 32.6636,
+          "t_start_s": 31.9328
+        },
+        {
+          "op": "weld",
+          "spot": "RRL04",
+          "t_end_s": 33.3089,
+          "t_start_s": 32.6636
+        },
+        {
+          "op": "travel",
+          "spot": "RRL05",
+          "t_end_s": 33.4727,
+          "t_start_s": 33.3089
+        },
+        {
+          "op": "weld",
+          "spot": "RRL05",
+          "t_end_s": 34.118,
+          "t_start_s": 33.4727
+        },
+        {
+          "op": "travel",
+          "spot": "RRL10",
+          "t_end_s": 34.2333,
+          "t_start_s": 34.118
+        },
+        {
+          "op": "travel",
+          "spot": "RRL10",
+          "t_end_s": 34.7781,
+          "t_start_s": 34.2333
+        },
+        {
+          "op": "travel",
+          "spot": "RRL10",
+          "t_end_s": 34.9113,
+          "t_start_s": 34.7781
+        },
+        {
+          "op": "weld",
+          "spot": "RRL10",
+          "t_end_s": 35.5566,
+          "t_start_s": 34.9113
+        },
+        {
+          "op": "home",
+          "t_end_s": 35.6897,
+          "t_start_s": 35.5566
+        },
+        {
+          "op": "home",
+          "t_end_s": 36.5721,
+          "t_start_s": 35.6897
+        }
+      ],
       "spots": [
         "XRL07",
         "XRL06",
@@ -19553,6 +20494,450 @@
     {
       "cycle_s": 35.8073,
       "robot": "R3",
+      "segments": [
+        {
+          "op": "home",
+          "spot": "RKR13",
+          "t_end_s": 0.8564,
+          "t_start_s": 0
+        },
+        {
+          "op": "home",
+          "spot": "RKR13",
+          "t_end_s": 0.9939,
+          "t_start_s": 0.8564
+        },
+        {
+          "op": "weld",
+          "spot": "RKR13",
+          "t_end_s": 1.9225,
+          "t_start_s": 0.9939
+        },
+        {
+          "op": "travel",
+          "spot": "RKR12",
+          "t_end_s": 2.0862,
+          "t_start_s": 1.9225
+        },
+        {
+          "op": "weld",
+          "spot": "RKR12",
+          "t_end_s": 3.0149,
+          "t_start_s": 2.0862
+        },
+        {
+          "op": "travel",
+          "spot": "RKR11",
+          "t_end_s": 3.1807,
+          "t_start_s": 3.0149
+        },
+        {
+          "op": "weld",
+          "spot": "RKR11",
+          "t_end_s": 4.1093,
+          "t_start_s": 3.1807
+        },
+        {
+          "op": "travel",
+          "spot": "RKR10",
+          "t_end_s": 4.2773,
+          "t_start_s": 4.1093
+        },
+        {
+          "op": "weld",
+          "spot": "RKR10",
+          "t_end_s": 5.2059,
+          "t_start_s": 4.2773
+        },
+        {
+          "op": "travel",
+          "spot": "RKR09",
+          "t_end_s": 5.376,
+          "t_start_s": 5.2059
+        },
+        {
+          "op": "weld",
+          "spot": "RKR09",
+          "t_end_s": 6.3047,
+          "t_start_s": 5.376
+        },
+        {
+          "op": "travel",
+          "spot": "XFR07",
+          "t_end_s": 6.4345,
+          "t_start_s": 6.3047
+        },
+        {
+          "op": "travel",
+          "spot": "XFR07",
+          "t_end_s": 6.9259,
+          "t_start_s": 6.4345
+        },
+        {
+          "op": "travel",
+          "spot": "XFR07",
+          "t_end_s": 7.0434,
+          "t_start_s": 6.9259
+        },
+        {
+          "op": "weld",
+          "spot": "XFR07",
+          "t_end_s": 7.7054,
+          "t_start_s": 7.0434
+        },
+        {
+          "op": "travel",
+          "spot": "XFR06",
+          "t_end_s": 7.8793,
+          "t_start_s": 7.7054
+        },
+        {
+          "op": "weld",
+          "spot": "XFR06",
+          "t_end_s": 8.5413,
+          "t_start_s": 7.8793
+        },
+        {
+          "op": "travel",
+          "spot": "XFR05",
+          "t_end_s": 8.7886,
+          "t_start_s": 8.5413
+        },
+        {
+          "op": "weld",
+          "spot": "XFR05",
+          "t_end_s": 9.4506,
+          "t_start_s": 8.7886
+        },
+        {
+          "op": "travel",
+          "spot": "XFR04",
+          "t_end_s": 9.6248,
+          "t_start_s": 9.4506
+        },
+        {
+          "op": "weld",
+          "spot": "XFR04",
+          "t_end_s": 10.2867,
+          "t_start_s": 9.6248
+        },
+        {
+          "op": "travel",
+          "spot": "XFR03",
+          "t_end_s": 10.4574,
+          "t_start_s": 10.2867
+        },
+        {
+          "op": "weld",
+          "spot": "XFR03",
+          "t_end_s": 11.1194,
+          "t_start_s": 10.4574
+        },
+        {
+          "op": "travel",
+          "spot": "XFR02",
+          "t_end_s": 11.2866,
+          "t_start_s": 11.1194
+        },
+        {
+          "op": "weld",
+          "spot": "XFR02",
+          "t_end_s": 11.9485,
+          "t_start_s": 11.2866
+        },
+        {
+          "op": "travel",
+          "spot": "XFR01",
+          "t_end_s": 12.3022,
+          "t_start_s": 11.9485
+        },
+        {
+          "op": "travel",
+          "spot": "XFR01",
+          "t_end_s": 13.3525,
+          "t_start_s": 12.3022
+        },
+        {
+          "op": "travel",
+          "spot": "XFR01",
+          "t_end_s": 13.771,
+          "t_start_s": 13.3525
+        },
+        {
+          "op": "weld",
+          "spot": "XFR01",
+          "t_end_s": 14.433,
+          "t_start_s": 13.771
+        },
+        {
+          "op": "travel",
+          "spot": "RKR14",
+          "t_end_s": 14.5716,
+          "t_start_s": 14.433
+        },
+        {
+          "op": "travel",
+          "spot": "RKR14",
+          "t_end_s": 14.7694,
+          "t_start_s": 14.5716
+        },
+        {
+          "op": "travel",
+          "spot": "RKR14",
+          "t_end_s": 14.9081,
+          "t_start_s": 14.7694
+        },
+        {
+          "op": "weld",
+          "spot": "RKR14",
+          "t_end_s": 15.8367,
+          "t_start_s": 14.9081
+        },
+        {
+          "op": "travel",
+          "spot": "RKR15",
+          "t_end_s": 15.9701,
+          "t_start_s": 15.8367
+        },
+        {
+          "op": "weld",
+          "spot": "RKR15",
+          "t_end_s": 16.8988,
+          "t_start_s": 15.9701
+        },
+        {
+          "op": "travel",
+          "spot": "RKR16",
+          "t_end_s": 17.033,
+          "t_start_s": 16.8988
+        },
+        {
+          "op": "weld",
+          "spot": "RKR16",
+          "t_end_s": 17.9616,
+          "t_start_s": 17.033
+        },
+        {
+          "op": "travel",
+          "spot": "RKR17",
+          "t_end_s": 18.0965,
+          "t_start_s": 17.9616
+        },
+        {
+          "op": "weld",
+          "spot": "RKR17",
+          "t_end_s": 19.0251,
+          "t_start_s": 18.0965
+        },
+        {
+          "op": "travel",
+          "spot": "RKR18",
+          "t_end_s": 19.1605,
+          "t_start_s": 19.0251
+        },
+        {
+          "op": "weld",
+          "spot": "RKR18",
+          "t_end_s": 20.0892,
+          "t_start_s": 19.1605
+        },
+        {
+          "op": "travel",
+          "spot": "RKR19",
+          "t_end_s": 20.225,
+          "t_start_s": 20.0892
+        },
+        {
+          "op": "weld",
+          "spot": "RKR19",
+          "t_end_s": 21.1536,
+          "t_start_s": 20.225
+        },
+        {
+          "op": "travel",
+          "spot": "RKR20",
+          "t_end_s": 21.2896,
+          "t_start_s": 21.1536
+        },
+        {
+          "op": "weld",
+          "spot": "RKR20",
+          "t_end_s": 22.2183,
+          "t_start_s": 21.2896
+        },
+        {
+          "op": "travel",
+          "spot": "RKR21",
+          "t_end_s": 22.3544,
+          "t_start_s": 22.2183
+        },
+        {
+          "op": "weld",
+          "spot": "RKR21",
+          "t_end_s": 23.2831,
+          "t_start_s": 22.3544
+        },
+        {
+          "op": "travel",
+          "spot": "FRR01",
+          "t_end_s": 23.4235,
+          "t_start_s": 23.2831
+        },
+        {
+          "op": "travel",
+          "spot": "FRR01",
+          "t_end_s": 23.7358,
+          "t_start_s": 23.4235
+        },
+        {
+          "op": "travel",
+          "spot": "FRR01",
+          "t_end_s": 24.3328,
+          "t_start_s": 23.7358
+        },
+        {
+          "op": "travel",
+          "spot": "FRR01",
+          "t_end_s": 24.6729,
+          "t_start_s": 24.3328
+        },
+        {
+          "op": "weld",
+          "spot": "FRR01",
+          "t_end_s": 25.4015,
+          "t_start_s": 24.6729
+        },
+        {
+          "op": "travel",
+          "spot": "FRR02",
+          "t_end_s": 25.7986,
+          "t_start_s": 25.4015
+        },
+        {
+          "op": "weld",
+          "spot": "FRR02",
+          "t_end_s": 26.5273,
+          "t_start_s": 25.7986
+        },
+        {
+          "op": "travel",
+          "spot": "FRR03",
+          "t_end_s": 26.7498,
+          "t_start_s": 26.5273
+        },
+        {
+          "op": "weld",
+          "spot": "FRR03",
+          "t_end_s": 27.4784,
+          "t_start_s": 26.7498
+        },
+        {
+          "op": "travel",
+          "spot": "FRR04",
+          "t_end_s": 27.6316,
+          "t_start_s": 27.4784
+        },
+        {
+          "op": "weld",
+          "spot": "FRR04",
+          "t_end_s": 28.3602,
+          "t_start_s": 27.6316
+        },
+        {
+          "op": "travel",
+          "spot": "FRR05",
+          "t_end_s": 28.516,
+          "t_start_s": 28.3602
+        },
+        {
+          "op": "weld",
+          "spot": "FRR05",
+          "t_end_s": 29.2446,
+          "t_start_s": 28.516
+        },
+        {
+          "op": "travel",
+          "spot": "FRR06",
+          "t_end_s": 29.5482,
+          "t_start_s": 29.2446
+        },
+        {
+          "op": "weld",
+          "spot": "FRR06",
+          "t_end_s": 30.2768,
+          "t_start_s": 29.5482
+        },
+        {
+          "op": "travel",
+          "spot": "FRR07",
+          "t_end_s": 30.4407,
+          "t_start_s": 30.2768
+        },
+        {
+          "op": "weld",
+          "spot": "FRR07",
+          "t_end_s": 31.1694,
+          "t_start_s": 30.4407
+        },
+        {
+          "op": "travel",
+          "spot": "FRR08",
+          "t_end_s": 31.3364,
+          "t_start_s": 31.1694
+        },
+        {
+          "op": "weld",
+          "spot": "FRR08",
+          "t_end_s": 32.065,
+          "t_start_s": 31.3364
+        },
+        {
+          "op": "travel",
+          "spot": "FRR09",
+          "t_end_s": 32.3768,
+          "t_start_s": 32.065
+        },
+        {
+          "op": "weld",
+          "spot": "FRR09",
+          "t_end_s": 33.1054,
+          "t_start_s": 32.3768
+        },
+        {
+          "op": "travel",
+          "spot": "FRR10",
+          "t_end_s": 33.2828,
+          "t_start_s": 33.1054
+        },
+        {
+          "op": "weld",
+          "spot": "FRR10",
+          "t_end_s": 34.0114,
+          "t_start_s": 33.2828
+        },
+        {
+          "op": "travel",
+          "spot": "FRR11",
+          "t_end_s": 34.1929,
+          "t_start_s": 34.0114
+        },
+        {
+          "op": "weld",
+          "spot": "FRR11",
+          "t_end_s": 34.9216,
+          "t_start_s": 34.1929
+        },
+        {
+          "op": "home",
+          "t_end_s": 35.0308,
+          "t_start_s": 34.9216
+        },
+        {
+          "op": "home",
+          "t_end_s": 35.8073,
+          "t_start_s": 35.0308
+        }
+      ],
       "spots": [
         "RKR13",
         "RKR12",
@@ -25871,6 +27256,481 @@
     {
       "cycle_s": 36.5721,
       "robot": "R4",
+      "segments": [
+        {
+          "op": "home",
+          "spot": "RRR10",
+          "t_end_s": 0.8824,
+          "t_start_s": 0
+        },
+        {
+          "op": "home",
+          "spot": "RRR10",
+          "t_end_s": 1.0155,
+          "t_start_s": 0.8824
+        },
+        {
+          "op": "weld",
+          "spot": "RRR10",
+          "t_end_s": 1.6608,
+          "t_start_s": 1.0155
+        },
+        {
+          "op": "travel",
+          "spot": "RRR05",
+          "t_end_s": 1.7939,
+          "t_start_s": 1.6608
+        },
+        {
+          "op": "travel",
+          "spot": "RRR05",
+          "t_end_s": 2.3388,
+          "t_start_s": 1.7939
+        },
+        {
+          "op": "travel",
+          "spot": "RRR05",
+          "t_end_s": 2.4541,
+          "t_start_s": 2.3388
+        },
+        {
+          "op": "weld",
+          "spot": "RRR05",
+          "t_end_s": 3.0994,
+          "t_start_s": 2.4541
+        },
+        {
+          "op": "travel",
+          "spot": "RRR04",
+          "t_end_s": 3.2631,
+          "t_start_s": 3.0994
+        },
+        {
+          "op": "weld",
+          "spot": "RRR04",
+          "t_end_s": 3.9084,
+          "t_start_s": 3.2631
+        },
+        {
+          "op": "travel",
+          "spot": "RRR03",
+          "t_end_s": 4.6393,
+          "t_start_s": 3.9084
+        },
+        {
+          "op": "travel",
+          "spot": "RRR03",
+          "t_end_s": 5.3737,
+          "t_start_s": 4.6393
+        },
+        {
+          "op": "weld",
+          "spot": "RRR03",
+          "t_end_s": 6.019,
+          "t_start_s": 5.3737
+        },
+        {
+          "op": "travel",
+          "spot": "RRR02",
+          "t_end_s": 6.1343,
+          "t_start_s": 6.019
+        },
+        {
+          "op": "weld",
+          "spot": "RRR02",
+          "t_end_s": 6.7796,
+          "t_start_s": 6.1343
+        },
+        {
+          "op": "travel",
+          "spot": "RRR01",
+          "t_end_s": 6.894,
+          "t_start_s": 6.7796
+        },
+        {
+          "op": "weld",
+          "spot": "RRR01",
+          "t_end_s": 7.5393,
+          "t_start_s": 6.894
+        },
+        {
+          "op": "travel",
+          "spot": "RRR06",
+          "t_end_s": 7.6516,
+          "t_start_s": 7.5393
+        },
+        {
+          "op": "travel",
+          "spot": "RRR06",
+          "t_end_s": 7.9848,
+          "t_start_s": 7.6516
+        },
+        {
+          "op": "travel",
+          "spot": "RRR06",
+          "t_end_s": 8.103,
+          "t_start_s": 7.9848
+        },
+        {
+          "op": "weld",
+          "spot": "RRR06",
+          "t_end_s": 8.7483,
+          "t_start_s": 8.103
+        },
+        {
+          "op": "travel",
+          "spot": "RRR07",
+          "t_end_s": 8.8694,
+          "t_start_s": 8.7483
+        },
+        {
+          "op": "weld",
+          "spot": "RRR07",
+          "t_end_s": 9.5147,
+          "t_start_s": 8.8694
+        },
+        {
+          "op": "travel",
+          "spot": "RRR08",
+          "t_end_s": 9.6363,
+          "t_start_s": 9.5147
+        },
+        {
+          "op": "weld",
+          "spot": "RRR08",
+          "t_end_s": 10.2816,
+          "t_start_s": 9.6363
+        },
+        {
+          "op": "travel",
+          "spot": "RRR09",
+          "t_end_s": 10.4036,
+          "t_start_s": 10.2816
+        },
+        {
+          "op": "weld",
+          "spot": "RRR09",
+          "t_end_s": 11.0489,
+          "t_start_s": 10.4036
+        },
+        {
+          "op": "travel",
+          "spot": "RRR13",
+          "t_end_s": 11.168,
+          "t_start_s": 11.0489
+        },
+        {
+          "op": "travel",
+          "spot": "RRR13",
+          "t_end_s": 11.5818,
+          "t_start_s": 11.168
+        },
+        {
+          "op": "travel",
+          "spot": "RRR13",
+          "t_end_s": 11.7113,
+          "t_start_s": 11.5818
+        },
+        {
+          "op": "weld",
+          "spot": "RRR13",
+          "t_end_s": 12.3566,
+          "t_start_s": 11.7113
+        },
+        {
+          "op": "travel",
+          "spot": "RRR12",
+          "t_end_s": 12.4883,
+          "t_start_s": 12.3566
+        },
+        {
+          "op": "weld",
+          "spot": "RRR12",
+          "t_end_s": 13.1336,
+          "t_start_s": 12.4883
+        },
+        {
+          "op": "travel",
+          "spot": "RRR11",
+          "t_end_s": 13.2655,
+          "t_start_s": 13.1336
+        },
+        {
+          "op": "weld",
+          "spot": "RRR11",
+          "t_end_s": 13.9108,
+          "t_start_s": 13.2655
+        },
+        {
+          "op": "travel",
+          "spot": "RRU01",
+          "t_end_s": 14.0405,
+          "t_start_s": 13.9108
+        },
+        {
+          "op": "travel",
+          "spot": "RRU01",
+          "t_end_s": 14.8679,
+          "t_start_s": 14.0405
+        },
+        {
+          "op": "travel",
+          "spot": "RRU01",
+          "t_end_s": 15.1175,
+          "t_start_s": 14.8679
+        },
+        {
+          "op": "weld",
+          "spot": "RRU01",
+          "t_end_s": 16.0462,
+          "t_start_s": 15.1175
+        },
+        {
+          "op": "travel",
+          "spot": "RRU02",
+          "t_end_s": 16.2228,
+          "t_start_s": 16.0462
+        },
+        {
+          "op": "weld",
+          "spot": "RRU02",
+          "t_end_s": 17.1515,
+          "t_start_s": 16.2228
+        },
+        {
+          "op": "travel",
+          "spot": "RRU03",
+          "t_end_s": 17.323,
+          "t_start_s": 17.1515
+        },
+        {
+          "op": "weld",
+          "spot": "RRU03",
+          "t_end_s": 18.2516,
+          "t_start_s": 17.323
+        },
+        {
+          "op": "travel",
+          "spot": "RRU04",
+          "t_end_s": 18.5172,
+          "t_start_s": 18.2516
+        },
+        {
+          "op": "weld",
+          "spot": "RRU04",
+          "t_end_s": 19.4458,
+          "t_start_s": 18.5172
+        },
+        {
+          "op": "travel",
+          "spot": "RKR08",
+          "t_end_s": 19.6992,
+          "t_start_s": 19.4458
+        },
+        {
+          "op": "travel",
+          "spot": "RKR08",
+          "t_end_s": 20.5292,
+          "t_start_s": 19.6992
+        },
+        {
+          "op": "travel",
+          "spot": "RKR08",
+          "t_end_s": 20.6609,
+          "t_start_s": 20.5292
+        },
+        {
+          "op": "weld",
+          "spot": "RKR08",
+          "t_end_s": 21.5896,
+          "t_start_s": 20.6609
+        },
+        {
+          "op": "travel",
+          "spot": "RKR07",
+          "t_end_s": 21.7575,
+          "t_start_s": 21.5896
+        },
+        {
+          "op": "weld",
+          "spot": "RKR07",
+          "t_end_s": 22.6862,
+          "t_start_s": 21.7575
+        },
+        {
+          "op": "travel",
+          "spot": "RKR06",
+          "t_end_s": 22.8519,
+          "t_start_s": 22.6862
+        },
+        {
+          "op": "weld",
+          "spot": "RKR06",
+          "t_end_s": 23.7806,
+          "t_start_s": 22.8519
+        },
+        {
+          "op": "travel",
+          "spot": "RKR05",
+          "t_end_s": 23.9443,
+          "t_start_s": 23.7806
+        },
+        {
+          "op": "weld",
+          "spot": "RKR05",
+          "t_end_s": 24.8729,
+          "t_start_s": 23.9443
+        },
+        {
+          "op": "travel",
+          "spot": "RKR04",
+          "t_end_s": 25.0345,
+          "t_start_s": 24.8729
+        },
+        {
+          "op": "weld",
+          "spot": "RKR04",
+          "t_end_s": 25.9632,
+          "t_start_s": 25.0345
+        },
+        {
+          "op": "travel",
+          "spot": "RKR03",
+          "t_end_s": 26.1227,
+          "t_start_s": 25.9632
+        },
+        {
+          "op": "weld",
+          "spot": "RKR03",
+          "t_end_s": 27.0514,
+          "t_start_s": 26.1227
+        },
+        {
+          "op": "travel",
+          "spot": "RKR02",
+          "t_end_s": 27.2089,
+          "t_start_s": 27.0514
+        },
+        {
+          "op": "weld",
+          "spot": "RKR02",
+          "t_end_s": 28.1375,
+          "t_start_s": 27.2089
+        },
+        {
+          "op": "travel",
+          "spot": "RKR01",
+          "t_end_s": 28.293,
+          "t_start_s": 28.1375
+        },
+        {
+          "op": "weld",
+          "spot": "RKR01",
+          "t_end_s": 29.2216,
+          "t_start_s": 28.293
+        },
+        {
+          "op": "travel",
+          "spot": "XRR07",
+          "t_end_s": 29.367,
+          "t_start_s": 29.2216
+        },
+        {
+          "op": "travel",
+          "spot": "XRR07",
+          "t_end_s": 29.8829,
+          "t_start_s": 29.367
+        },
+        {
+          "op": "travel",
+          "spot": "XRR07",
+          "t_end_s": 30.0106,
+          "t_start_s": 29.8829
+        },
+        {
+          "op": "weld",
+          "spot": "XRR07",
+          "t_end_s": 30.6726,
+          "t_start_s": 30.0106
+        },
+        {
+          "op": "travel",
+          "spot": "XRR06",
+          "t_end_s": 30.8446,
+          "t_start_s": 30.6726
+        },
+        {
+          "op": "weld",
+          "spot": "XRR06",
+          "t_end_s": 31.5066,
+          "t_start_s": 30.8446
+        },
+        {
+          "op": "travel",
+          "spot": "XRR05",
+          "t_end_s": 31.7501,
+          "t_start_s": 31.5066
+        },
+        {
+          "op": "weld",
+          "spot": "XRR05",
+          "t_end_s": 32.4121,
+          "t_start_s": 31.7501
+        },
+        {
+          "op": "travel",
+          "spot": "XRR04",
+          "t_end_s": 32.5842,
+          "t_start_s": 32.4121
+        },
+        {
+          "op": "weld",
+          "spot": "XRR04",
+          "t_end_s": 33.2461,
+          "t_start_s": 32.5842
+        },
+        {
+          "op": "travel",
+          "spot": "XRR03",
+          "t_end_s": 33.4949,
+          "t_start_s": 33.2461
+        },
+        {
+          "op": "weld",
+          "spot": "XRR03",
+          "t_end_s": 34.1568,
+          "t_start_s": 33.4949
+        },
+        {
+          "op": "travel",
+          "spot": "XRR02",
+          "t_end_s": 34.3291,
+          "t_start_s": 34.1568
+        },
+        {
+          "op": "weld",
+          "spot": "XRR02",
+          "t_end_s": 34.991,
+          "t_start_s": 34.3291
+        },
+        {
+          "op": "travel",
+          "spot": "XRR01",
+          "t_end_s": 35.2494,
+          "t_start_s": 34.991
+        },
+        {
+          "op": "weld",
+          "spot": "XRR01",
+          "t_end_s": 35.9114,
+          "t_start_s": 35.2494
+        },
+        {
+          "op": "home",
+          "t_end_s": 36.5721,
+          "t_start_s": 35.9114
+        }
+      ],
       "spots": [
         "RRR10",
         "RRR05",
