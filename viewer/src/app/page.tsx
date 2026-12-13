@@ -145,18 +145,18 @@ export default function Page() {
         </div>
         <ChecksRail model={model} />
       </div>
-      <div className="border-t border-slate-800 bg-[#0e1116] px-3 pb-2 pt-1.5">
+      <div className="flex h-[268px] shrink-0 flex-col border-t border-slate-800 bg-[#0e1116] px-3 pb-2 pt-1.5">
         <div className="mb-1 flex items-center gap-4">
           <Transport />
           <div className="min-w-0 flex-1">
             <Scrubber />
           </div>
         </div>
-        <div className="flex gap-3">
-          <div className="w-[380px] shrink-0 rounded border border-slate-800 bg-black/20">
+        <div className="flex min-h-0 flex-1 gap-3">
+          <div className="w-[380px] shrink-0 overflow-hidden rounded border border-slate-800 bg-black/20">
             <CycleChart model={model} />
           </div>
-          <div className="min-w-0 flex-1 rounded border border-slate-800 bg-black/20 p-2">
+          <div className="min-w-0 flex-1 overflow-y-auto rounded border border-slate-800 bg-black/20 p-2">
             <Gantt model={model} onSelectSpot={handleSelectSpotById} />
           </div>
         </div>

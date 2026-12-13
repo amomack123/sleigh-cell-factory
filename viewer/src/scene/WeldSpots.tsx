@@ -17,6 +17,7 @@ export function WeldSpots({
   onSelect: (spot: SimSpot) => void;
 }) {
   const meshRef = useRef<THREE.InstancedMesh>(null);
+  const pickRef = useRef<THREE.InstancedMesh>(null);
 
   const robotColor = useMemo(() => {
     const map = new Map<string, string>();
@@ -32,8 +33,10 @@ export function WeldSpots({
 
   useLayoutEffect(() => {
     const mesh = meshRef.current;
-    if (!mesh) return;
+    const pick = pickRef.current;
+    if (!mesh || !pick) return;
     const m = new THREE.Matrix4();
+    const p = new THREE.Matrix4();
     const c = new THREE.Color();
     spots.forEach((s, i) => {
       const scale = s.unreachable ? 1.8 : 1;
@@ -42,9 +45,11 @@ export function WeldSpots({
       mesh.setMatrixAt(i, m);
       c.set(s.unreachable ? UNREACHABLE_COLOR : s.robot ? robotColor.get(s.robot)! : "#6b7280");
       mesh.setColorAt(i, c);
+      pick.setMatrixAt(i, p.identity().setPosition(s.p_m[0], s.p_m[1], s.p_m[2]));
     });
     mesh.instanceMatrix.needsUpdate = true;
     if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
+    pick.instanceMatrix.needsUpdate = true;
   }, [spots, robotColor]);
 
   const handleClick = (e: ThreeEvent<MouseEvent>) => {
@@ -53,9 +58,16 @@ export function WeldSpots({
   };
 
   return (
-    <instancedMesh ref={meshRef} args={[undefined, undefined, spots.length]} onClick={handleClick}>
-      <sphereGeometry args={[R, 12, 10]} />
-      <meshStandardMaterial toneMapped={false} />
-    </instancedMesh>
+    <group>
+      <instancedMesh ref={meshRef} args={[undefined, undefined, spots.length]}>
+        <sphereGeometry args={[R, 12, 10]} />
+        <meshStandardMaterial toneMapped={false} />
+      </instancedMesh>
+      {/* invisible enlarged targets so 16 mm spots are clickable when zoomed out */}
+      <instancedMesh ref={pickRef} args={[undefined, undefined, spots.length]} onClick={handleClick}>
+        <sphereGeometry args={[0.06, 8, 6]} />
+        <meshBasicMaterial colorWrite={false} depthWrite={false} depthTest={false} transparent opacity={0} />
+      </instancedMesh>
+    </group>
   );
 }

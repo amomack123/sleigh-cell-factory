@@ -271,10 +271,12 @@ export function adapt(bundle: Bundle, planId: string, planLabel: string, mock: b
     };
   });
 
+  // The shared time scale always reaches takt so the Gantt takt marker is on-plot.
   const duration = Math.max(
     ...robots.map((r) => (r.result?.waypoints?.length ? r.result.waypoints[r.result.waypoints.length - 1].t_s : 0)),
     ...robots.map((r) => r.result?.cycle_s ?? 0),
-    results.makespan_s
+    results.makespan_s,
+    results.takt_s
   );
 
   const { status, reasons } = overallStatus(results, checks);

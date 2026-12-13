@@ -31,7 +31,7 @@ export function CellScene({
 }) {
   return (
     <Canvas
-      camera={{ position: [4.5, -5.5, 4], fov: 45, near: 0.05, far: 100 }}
+      camera={{ position: [4.8, 4.2, 5.6], fov: 45, near: 0.05, far: 100 }}
       style={{ background: "#0b0d11" }}
       dpr={[1, 2]}
     >
@@ -51,7 +51,7 @@ export function CellScene({
         ))}
         <Trajectories robots={model.robots} visible={toggles.trajectories} />
       </group>
-      <OrbitControls makeDefault target={[0, 0, 0.8]} enableDamping dampingFactor={0.12} />
+      <OrbitControls makeDefault target={[0, 0.85, 0]} enableDamping dampingFactor={0.12} />
     </Canvas>
   );
 }
