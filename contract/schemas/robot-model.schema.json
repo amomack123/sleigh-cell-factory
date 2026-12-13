@@ -1,0 +1,67 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "RobotModel (solver contract v1)",
+  "type": "object",
+  "required": ["schema_version", "model_id", "name", "reach_m", "kinematics", "joints", "timing", "link_radii_m"],
+  "properties": {
+    "schema_version": { "type": "integer", "minimum": 1 },
+    "model_id": { "type": "string", "minLength": 1 },
+    "name": { "type": "string", "minLength": 1 },
+    "reach_m": { "type": "number", "exclusiveMinimum": 0 },
+    "kinematics": { "$ref": "#/definitions/OpwParams" },
+    "joints": { "type": "array", "minItems": 6, "maxItems": 6, "items": { "$ref": "#/definitions/JointSpec" } },
+    "timing": { "$ref": "#/definitions/Timing" },
+    "link_radii_m": { "$ref": "#/definitions/LinkRadii" }
+  },
+  "definitions": {
+    "JointSpec": {
+      "type": "object",
+      "required": ["name", "min_rad", "max_rad", "vmax_rad_s"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "min_rad": { "type": "number" },
+        "max_rad": { "type": "number" },
+        "vmax_rad_s": { "type": "number", "exclusiveMinimum": 0 },
+        "source": {}
+      }
+    },
+    "OpwParams": {
+      "type": "object",
+      "required": ["type", "a1_m", "a2_m", "b_m", "c1_m", "c2_m", "c3_m", "c4_m", "offsets_rad", "sign_corrections"],
+      "properties": {
+        "type": { "const": "opw" },
+        "a1_m": { "type": "number" },
+        "a2_m": { "type": "number" },
+        "b_m": { "type": "number" },
+        "c1_m": { "type": "number" },
+        "c2_m": { "type": "number" },
+        "c3_m": { "type": "number" },
+        "c4_m": { "type": "number" },
+        "offsets_rad": { "type": "array", "minItems": 6, "maxItems": 6, "items": { "type": "number" } },
+        "sign_corrections": { "type": "array", "minItems": 6, "maxItems": 6, "items": { "enum": [1, -1] } },
+        "source": { "type": "string" }
+      }
+    },
+    "Timing": {
+      "type": "object",
+      "required": ["t_acc_s", "settle_s", "calibration"],
+      "properties": {
+        "t_acc_s": { "type": "number", "exclusiveMinimum": 0 },
+        "settle_s": { "type": "number", "minimum": 0 },
+        "calibration": { "type": "string", "minLength": 1 },
+        "source": {}
+      }
+    },
+    "LinkRadii": {
+      "type": "object",
+      "required": ["base", "upper_arm", "forearm", "wrist"],
+      "properties": {
+        "base": { "type": "number", "minimum": 0 },
+        "upper_arm": { "type": "number", "minimum": 0 },
+        "forearm": { "type": "number", "minimum": 0 },
+        "wrist": { "type": "number", "minimum": 0 },
+        "source": { "type": "string" }
+      }
+    }
+  }
+}

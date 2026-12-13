@@ -1,0 +1,90 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Results (solver contract v1)",
+  "type": "object",
+  "required": ["schema_version", "body_id", "cell_id", "takt_s", "makespan_s", "lower_bound_s", "model_note", "timing_calibration", "robots", "spots", "unreachable", "interlocks", "moves", "infeasible"],
+  "properties": {
+    "schema_version": { "type": "integer", "minimum": 1 },
+    "body_id": { "type": "string", "minLength": 1 },
+    "cell_id": { "type": "string", "minLength": 1 },
+    "takt_s": { "type": "number", "exclusiveMinimum": 0 },
+    "makespan_s": { "type": "number", "minimum": 0 },
+    "lower_bound_s": { "type": "number", "minimum": 0 },
+    "model_note": { "type": "string", "minLength": 1 },
+    "timing_calibration": { "type": "string", "minLength": 1 },
+    "robots": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/RobotResult" } },
+    "spots": { "type": "array", "items": { "$ref": "#/definitions/SpotResult" } },
+    "unreachable": { "type": "array", "items": { "$ref": "#/definitions/Unreachable" } },
+    "interlocks": { "type": "array", "items": { "$ref": "#/definitions/Interlock" } },
+    "moves": { "type": "array", "items": { "$ref": "#/definitions/Move" } },
+    "infeasible": { "type": "boolean" }
+  },
+  "definitions": {
+    "Q6": { "type": "array", "items": { "type": "number" }, "minItems": 6, "maxItems": 6 },
+    "Waypoint": {
+      "type": "object",
+      "required": ["t_s", "q_rad"],
+      "properties": {
+        "t_s": { "type": "number", "minimum": 0 },
+        "q_rad": { "$ref": "#/definitions/Q6" }
+      }
+    },
+    "RobotResult": {
+      "type": "object",
+      "required": ["robot", "spots", "cycle_s", "travel_s", "weld_s", "wait_s"],
+      "properties": {
+        "robot": { "type": "string", "minLength": 1 },
+        "spots": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "cycle_s": { "type": "number", "minimum": 0 },
+        "travel_s": { "type": "number", "minimum": 0 },
+        "weld_s": { "type": "number", "minimum": 0 },
+        "wait_s": { "type": "number", "minimum": 0 },
+        "waypoints": { "type": "array", "items": { "$ref": "#/definitions/Waypoint" } }
+      }
+    },
+    "SpotResult": {
+      "type": "object",
+      "required": ["spot", "robot", "psi_rad", "q_rad", "dwell_s", "min_clearance_m"],
+      "properties": {
+        "spot": { "type": "string", "minLength": 1 },
+        "robot": { "type": ["string", "null"] },
+        "psi_rad": { "type": ["number", "null"] },
+        "q_rad": { "anyOf": [{ "type": "null" }, { "$ref": "#/definitions/Q6" }] },
+        "dwell_s": { "type": "number", "minimum": 0 },
+        "min_clearance_m": { "type": ["number", "null"] }
+      }
+    },
+    "Unreachable": {
+      "type": "object",
+      "required": ["spot", "reason", "closest_miss_mm", "detail"],
+      "properties": {
+        "spot": { "type": "string", "minLength": 1 },
+        "reason": { "enum": ["out_of_reach", "joint_limit", "singular", "collision"] },
+        "closest_miss_mm": { "type": ["number", "null"] },
+        "detail": { "type": "string", "minLength": 1 }
+      }
+    },
+    "Interlock": {
+      "type": "object",
+      "required": ["robot", "zone", "request_after", "released_by"],
+      "properties": {
+        "robot": { "type": "string", "minLength": 1 },
+        "zone": { "type": "string", "minLength": 1 },
+        "request_after": { "type": "string", "minLength": 1 },
+        "released_by": { "type": "string", "minLength": 1 }
+      }
+    },
+    "Move": {
+      "type": "object",
+      "required": ["spot", "from", "to", "makespan_before_s", "makespan_after_s", "kept"],
+      "properties": {
+        "spot": { "type": "string", "minLength": 1 },
+        "from": { "type": "string", "minLength": 1 },
+        "to": { "type": "string", "minLength": 1 },
+        "makespan_before_s": { "type": "number", "minimum": 0 },
+        "makespan_after_s": { "type": "number", "minimum": 0 },
+        "kept": { "type": "boolean" }
+      }
+    }
+  }
+}

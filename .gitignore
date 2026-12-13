@@ -1,0 +1,6 @@
+node_modules
+.next
+/viewer/out/
+/viewer/public/data/
+.env*
+.DS_Store
