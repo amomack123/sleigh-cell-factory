@@ -38,7 +38,8 @@ export interface RobotModel {
   reach_m: number;
   kinematics: OpwParams;
   joints: JointSpec[];          // length 6
-  amax_rad_s2: number[] | number | null;
+  /** Timing model: a_max_j = vmax_j / t_acc_s; settle_s is added once per stop at a weld spot. */
+  timing: { t_acc_s: number; settle_s: number; calibration: string; source?: unknown };
   link_radii_m: { base: number; upper_arm: number; forearm: number; wrist: number; source?: string };
   [extra: string]: unknown;
 }

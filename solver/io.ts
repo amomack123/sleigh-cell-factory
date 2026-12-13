@@ -142,6 +142,8 @@ export function loadRobotModel(raw: unknown, file = "robot"): Loaded<RobotModel>
     if (isNum(j.min_rad) && isNum(j.max_rad) && !(j.min_rad < j.max_rad))
       problems.push(`${where}: min_rad (${j.min_rad}) must be below max_rad (${j.max_rad})`);
   });
+  if (!isObj(raw.timing)) problems.push("timing must be {t_acc_s, settle_s, calibration}");
+  else { needNum(raw.timing, "t_acc_s", "timing", problems, 1e-6); needNum(raw.timing, "settle_s", "timing", problems, 0); }
   if (problems.length) throw new ValidationError(file, problems);
   return { value: raw as unknown as RobotModel, warnings: [] };
 }
