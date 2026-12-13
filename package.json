@@ -1,18 +1,30 @@
 {
-  "name": "factory-vercel-hackathon",
-  "version": "1.0.0",
-  "main": "index.js",
+  "name": "cellplan",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Weld-cell change-intake solver (Person A) + data contract, mock fixtures and viewer (Person B)",
+  "type": "module",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "cellplan": "tsx cli/cellplan.ts",
+    "viewer:data": "tsx scripts/export-viewer.ts",
+    "quickview": "cd quickview && python3 -m http.server 8000",
+    "viewer": "cd viewer && CELLPLAN_DATA_DIR=../out/reference_station npm run dev",
     "fixtures:generate": "node fixtures/mock/generate.mjs",
-    "validate:fixtures": "node contract/validate.mjs fixtures"
+    "validate:fixtures": "node contract/validate.mjs fixtures",
+    "validate:out": "node contract/validate.mjs out/reference_station"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "description": "",
+  "license": "MIT",
+  "dependencies": {
+    "highs": "^1.16.0"
+  },
   "devDependencies": {
+    "@types/node": "^26.6.12",
     "ajv": "^8.20.0",
-    "droid": "^1.33.0"
+    "droid": "^1.33.0",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
   }
 }

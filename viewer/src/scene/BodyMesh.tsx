@@ -1,14 +1,16 @@
 "use client";
 
-// The sleigh body: Person A's collision boxes drawn red with gold edges (D5),
-// plus the optional cosmetic sleigh trim (runners, curled prow, seat back),
-// which is toggleable and labelled "cosmetic, not collision geometry".
+// The body: Person A's collision boxes drawn as matte primer grey with hairline edges
+// (originally red with gold edges, D5; restyled for the plant-floor look), plus the optional
+// cosmetic sleigh trim (runners, curled prow, seat back), which is toggleable and labelled
+// "cosmetic, not collision geometry".
 import { useMemo } from "react";
 import * as THREE from "three";
 import type { Box } from "@/contract/types";
+import { HMI } from "@/panels/theme";
 
-const BODY_RED = "#b91c1c";
-const GOLD = "#eab308";
+const BODY_RED = HMI.body; // primer grey (name kept from the original palette)
+const GOLD = HMI.steel;    // brushed steel trim
 
 function RedBox({ box }: { box: Box }) {
   const { size, center } = useMemo(() => {
@@ -29,10 +31,10 @@ function RedBox({ box }: { box: Box }) {
     <group position={center}>
       <mesh>
         <boxGeometry args={size} />
-        <meshStandardMaterial color={BODY_RED} metalness={0.25} roughness={0.5} />
+        <meshStandardMaterial color={BODY_RED} metalness={0.15} roughness={0.75} transparent opacity={0.92} />
       </mesh>
       <lineSegments geometry={edges}>
-        <lineBasicMaterial color={GOLD} />
+        <lineBasicMaterial color={HMI.bodyEdge} transparent opacity={0.5} />
       </lineSegments>
     </group>
   );

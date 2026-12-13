@@ -35,7 +35,7 @@ function CylinderBetween({
   return (
     <mesh position={position} quaternion={quaternion}>
       <cylinderGeometry args={[radius, radius, length, 20]} />
-      <meshStandardMaterial color={color} metalness={0.35} roughness={0.45} />
+      <meshStandardMaterial color={color} metalness={0.25} roughness={0.55} />
     </mesh>
   );
 }
@@ -86,13 +86,13 @@ export const ProceduralRobot = forwardRef<RobotRendererHandle, RobotRendererProp
         {/* pedestal: base_link at z=0, joint 1 at (0,0,c1) */}
         <mesh position={[0, 0, j1.offset[2] / 2]}>
           <cylinderGeometry args={[radii.base, radii.base * 1.1, j1.offset[2], 24]} />
-          <meshStandardMaterial color={color} metalness={0.35} roughness={0.45} />
+          <meshStandardMaterial color="#565d66" metalness={0.45} roughness={0.5} />
         </mesh>
         <group ref={(g) => { jointRefs.current[0] = g; }} position={j1.offset}>
           {/* joint 1 housing */}
           <mesh>
             <sphereGeometry args={[radii.base * 0.75, 20, 16]} />
-            <meshStandardMaterial color={color} metalness={0.35} roughness={0.45} />
+            <meshStandardMaterial color={color} metalness={0.25} roughness={0.55} />
           </mesh>
           {/* shoulder link out to joint 2 at (a1,0,0) */}
           {j2.offset[0] !== 0 && (
@@ -102,21 +102,21 @@ export const ProceduralRobot = forwardRef<RobotRendererHandle, RobotRendererProp
             {/* upper arm: joint 2 to joint 3 at (0,0,c2) */}
             <mesh>
               <sphereGeometry args={[radii.upper_arm, 20, 16]} />
-              <meshStandardMaterial color={color} metalness={0.35} roughness={0.45} />
+              <meshStandardMaterial color={color} metalness={0.25} roughness={0.55} />
             </mesh>
             <CylinderBetween from={[0, 0, 0]} to={j3.offset} radius={radii.upper_arm} color={color} />
             <group ref={(g) => { jointRefs.current[2] = g; }} position={j3.offset}>
               {/* forearm: joint 3 to the wrist centre at (a2,0,c3) */}
               <mesh>
                 <sphereGeometry args={[radii.forearm, 20, 16]} />
-                <meshStandardMaterial color={color} metalness={0.35} roughness={0.45} />
+                <meshStandardMaterial color={color} metalness={0.25} roughness={0.55} />
               </mesh>
               <CylinderBetween from={[0, 0, 0]} to={j4.offset} radius={radii.forearm} color={color} />
               <group ref={(g) => { jointRefs.current[3] = g; }} position={j4.offset}>
                 {/* wrist centre */}
                 <mesh>
                   <sphereGeometry args={[radii.wrist, 18, 14]} />
-                  <meshStandardMaterial color={color} metalness={0.35} roughness={0.45} />
+                  <meshStandardMaterial color={color} metalness={0.25} roughness={0.55} />
                 </mesh>
                 <group ref={(g) => { jointRefs.current[4] = g; }}>
                   <group ref={(g) => { jointRefs.current[5] = g; }}>
@@ -125,25 +125,25 @@ export const ProceduralRobot = forwardRef<RobotRendererHandle, RobotRendererProp
                     <group position={chain.end}>
                       <mesh>
                         <cylinderGeometry args={[radii.wrist * 0.9, radii.wrist * 0.9, 0.05, 20]} />
-                        <meshStandardMaterial color="#9ca3af" metalness={0.5} roughness={0.4} />
+                        <meshStandardMaterial color="#8d959e" metalness={0.6} roughness={0.35} />
                       </mesh>
                       {/* gun capsule from the flange toward the TCP (labelled assumption) */}
                       <CylinderBetween
                         from={[0, 0, 0]}
                         to={[tool.tcp.p_m[0], tool.tcp.p_m[1], Math.max(0, tool.tcp.p_m[2] - tool.throat_m)]}
                         radius={tool.radius_m * 0.5}
-                        color="#6b7280"
+                        color="#3e444b"
                       />
                       <CylinderBetween
                         from={[tool.tcp.p_m[0], tool.tcp.p_m[1], Math.max(0, tool.tcp.p_m[2] - tool.throat_m)]}
                         to={tool.tcp.p_m}
                         radius={tool.radius_m * 0.18}
-                        color="#d1d5db"
+                        color="#cfd4d9"
                       />
                       {/* TCP tip */}
                       <mesh position={tool.tcp.p_m}>
                         <sphereGeometry args={[0.02, 12, 10]} />
-                        <meshStandardMaterial color="#f8fafc" emissive="#f8fafc" emissiveIntensity={0.6} />
+                        <meshStandardMaterial color="#f2f4f6" emissive="#f2f4f6" emissiveIntensity={0.4} />
                       </mesh>
                     </group>
                   </group>

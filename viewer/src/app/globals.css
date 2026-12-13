@@ -1,13 +1,62 @@
 @import "tailwindcss";
 
+/* Plant-floor HMI: graphite surfaces, hairline rules, one safety-amber accent for status,
+   red reserved for FAIL and unreachable. Tokens are used as Tailwind utilities
+   (bg-panel, border-rule, text-ink-2, text-amber, text-fail, font-mono ...). */
+@theme {
+  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, "SF Mono", Menlo, monospace;
+
+  --color-bg: #0c0e10;
+  --color-panel: #121519;
+  --color-panel-2: #171b20;
+  --color-well: #0e1013;
+  --color-rule: #262b31;
+  --color-rule-2: #1c2025;
+  --color-ink: #dfe3e7;
+  --color-ink-2: #a2aab3;
+  --color-ink-3: #6c757f;
+  --color-amber: #f0a500;
+  --color-amber-dim: #6b4a06;
+  --color-fail: #e5484d;
+  --color-fail-dim: #3a1517;
+  --color-travel: #4a525c;
+  --color-home: #343a42;
+}
+
 html,
 body {
-  background: #0b0d11;
-  color: #e2e8f0;
-  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--color-bg);
+  color: var(--color-ink);
+}
+
+body {
+  font-family: var(--font-sans);
+  font-feature-settings: "tnum" 1;
+}
+
+/* every value is tabular */
+.font-mono,
+.num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums slashed-zero;
+}
+
+/* small caps label used for every panel and field heading */
+.label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ink-3);
 }
 
 * {
   scrollbar-width: thin;
-  scrollbar-color: #334155 transparent;
+  scrollbar-color: #2e343b transparent;
+}
+
+:focus-visible {
+  outline: 1px solid var(--color-amber);
+  outline-offset: 1px;
 }

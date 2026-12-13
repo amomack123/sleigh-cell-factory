@@ -1,45 +1,20 @@
-// OPW forward kinematics and a renderable joint chain derived from the OPW parameters.
+// Forward kinematics for drawing. Poses come from the SOLVER's own kinematics (src/solver/, copied
+// from ../solver by scripts/sync-solver.mjs), so the viewer draws arms exactly where the solver
+// planned them. The renderable joint chain below is derived from the OPW parameters and is tested
+// to agree with the solver's FK.
 // Convention (decision D4): theta_i = q_rad[i] * sign_corrections[i] - offsets_rad[i].
 // Tool.tcp is applied to the OPW end frame, which equals the URDF tool0 frame.
 import type { OpwParams, Pose, RobotInstance, RobotModel, Vec3 } from "@/contract/types";
-import { axisAngle, compose, IDENTITY, matMul, matVec, poseFromSpec } from "./math";
+import { fk as solverFk, opwFk as solverOpwFk, placeRobot } from "@/solver/kin";
+import { axisAngle, compose, IDENTITY, matVec } from "./math";
 
 function internalAngles(k: OpwParams, q: number[]): number[] {
   return q.map((qi, i) => qi * k.sign_corrections[i] - k.offsets_rad[i]);
 }
 
-/**
- * OPW forward kinematics: pose of the OPW end frame (URDF tool0) in the robot
- * base_link frame. Same formulas as the reference implementation in
- * fixtures/mock/kinematics.mjs, which was verified against the URDF chain.
- */
+/** OPW forward kinematics (solver implementation): OPW end frame (URDF tool0) in base_link. */
 export function opwFk(k: OpwParams, q: number[]): Pose {
-  const t = internalAngles(k, q);
-  const psi3 = Math.atan2(k.a2_m, k.c3_m);
-  const kk = Math.hypot(k.a2_m, k.c3_m);
-  const cx1 = k.c2_m * Math.sin(t[1]) + kk * Math.sin(t[1] + t[2] + psi3) + k.a1_m;
-  const cy1 = k.b_m;
-  const cz1 = k.c2_m * Math.cos(t[1]) + kk * Math.cos(t[1] + t[2] + psi3);
-  const c0: Vec3 = [
-    cx1 * Math.cos(t[0]) - cy1 * Math.sin(t[0]),
-    cx1 * Math.sin(t[0]) + cy1 * Math.cos(t[0]),
-    cz1 + k.c1_m,
-  ];
-  const [s1, s2, s3, s4, s5, s6] = t.map(Math.sin);
-  const [c1, c2, c3, c4, c5, c6] = t.map(Math.cos);
-  const r0c = [
-    [c1 * c2 * c3 - c1 * s2 * s3, -s1, c1 * c2 * s3 + c1 * s2 * c3],
-    [s1 * c2 * c3 - s1 * s2 * s3, c1, s1 * c2 * s3 + s1 * s2 * c3],
-    [-s2 * c3 - c2 * s3, 0, -s2 * s3 + c2 * c3],
-  ] as const;
-  const rce = [
-    [c4 * c5 * c6 - s4 * s6, -c4 * c5 * s6 - s4 * c6, c4 * s5],
-    [s4 * c5 * c6 + c4 * s6, -s4 * c5 * s6 + c4 * c6, s4 * s5],
-    [-s5 * c6, s5 * s6, c5],
-  ] as const;
-  const R = matMul(r0c as unknown as Pose["R"], rce as unknown as Pose["R"]);
-  const p: Vec3 = [c0[0] + R[0][2] * k.c4_m, c0[1] + R[1][2] * k.c4_m, c0[2] + R[2][2] * k.c4_m];
-  return { p, R };
+  return solverOpwFk(k, q) as Pose;
 }
 
 /**
@@ -84,9 +59,9 @@ export function chainFk(k: OpwParams, q: number[]): Pose {
   return compose(T, { p: chain.end, R: IDENTITY });
 }
 
-/** World pose of the TCP: base * FK(q) * tool.tcp (decision D4). */
+/** World pose of the TCP: base * FK(q) * tool.tcp (decision D4), computed by the solver. */
 export function tcpWorld(instance: RobotInstance, model: RobotModel, q: number[]): Pose {
-  return compose(compose(poseFromSpec(instance.base), opwFk(model.kinematics, q)), poseFromSpec(instance.tool.tcp));
+  return solverFk(placeRobot(instance as never, model as never), q).tip as Pose;
 }
 
 /** TCP position only, for trajectory sampling. */

@@ -126,9 +126,12 @@ for (const [label, pdir] of planDirs) {
   for (const u of results.unreachable ?? []) {
     if (!spotIds.has(u.spot)) bad(`${tag}results.json: unreachable spot "${u.spot}" is not in body.json`);
   }
+  // additive (Person A): when cell.json has no hand-drawn zones the solver generates grid cells and
+  // lists them in results.zones_used; an interlock may name either
+  const usedZoneIds = new Set((results.zones_used ?? []).map((z) => z.id));
   for (const it of results.interlocks ?? []) {
     knownRobot(it.robot, 'interlock');
-    if (!zoneIds.has(it.zone)) bad(`${tag}results.json: interlock zone "${it.zone}" is not in cell.json`);
+    if (!zoneIds.has(it.zone) && !usedZoneIds.has(it.zone)) bad(`${tag}results.json: interlock zone "${it.zone}" is not in cell.json or results.zones_used`);
   }
   for (const m of results.moves ?? []) {
     if (!spotIds.has(m.spot)) bad(`${tag}results.json: move spot "${m.spot}" is not in body.json`);
