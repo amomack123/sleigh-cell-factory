@@ -11,12 +11,15 @@ Root tooling (plain Node 20, no build step):
 - `npm run fixtures:generate` - regenerate the mock bundle
 - `npm run validate:fixtures` - validate `fixtures/`; `node contract/validate.mjs <dir>` validates any bundle, including `out/`
 
-Viewer (planned; the viewer agent owns these and will correct them):
+Viewer (owned by the viewer agent):
 
-- `cd viewer && npm run dev` - dev server
-- `cd viewer && npm run build` - static export
-- `cd viewer && npm run test` - vitest unit tests
-- `cd viewer && npm run lint` - lint
+- `cd viewer && npm run dev` - sync data, then start the dev server
+- `cd viewer && npm run build` - sync data, then produce the static export in `viewer/out/`
+- `cd viewer && npm run test` - vitest unit tests (kinematics, interpolation, adapter, fixture FK cross-check)
+- `cd viewer && npm run lint` - ESLint
+- `cd viewer && npm run typecheck` - `tsc --noEmit`
+- `cd viewer && node scripts/sync-data.mjs` - copy a plan bundle into `viewer/public/data/` and write `manifest.json`; source is `CELLPLAN_DATA_DIR` when set, else `../out` when it holds `results.json`, else `../fixtures`
+- Serve the export with any static server, e.g. `cd viewer/out && python3 -m http.server 4180`
 
 ## Coding Style & Naming Conventions
 
