@@ -48,6 +48,7 @@ npm run cellplan -- run --body fixtures/reference_station/body.json \
 ```sh
 npm run viewer:data            # writes quickview/data.json from a full planner run
 npm run quickview              # static viewer at http://localhost:8000
+npm run viewer                 # Person B's Next.js viewer on the real bundle, http://localhost:3000
 # open http://localhost:8000
 ```
 

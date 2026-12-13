@@ -10,6 +10,7 @@
     "cellplan": "tsx cli/cellplan.ts",
     "viewer:data": "tsx scripts/export-viewer.ts",
     "quickview": "cd quickview && python3 -m http.server 8000",
+    "viewer": "cd viewer && CELLPLAN_DATA_DIR=../out/reference_station npm run dev",
     "fixtures:generate": "node fixtures/mock/generate.mjs",
     "validate:fixtures": "node contract/validate.mjs fixtures",
     "validate:out": "node contract/validate.mjs out/reference_station"
