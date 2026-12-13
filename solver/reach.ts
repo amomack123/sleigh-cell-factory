@@ -56,7 +56,12 @@ export function obstaclesOf(body: Body, cell: Cell): Box[] {
 
 /** Clearance of the arm at q: min over capsules and boxes of (segment distance - radius). Capped for speed. */
 export function armClearance(r: PlacedRobot, q: Q, boxes: Box[], cap = Infinity): number {
-  let best = cap;
+  return armClearanceDetail(r, q, boxes, cap).clearance_m;
+}
+
+/** Same as armClearance, also naming the capsule and box that set the minimum. */
+export function armClearanceDetail(r: PlacedRobot, q: Q, boxes: Box[], cap = Infinity): { clearance_m: number; link: string; box: string } {
+  let best = cap, link = "", boxId = "";
   for (const c of capsules(r, q)) {
     const lo: Vec3 = [Math.min(c.a[0], c.b[0]), Math.min(c.a[1], c.b[1]), Math.min(c.a[2], c.b[2])];
     const hi: Vec3 = [Math.max(c.a[0], c.b[0]), Math.max(c.a[1], c.b[1]), Math.max(c.a[2], c.b[2])];
@@ -69,10 +74,10 @@ export function armClearance(r: PlacedRobot, q: Q, boxes: Box[], cap = Infinity)
       }
       if (Math.sqrt(g2) - c.r >= best) continue;
       const d = distSegmentBox(c.a, c.b, b) - c.r;
-      if (d < best) best = d;
+      if (d < best) { best = d; link = c.name; boxId = b.id; }
     }
   }
-  return best;
+  return { clearance_m: best, link, box: boxId };
 }
 
 /** How far (m) the wrist centre for this TCP target lies outside the arm's spherical shell. */
@@ -142,11 +147,12 @@ export function reachOne(
         note("singular", short, w < opt.minElbow ? `elbow near stretched singularity (w=${w.toFixed(3)})` : `wrist near singularity (|sin J5|=${ws.toFixed(3)})`);
         continue;
       }
-      const clearance = armClearance(r, q, boxes, opt.clearanceCap_m + margin_m);
+      const cd = armClearanceDetail(r, q, boxes, opt.clearanceCap_m + margin_m);
+      const clearance = cd.clearance_m;
       if (clearance < margin_m) {
         fails.collision++;
         const short = (margin_m - clearance) * 1000;
-        note("collision", short, `arm ${short.toFixed(0)} mm short of the ${(margin_m * 1000).toFixed(0)} mm clearance margin`);
+        note("collision", short, `${cd.link} vs ${cd.box}: ${short.toFixed(0)} mm short of the ${(margin_m * 1000).toFixed(0)} mm clearance margin`);
         continue;
       }
       const homeTime = Math.max(...q.map((v, j) => Math.abs(v - home[j]) / model.joints[j].vmax_rad_s));
@@ -172,10 +178,10 @@ export function reach(
   const unreachable: ReachResult["unreachable"] = [];
   body.spots.forEach((s, si) => {
     if (A.some((row) => row[si])) return;
-    // reason: the failure kind seen most often across all robots; closest miss for that kind
-    const total: Record<FailKind, number> = { out_of_reach: 0, joint_limit: 0, singular: 0, collision: 0 };
-    for (const row of cells) for (const k of Object.keys(total) as FailKind[]) total[k] += row[si].fails[k];
-    const reason = (Object.keys(total) as FailKind[]).reduce((a, b) => (total[b] > total[a] ? b : a));
+    // reason: the furthest filter stage any candidate reached across all robots (a spot that some
+    // gun angle can reach but only outside joint limits is a joint-limit problem, not a reach problem)
+    const reason = (["collision", "singular", "joint_limit", "out_of_reach"] as FailKind[])
+      .find((k) => cells.some((row) => row[si].fails[k] > 0)) ?? "out_of_reach";
     let bestMiss: { value: number; detail: string; robot: string } | null = null;
     cells.forEach((row, ri) => {
       const c = row[si].closest[reason];
