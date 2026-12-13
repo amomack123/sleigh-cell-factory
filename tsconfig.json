@@ -11,5 +11,5 @@
     "types": ["node"],
     "noEmit": true
   },
-  "include": ["solver", "cli", "test"]
+  "include": ["solver", "cli", "test", "scripts"]
 }

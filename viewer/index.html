@@ -1,0 +1,260 @@
+<title>Station reach viewer</title>
+<meta name="claude:search" content="A 3D viewer of a four-robot spot-welding station over a car underbody, showing which weld spots each robot can reach. Click a spot to pose every robot that reaches it and read its gun angle, clearance and joint values; unreachable spots show why. Below, a seam-by-robot coverage table and the list of failures. Like a robot reachability study or offline-programming cell view.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an engineer's review of a reachability study
+   IDEA a transit-authority control-room board: deep green, signal lime, coral for trouble
+   PICTURE the station in 3D: body, fixtures, four robots, spots coloured by how many robots reach them
+   COLOUR deep green #00463c ground up top, white below, lime-white #e6f5c8 marks, coral #ff6f59 trouble
+   TYPE Inter Tight 700 + Inter
+   LAYOUT laptop: title and figures across the top, 3D scene left 2/3, spot panel right; phone: title, scene, panel, tables */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1614);--ink:light-dark(#0f1d1a,#e4ece9);--mute:light-dark(#5a6b67,#93a6a0);--rule:light-dark(#dbe3e0,#24332f);--g:#00463c;--g2:#0a5a4e;--lime:#e6f5c8;--coral:#ff6f59;--amber:#ffc94a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+.band{padding-block:clamp(24px,3vw,44px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.top{background:var(--g);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(24px,3vw,44px))}
+.wrap{max-width:1240px;margin:0 auto}
+.head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:end}
+h1{font-size:clamp(30px,4vw,46px)}
+.sub{color:#cfe3dc;margin:10px 0 0;max-width:62ch}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.5em,1fr));gap:0;border-top:1px solid #2f6e62}
+.fig1{padding:10px 12px 4px 0;border-right:1px solid #2f6e62;padding-left:12px}
+.fig1:first-child{padding-left:0}.fig1:last-child{border-right:0}
+.fig1 b{display:block;font:700 clamp(24px,3vw,34px)/1.1 "Inter Tight",sans-serif;white-space:nowrap}
+.fig1 span{font-size:13px;color:#cfe3dc}
+.fig1.bad b{color:var(--coral)}
+.stage{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:20px;margin-top:24px}
+.scene{position:relative;height:min(62svh,600px);min-height:360px;border-radius:6px;overflow:hidden;background:#05332c}
+.scene canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
+.hint{position:absolute;left:12px;bottom:10px;font-size:13px;color:#cfe3dc;pointer-events:none}
+.legend{position:absolute;left:12px;top:10px;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:#fff;pointer-events:none}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.panel{background:var(--g2);border-radius:6px;padding:16px;color:#fff;display:flex;flex-direction:column;gap:12px}
+.panel h2{font-size:26px}
+.panel .meta{font-size:14px;color:#cfe3dc}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:500 14px Inter,sans-serif;border:1px solid #4f8c80;background:transparent;color:#fff;border-radius:999px;padding:8px 12px;min-height:36px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--lime);color:var(--g);border-color:var(--lime)}
+.chip:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+.rob{border-top:1px solid #3c7a6e;padding-top:10px;font-size:14px}
+.rob b{font-size:15px}
+.rob .q{font-variant-numeric:tabular-nums;color:#cfe3dc;overflow-wrap:anywhere}
+.why{background:#3a1c16;border-left:3px solid var(--coral);padding:10px 12px;font-size:14px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.toggles{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:#cfe3dc}
+.toggles label{display:flex;gap:6px;align-items:center;cursor:pointer}
+h2.sec{font-size:clamp(22px,2.6vw,30px);margin-bottom:6px}
+.lede{color:var(--mute);margin:0 0 16px;max-width:70ch}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:middle}
+th{font-weight:600;color:var(--mute)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.sel td{background:color-mix(in srgb,var(--lime) 45%,transparent)}
+tbody tr{cursor:pointer}
+.cov{display:flex;gap:3px}
+.cov span{width:34px;height:18px;border-radius:3px;font-size:12px;line-height:18px;text-align:center;color:#fff;font-variant-numeric:tabular-nums}
+.cols{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:32px}
+.fail{border-left:3px solid var(--coral);padding:6px 0 6px 12px;margin-bottom:8px;font-size:14px}
+.fail b{font-variant-numeric:tabular-nums}
+.note{font-size:13px;color:var(--mute);margin-top:18px;max-width:80ch}
+@media(max-width:900px){.head,.stage,.cols{grid-template-columns:minmax(0,1fr)}.scene{height:56svh}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.cov span{width:26px}}
+</style>
+
+<section class="band top">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h1 id="title">Reach study: reference station</h1>
+        <p class="sub" id="sub">Loading solver output…</p>
+      </div>
+      <div class="figs" id="figs"></div>
+    </div>
+    <div class="stage">
+      <div class="scene" id="scene">
+        <div class="legend" id="legend"></div>
+        <div class="hint">Drag to orbit · scroll to zoom · click a spot</div>
+      </div>
+      <aside class="panel" id="panel" aria-live="polite"></aside>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap cols">
+    <div>
+      <h2 class="sec">Coverage by seam</h2>
+      <p class="lede">How many spots on each seam each robot can reach. Click a row to select its first spot.</p>
+      <div class="scroll"><table id="seams"></table></div>
+    </div>
+    <div>
+      <h2 class="sec" id="failhead">Unreachable spots</h2>
+      <p class="lede">Each failure names the furthest check any candidate passed, and the closest miss.</p>
+      <div id="fails"></div>
+    </div>
+  </div>
+  <p class="note wrap" id="note"></p>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const ROBOT_COL = { R1: "#ffc94a", R2: "#5ec8ff", R3: "#ff8ad8", R4: "#b6f36b" };
+const SEAM = { RKL:"Rocker to floor, left", RKR:"Rocker to floor, right", FRL:"Front rail, left", FRR:"Front rail, right", RRL:"Rear rail, left", RRR:"Rear rail, right", XFL:"Front crossmember, left", XFR:"Front crossmember, right", XRL:"Rear crossmember, left", XRR:"Rear crossmember, right", TNL:"Tunnel flange, left", TNR:"Tunnel flange, right", RLU:"Rocker underside, left", RRU:"Rocker underside, right" };
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+const $ = (id) => document.getElementById(id);
+const covCol = (n) => n === 0 ? "#ff6f59" : n === 1 ? "#ffc94a" : "#e6f5c8";
+
+fetch("data.json").then((r) => r.json()).then(start).catch((e) => { $("sub").textContent = "Could not load data.json: " + e.message; });
+
+function start(D) {
+  const spots = D.spots, nUn = spots.filter((s) => !s.reach.length).length, nOne = spots.filter((s) => s.reach.length === 1).length;
+  $("sub").textContent = `${D.robots.length} × ${D.robot_model} over a sedan underbody. Every arm pose below is the solver's chosen IK solution, verified against joint limits and a ${D.margin_mm} mm clearance margin.`;
+  $("figs").innerHTML = [
+    [spots.length, "weld spots"], [spots.length - nUn, "reachable"], [nUn, "unreachable", true], [nOne, "one robot only"], [D.reach_ms + " ms", "reach solve"],
+  ].map(([v, l, bad]) => `<div class="fig1${bad && v ? " bad" : ""}"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("");
+  $("legend").innerHTML = [["#ff6f59","unreachable"],["#ffc94a","1 robot"],["#e6f5c8","2+ robots"]].map(([c,l]) => `<span><i style="background:${c}"></i>${l}</span>`).join("")
+    + D.robots.map((r) => `<span><i style="background:${ROBOT_COL[r.id]}"></i>${esc(r.id)}</span>`).join("");
+  $("failhead").textContent = `Unreachable spots (${nUn})`;
+  $("note").textContent = `Simplifications: body and fixtures are boxes, not the mesh; the gun is a generic servo C-gun (assumption) whose throat is not collision-checked; gun angle swept in ${360 / D.psi_steps}° steps. Takt ${D.takt_s} s, transfer ${D.transfer_s} s, mains ${D.mains_hz} Hz. Cell ${D.cell_id}, body ${D.body_id}.`;
+
+  // ------------------------------------------------------------ three.js scene
+  const host = $("scene");
+  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  host.prepend(renderer.domElement);
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color("#05332c");
+  const cam = new THREE.PerspectiveCamera(40, 1, 0.05, 100);
+  cam.up.set(0, 0, 1);
+  cam.position.set(4.8, -6.4, 5.4);
+  const ctl = new THREE.OrbitControls(cam, renderer.domElement);
+  ctl.target.set(0, 0, 0.9); ctl.enableDamping = true; ctl.update();
+  scene.add(new THREE.HemisphereLight("#ffffff", "#0b3a32", 0.9));
+  const sun = new THREE.DirectionalLight("#ffffff", 0.7); sun.position.set(3, -4, 8); scene.add(sun);
+  const grid = new THREE.GridHelper(10, 20, "#1c6457", "#0f4a40"); grid.rotation.x = Math.PI / 2; scene.add(grid);
+
+  const boxMesh = (b, color, opacity, wire) => {
+    const s = [0,1,2].map((k) => b.max[k] - b.min[k]);
+    const g = new THREE.BoxGeometry(...s);
+    const m = wire ? new THREE.LineSegments(new THREE.EdgesGeometry(g), new THREE.LineBasicMaterial({ color, transparent: true, opacity }))
+      : new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color, transparent: opacity < 1, opacity, roughness: 0.7 }));
+    m.position.set(...[0,1,2].map((k) => (b.max[k] + b.min[k]) / 2));
+    return m;
+  };
+  D.body.forEach((b) => scene.add(boxMesh(b, "#c9d6d2", 0.55)));
+  D.fixtures.forEach((b) => scene.add(boxMesh(b, "#547a71", 1)));
+  const zoneGroup = new THREE.Group(); D.zones.forEach((z) => zoneGroup.add(boxMesh(z, "#e6f5c8", 0.35, true))); scene.add(zoneGroup);
+
+  // spots
+  const spotGeo = new THREE.SphereGeometry(0.018, 10, 8);
+  const spotMeshes = spots.map((s) => {
+    const m = new THREE.Mesh(spotGeo, new THREE.MeshBasicMaterial({ color: covCol(s.reach.length) }));
+    m.position.set(...s.p); m.userData.spot = s; scene.add(m); return m;
+  });
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(0.045, 0.008, 8, 32), new THREE.MeshBasicMaterial({ color: "#ffffff" }));
+  ring.visible = false; scene.add(ring);
+
+  // robots: a chain of cylinders through base, shoulder, elbow, wrist centre, flange, TCP
+  const up = new THREE.Vector3(0, 1, 0);
+  const robots = {};
+  D.robots.forEach((r) => {
+    const g = new THREE.Group(), mat = new THREE.MeshStandardMaterial({ color: ROBOT_COL[r.id], roughness: 0.5 });
+    const segs = [0,1,2,3,4].map((i) => {
+      const rad = i === 4 ? 0.05 : D.radii[i] * 0.6;
+      const c = new THREE.Mesh(new THREE.CylinderGeometry(rad, rad, 1, 16), mat); g.add(c); return c;
+    });
+    const knobs = [1,2,3].map(() => { const k = new THREE.Mesh(new THREE.SphereGeometry(0.14, 16, 12), mat); g.add(k); return k; });
+    const tip = new THREE.Mesh(new THREE.ConeGeometry(0.05, 0.12, 12), new THREE.MeshBasicMaterial({ color: "#ffffff" })); g.add(tip);
+    scene.add(g);
+    robots[r.id] = { g, segs, knobs, tip, home: r.home };
+  });
+  const v = (a) => new THREE.Vector3(...a);
+  function pose(id, J) {
+    const R = robots[id];
+    R.segs.forEach((c, i) => {
+      const a = v(J[i]), b = v(J[i + 1]), d = b.clone().sub(a), L = d.length();
+      c.visible = L > 1e-4; if (!c.visible) return;
+      c.scale.set(1, L, 1); c.position.copy(a).add(b).multiplyScalar(0.5);
+      c.quaternion.setFromUnitVectors(up, d.normalize());
+    });
+    R.knobs.forEach((k, i) => k.position.copy(v(J[i + 1])));
+    const a = v(J[4]), b = v(J[5]); R.tip.position.copy(b);
+    R.tip.quaternion.setFromUnitVectors(up, b.clone().sub(a).normalize().negate());
+  }
+  const homeAll = () => D.robots.forEach((r) => pose(r.id, r.home));
+  homeAll();
+
+  // ------------------------------------------------------------ selection
+  let sel = null;
+  function select(s) {
+    sel = s; homeAll();
+    ring.visible = !!s;
+    if (s) { ring.position.set(...s.p); ring.lookAt(s.p[0] + s.n[0], s.p[1] + s.n[1], s.p[2] + s.n[2]); s.reach.forEach((r) => pose(r.robot, r.joints)); }
+    renderPanel(); markRow();
+  }
+  function renderPanel() {
+    const P = $("panel");
+    const toggles = `<div class="toggles"><label><input type="checkbox" id="tz" ${zoneGroup.visible ? "checked" : ""}> Shared zones</label></div>`;
+    if (!sel) {
+      P.innerHTML = `<h2>No spot selected</h2><p class="meta">All robots are at home. Click a spot in the scene or a seam in the table. The seed selection shows a spot only one robot can reach.</p>${toggles}`;
+    } else {
+      const s = sel;
+      const robs = s.reach.map((r) => `<div class="rob"><b><span class="dot" style="background:${ROBOT_COL[r.robot]}"></span>${esc(r.robot)}</b> · gun angle ${esc(r.psi_deg)}° · clearance ${esc(r.clearance_mm)} mm<div class="q">q = (${r.q_deg.map(esc).join(", ")})°</div></div>`).join("");
+      const why = s.unreachable ? `<div class="why"><b>Unreachable: ${esc(s.unreachable.reason.replace(/_/g, " "))}</b><br>${esc(s.unreachable.detail)}</div>` : "";
+      const idx = spots.indexOf(s), seamSpots = spots.filter((x) => x.seam === s.seam);
+      P.innerHTML = `<div><h2>${esc(s.id)}</h2><p class="meta">${esc(SEAM[s.seam] || s.seam)} · ${esc(s.stack)} mm<br>Dwell ${esc(s.dwell_s)} s (${esc(s.dwell_src.replace(/_/g, " "))}) · position (${s.p.map(esc).join(", ")}) m</p></div>
+        ${why || `<div class="meta">Reached by ${s.reach.length} robot${s.reach.length > 1 ? "s" : ""}; each is shown in its chosen pose.</div>`}${robs}
+        <div class="chips"><button class="chip" id="prev">← Prev spot</button><button class="chip" id="next">Next spot →</button><button class="chip" id="clr">Home all</button></div>${toggles}`;
+      $("prev").onclick = () => select(spots[(idx - 1 + spots.length) % spots.length]);
+      $("next").onclick = () => select(spots[(idx + 1) % spots.length]);
+      $("clr").onclick = () => select(null);
+    }
+    $("tz").onchange = (e) => { zoneGroup.visible = e.target.checked; };
+  }
+
+  // seam table
+  const seams = [...new Set(spots.map((s) => s.seam))];
+  $("seams").innerHTML = `<thead><tr><th>Seam</th><th class="n">Spots</th><th>Reached by ${D.robots.map((r) => esc(r.id)).join(" · ")}</th><th class="n">Out</th></tr></thead><tbody>` +
+    seams.map((g) => {
+      const ss = spots.filter((s) => s.seam === g), out = ss.filter((s) => !s.reach.length).length;
+      const cov = D.robots.map((r) => { const k = ss.filter((s) => s.reach.some((x) => x.robot === r.id)).length;
+        return `<span style="background:${k ? ROBOT_COL[r.id] : "transparent"};color:${k ? "#0f1d1a" : "var(--mute)"};border:1px solid ${k ? "transparent" : "var(--rule)"}">${k}</span>`; }).join("");
+      return `<tr data-seam="${g}"><td><b>${g}</b> <span style="color:var(--mute)">${esc(SEAM[g] || "")}</span></td><td class="n">${ss.length}</td><td><div class="cov">${cov}</div></td><td class="n" style="color:${out ? "var(--coral)" : "inherit"}">${out}</td></tr>`;
+    }).join("") + "</tbody>";
+  $("seams").querySelectorAll("tbody tr").forEach((tr) => tr.onclick = () => select(spots.find((s) => s.seam === tr.dataset.seam)));
+  function markRow() { $("seams").querySelectorAll("tbody tr").forEach((tr) => tr.classList.toggle("sel", !!sel && tr.dataset.seam === sel.seam)); }
+
+  $("fails").innerHTML = spots.filter((s) => s.unreachable).map((s) =>
+    `<div class="fail" data-id="${esc(s.id)}" style="cursor:pointer"><b>${esc(s.id)}</b> · ${esc(s.unreachable.reason.replace(/_/g, " "))}${s.unreachable.miss_mm != null ? ` · miss <b>${esc(s.unreachable.miss_mm)} mm</b>` : ""}<br><span style="color:var(--mute)">${esc(s.unreachable.detail)}</span></div>`).join("") || "<p>None.</p>";
+  $("fails").querySelectorAll(".fail").forEach((el) => el.onclick = () => { select(spots.find((s) => s.id === el.dataset.id)); host.scrollIntoView({ behavior: "smooth", block: "center" }); });
+
+  // picking
+  const ray = new THREE.Raycaster(), mouse = new THREE.Vector2(); let down = null;
+  renderer.domElement.addEventListener("pointerdown", (e) => { down = [e.clientX, e.clientY]; });
+  renderer.domElement.addEventListener("pointerup", (e) => {
+    if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 5) return;
+    const r = renderer.domElement.getBoundingClientRect();
+    mouse.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+    ray.setFromCamera(mouse, cam); ray.params.Points = { threshold: 0.03 };
+    // pick the spot nearest the ray (spheres are tiny)
+    let best = null, bd = 0.06;
+    spotMeshes.forEach((m) => { const d = ray.ray.distanceToPoint(m.position); if (d < bd) { bd = d; best = m.userData.spot; } });
+    if (best) select(best);
+  });
+
+  const resize = () => { const w = host.clientWidth, h = host.clientHeight; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
+  const ro = new ResizeObserver(resize); ro.observe(host); resize();
+  (function loop() { ctl.update(); renderer.render(scene, cam); requestAnimationFrame(loop); })();
+
+  select(spots.find((s) => s.reach.length === 1) || spots[0]);
+}
+}
+</script>
