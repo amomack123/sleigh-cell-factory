@@ -58,13 +58,13 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 tr.sel td{background:color-mix(in srgb,var(--lime) 45%,transparent)}
 tbody tr{cursor:pointer}
 .cov{display:flex;gap:3px}
-.cov span{width:34px;height:18px;border-radius:3px;font-size:12px;line-height:18px;text-align:center;color:#fff;font-variant-numeric:tabular-nums}
+.cov span{min-width:36px;padding:0 8px;height:22px;border-radius:4px;font-size:13px;line-height:22px;text-align:center;color:#fff;font-variant-numeric:tabular-nums}
 .cols{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:32px}
-.fail{border-left:3px solid var(--coral);padding:6px 0 6px 12px;margin-bottom:8px;font-size:14px}
+.fail{border-left:3px solid var(--coral);padding:8px 0 8px 14px;margin-bottom:10px;font-size:14px}
 .fail b{font-variant-numeric:tabular-nums}
 .note{font-size:13px;color:var(--mute);margin-top:18px;max-width:80ch}
 @media(max-width:900px){.head,.stage,.cols{grid-template-columns:minmax(0,1fr)}.scene{height:56svh}}
-@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.cov span{width:26px}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.cov span{min-width:28px;padding:0 6px}}
 </style>
 
 <section class="band top">
