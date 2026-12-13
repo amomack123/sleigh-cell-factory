@@ -11,6 +11,7 @@ import { opwChain } from "@/kinematics/opw";
 import { useClock } from "@/sim/clock";
 import { ProceduralRobot } from "./ProceduralRobot";
 import type { RobotRendererHandle } from "./robotRenderer";
+import { HMI, robotTone } from "@/panels/theme";
 
 export function Robot({ robot }: { robot: SimRobot }) {
   const rendererRef = useRef<RobotRendererHandle>(null);
@@ -33,14 +34,14 @@ export function Robot({ robot }: { robot: SimRobot }) {
         homeQ={robot.instance.home_q_rad}
         radii={robot.model.link_radii_m}
         tool={robot.instance.tool}
-        color={robot.color}
+        color={robotTone(robot.color)}
         kinematics={robot.model.kinematics}
       />
       {/* red ring marks a robot whose cycle exceeds takt */}
       {robot.overTakt && (
         <mesh position={[robot.instance.base.p_m[0], robot.instance.base.p_m[1], 0.02]}>
-          <torusGeometry args={[0.55, 0.03, 10, 40]} />
-          <meshStandardMaterial color="#ef4444" emissive="#ef4444" emissiveIntensity={0.5} />
+          <torusGeometry args={[0.6, 0.012, 8, 64]} />
+          <meshBasicMaterial color={HMI.fail} />
         </mesh>
       )}
     </group>

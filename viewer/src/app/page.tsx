@@ -85,11 +85,12 @@ export default function Page() {
 
   if (error) {
     return (
-      <main className="flex h-screen items-center justify-center bg-[#0b0d11] p-8">
-        <div className="max-w-lg rounded-lg border border-red-800 bg-red-950/40 p-6">
-          <h1 className="mb-2 text-lg font-bold text-red-300">Could not load cell data</h1>
-          <p className="font-mono text-sm text-red-200">{error}</p>
-          <p className="mt-3 text-xs text-slate-400">
+      <main className="flex h-screen items-center justify-center bg-bg p-8">
+        <div className="max-w-lg border border-fail bg-panel p-6">
+          <p className="label mb-2 !text-fail">Fault · data</p>
+          <h1 className="mb-2 text-lg font-semibold text-ink">Could not load cell data</h1>
+          <p className="font-mono text-sm text-fail">{error}</p>
+          <p className="mt-3 text-xs text-ink-2">
             The viewer reads <span className="font-mono">data/manifest.json</span> and the plan bundle it
             references. Run <span className="font-mono">npm run dev</span> or{" "}
             <span className="font-mono">npm run build</span> to sync data, or set{" "}
@@ -102,29 +103,29 @@ export default function Page() {
 
   if (!model || !manifest) {
     return (
-      <main className="flex h-screen items-center justify-center bg-[#0b0d11]">
-        <p className="text-sm text-slate-400">Loading cell data…</p>
+      <main className="flex h-screen items-center justify-center bg-bg">
+        <p className="label">Loading cell data…</p>
       </main>
     );
   }
 
   return (
-    <main className="flex h-screen flex-col overflow-hidden bg-[#0b0d11] text-slate-200">
+    <main className="flex min-h-screen flex-col bg-bg text-ink lg:h-screen lg:overflow-hidden">
       <TopBar model={model} plans={planList} onSwitchPlan={(id) => manifest && loadPlan(manifest, id)} />
       {model.noWaypoints && (
-        <div className="border-b border-amber-800 bg-amber-950/50 px-4 py-1.5 text-[11px] text-amber-200">
+        <div className="border-b border-amber-dim bg-amber-dim/30 px-4 py-1.5 font-mono text-[11px] text-amber">
           This plan carries no waypoints: robots are shown at their home pose and there is no motion to play.
         </div>
       )}
-      <div className="flex min-h-0 flex-1">
-        <div className="relative min-w-0 flex-1">
+      <div className="flex min-h-0 flex-1 flex-col lg:flex-row">
+        <div className="relative h-[58svh] min-h-[320px] min-w-0 flex-1 lg:h-auto">
           <CellScene model={model} toggles={toggles} onSelectSpot={handleSelectSpot} />
-          <div className="absolute left-3 top-3 z-10 flex gap-2 rounded bg-black/60 px-2 py-1 text-[10px] text-slate-300 backdrop-blur">
+          <div className="absolute left-3 top-3 z-10 flex flex-wrap gap-x-3 gap-y-1 border border-rule bg-panel/90 px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-wider text-ink-2">
             {(
               [
                 ["trajectories", "Trajectories"],
                 ["zones", "Zones"],
-                ["sleighTrim", "Sleigh trim (cosmetic)"],
+                ["sleighTrim", "Trim (cosmetic)"],
               ] as [keyof SceneToggles, string][]
             ).map(([key, label]) => (
               <label key={key} className="flex cursor-pointer items-center gap-1">
@@ -132,31 +133,34 @@ export default function Page() {
                   type="checkbox"
                   checked={toggles[key]}
                   onChange={(e) => setToggles((t) => ({ ...t, [key]: e.target.checked }))}
-                  className="accent-sky-500"
+                  className="accent-amber"
                 />
                 {label}
               </label>
             ))}
           </div>
-          <div className="absolute bottom-3 right-3 z-10 rounded bg-black/60 px-2 py-1 text-[9px] text-slate-400 backdrop-blur">
-            drag to orbit · scroll to zoom · right-drag to pan
+          <div className="pointer-events-none absolute bottom-3 right-3 z-10 hidden font-mono text-[10px] text-ink-3 sm:block">
+            drag orbit · scroll zoom · right-drag pan
+          </div>
+          <div className="pointer-events-none absolute bottom-3 left-3 z-10 max-w-[60%] font-mono text-[10px] leading-snug text-ink-3">
+            Box geometry · assumed gun · cycle times are estimates
           </div>
           {selected && <SpotDetail spot={selected} onClose={() => setSelected(null)} />}
         </div>
         <ChecksRail model={model} />
       </div>
-      <div className="flex h-[268px] shrink-0 flex-col border-t border-slate-800 bg-[#0e1116] px-3 pb-2 pt-1.5">
-        <div className="mb-1 flex items-center gap-4">
+      <div className="flex shrink-0 flex-col border-t border-rule bg-panel lg:h-[276px]">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-rule-2 px-3 py-2">
           <Transport />
-          <div className="min-w-0 flex-1">
+          <div className="min-w-[200px] flex-1">
             <Scrubber />
           </div>
         </div>
-        <div className="flex min-h-0 flex-1 gap-3">
-          <div className="w-[380px] shrink-0 overflow-hidden rounded border border-slate-800 bg-black/20">
+        <div className="flex min-h-0 flex-1 flex-col lg:flex-row">
+          <div className="shrink-0 overflow-hidden border-rule lg:w-[400px] lg:border-r">
             <CycleChart model={model} />
           </div>
-          <div className="min-w-0 flex-1 overflow-y-auto rounded border border-slate-800 bg-black/20 p-2">
+          <div className="min-w-0 flex-1 overflow-x-auto overflow-y-auto border-t border-rule px-3 py-2 lg:border-t-0">
             <Gantt model={model} onSelectSpot={handleSelectSpotById} />
           </div>
         </div>

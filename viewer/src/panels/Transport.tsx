@@ -26,31 +26,34 @@ export function Transport() {
       <button
         onClick={restart}
         title="Restart from t = 0"
-        className="rounded bg-slate-800 px-2.5 py-1 text-sm text-slate-200 hover:bg-slate-700"
+        aria-label="Restart"
+        className="h-7 border border-rule px-2.5 font-mono text-[11px] text-ink-2 hover:border-ink-3 hover:text-ink"
       >
-        ⏮
+        |◀
       </button>
       <button
         onClick={playing ? pause : play}
         title={playing ? "Pause" : "Play"}
-        className="rounded bg-sky-600 px-3 py-1 text-sm font-bold text-white hover:bg-sky-500"
+        aria-label={playing ? "Pause" : "Play"}
+        className="h-7 w-[72px] border border-ink-2 bg-panel-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-ink hover:bg-rule"
       >
-        {playing ? "⏸" : "▶"}
+        {playing ? "Pause" : "Run"}
       </button>
-      <div className="flex overflow-hidden rounded border border-slate-700">
+      <div className="flex h-7 border border-rule">
         {RATES.map((r) => (
           <button
             key={r}
             onClick={() => setRate(r)}
-            className={`px-2 py-1 text-[10px] font-semibold ${
-              rate === r ? "bg-slate-600 text-white" : "bg-slate-800 text-slate-400 hover:bg-slate-700"
+            className={`num px-2 text-[10.5px] ${
+              rate === r ? "bg-rule text-ink" : "text-ink-3 hover:text-ink-2"
             }`}
           >
             {r}×
           </button>
         ))}
       </div>
-      <span ref={readout} className="ml-2 font-mono text-[11px] text-slate-300" />
+      <span className="label ml-2">t</span>
+      <span ref={readout} className="num min-w-[96px] text-[12px] text-ink" />
     </div>
   );
 }

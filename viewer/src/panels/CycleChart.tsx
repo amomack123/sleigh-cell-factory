@@ -1,9 +1,10 @@
 "use client";
 
-// Per-robot stacked cycle-time bars (travel, weld, wait) against the takt
-// line, with the contract section 6 labels plus model_note and
-// timing_calibration printed underneath.
+// Per-robot stacked cycle-time bars (travel, weld, wait) against the time available
+// (takt minus transfer) and the takt itself, with the contract section 6 labels plus
+// model_note and timing_calibration printed underneath.
 import type { SimulationModel } from "@/data/adapt";
+import { HMI, robotTone } from "./theme";
 
 const LABELS = [
   "The body and fixtures are boxes, not the real mesh.",
@@ -13,52 +14,59 @@ const LABELS = [
 ];
 
 export function CycleChart({ model }: { model: SimulationModel }) {
-  const max = Math.max(model.takt_s, ...model.robots.map((r) => r.result?.cycle_s ?? 0)) * 1.05;
+  const available = (model.results as { available_s?: number }).available_s;
+  const max = Math.max(model.takt_s, ...model.robots.map((r) => r.result?.cycle_s ?? 0)) * 1.04;
+  const pct = (v: number) => `${(v / max) * 100}%`;
   return (
     <div className="flex h-full flex-col overflow-y-auto px-3 py-2">
-      <h3 className="mb-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">
-        Cycle time vs takt
-      </h3>
+      <div className="mb-2 flex items-baseline justify-between">
+        <h3 className="label">Cycle time per robot</h3>
+        <span className="num text-[10px] text-ink-3">s</span>
+      </div>
       <div className="space-y-1.5">
         {model.robots.map((r) => {
           const res = r.result;
           if (!res) return null;
-          const w = (v: number) => `${(v / max) * 100}%`;
+          const over = available !== undefined ? res.cycle_s > available : r.overTakt;
           return (
             <div key={r.id} className="flex items-center gap-2">
-              <span className="w-6 text-[10px] font-semibold" style={{ color: r.color }}>
+              <span className="flex w-7 items-center gap-1 font-mono text-[10.5px] text-ink-2">
+                <span className="h-2 w-[3px]" style={{ background: robotTone(r.color) }} />
                 {r.id}
               </span>
-              <div className={`relative h-4 flex-1 overflow-hidden rounded-sm bg-slate-800/60 ${r.overTakt ? "ring-1 ring-red-500" : ""}`}>
-                <div className="absolute inset-y-0 left-0 flex" style={{ width: w(res.cycle_s) }}>
-                  <div style={{ width: `${(res.travel_s / res.cycle_s) * 100}%`, background: "#475569" }} />
-                  <div style={{ width: `${(res.weld_s / res.cycle_s) * 100}%`, background: r.color }} />
-                  <div style={{ width: `${(res.wait_s / res.cycle_s) * 100}%`, background: "#eab308" }} />
+              <div className={`relative h-3.5 flex-1 bg-well ${over ? "outline outline-1 outline-fail" : ""}`}>
+                <div className="absolute inset-y-0 left-0 flex" style={{ width: pct(res.cycle_s) }}>
+                  <div style={{ width: `${(res.travel_s / res.cycle_s) * 100}%`, background: HMI.travel }} />
+                  <div style={{ width: `${(res.weld_s / res.cycle_s) * 100}%`, background: robotTone(r.color) }} />
+                  <div style={{ width: `${(res.wait_s / res.cycle_s) * 100}%`, background: HMI.amber }} />
                 </div>
-                <div
-                  className="absolute inset-y-0 border-l border-amber-400"
-                  style={{ left: `${(model.takt_s / max) * 100}%` }}
-                />
+                {available !== undefined && (
+                  <div className="absolute -inset-y-0.5 border-l border-amber" style={{ left: pct(available) }} />
+                )}
+                <div className="absolute -inset-y-0.5 border-l border-dashed border-ink-3" style={{ left: pct(model.takt_s) }} />
               </div>
-              <span className={`w-14 text-right font-mono text-[10px] ${r.overTakt ? "font-bold text-red-400" : "text-slate-400"}`}>
-                {res.cycle_s.toFixed(2)} s
+              <span className={`num w-12 text-right text-[10.5px] ${over ? "font-semibold text-fail" : "text-ink"}`}>
+                {res.cycle_s.toFixed(2)}
               </span>
             </div>
           );
         })}
       </div>
-      <div className="mt-1 flex gap-3 text-[9px] text-slate-500">
-        <span><span className="mr-1 inline-block h-2 w-2 rounded-sm" style={{ background: "#475569" }} />travel</span>
-        <span><span className="mr-1 inline-block h-2 w-2 rounded-sm" style={{ background: "#94a3b8" }} />weld (robot colour)</span>
-        <span><span className="mr-1 inline-block h-2 w-2 rounded-sm" style={{ background: "#eab308" }} />wait</span>
-        <span><span className="mr-1 inline-block h-2 w-3 border-l border-amber-400" />takt {model.takt_s.toFixed(0)} s</span>
+      <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 font-mono text-[9.5px] text-ink-3">
+        <span><span className="mr-1 inline-block h-2 w-2 align-[-1px]" style={{ background: HMI.travel }} />travel</span>
+        <span><span className="mr-1 inline-block h-2 w-2 align-[-1px]" style={{ background: HMI.steel }} />weld</span>
+        <span><span className="mr-1 inline-block h-2 w-2 align-[-1px]" style={{ background: HMI.amber }} />wait</span>
+        {available !== undefined && (
+          <span><span className="mr-1 inline-block h-2.5 w-0 border-l border-amber align-[-1px]" />avail {available.toFixed(0)}</span>
+        )}
+        <span><span className="mr-1 inline-block h-2.5 w-0 border-l border-dashed border-ink-3 align-[-1px]" />takt {model.takt_s.toFixed(0)}</span>
       </div>
-      <div className="mt-2 border-t border-slate-800 pt-1.5 text-[9px] leading-snug text-slate-500">
-        <p className="font-semibold text-slate-400">model_note: {model.model_note}</p>
-        <p>timing_calibration: {model.timing_calibration}</p>
-        <ul className="mt-1 list-inside list-disc">
+      <div className="mt-2 border-t border-rule-2 pt-1.5 text-[10px] leading-snug text-ink-3">
+        <p className="text-ink-2"><span className="label mr-1">Model</span>{model.model_note}</p>
+        <p className="mt-0.5"><span className="label mr-1">Timing cal.</span><span className="font-mono">{model.timing_calibration}</span></p>
+        <ul className="mt-1 space-y-0.5">
           {LABELS.map((l) => (
-            <li key={l}>{l}</li>
+            <li key={l} className="pl-2.5 -indent-2.5">– {l}</li>
           ))}
         </ul>
       </div>

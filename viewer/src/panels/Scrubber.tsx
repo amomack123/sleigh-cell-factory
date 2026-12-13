@@ -31,7 +31,7 @@ export function Scrubber() {
     <div className="flex items-center" style={{ paddingLeft: GANTT_LABEL_W }}>
       <div
         ref={trackRef}
-        className="relative h-4 flex-1 cursor-pointer rounded bg-slate-800/80"
+        className="relative h-3 flex-1 cursor-pointer border border-rule bg-well"
         onPointerDown={(e) => {
           dragging.current = true;
           (e.target as HTMLElement).setPointerCapture(e.pointerId);
@@ -42,7 +42,7 @@ export function Scrubber() {
       >
         <div
           ref={thumbRef}
-          className="absolute top-0 h-full w-[3px] -translate-x-1/2 rounded bg-sky-400"
+          className="absolute -top-1 h-[calc(100%+8px)] w-[3px] -translate-x-1/2 bg-ink"
           style={{ left: "0%" }}
         />
       </div>

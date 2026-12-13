@@ -2,6 +2,7 @@
 
 // Cell fixtures (grey) and shared zones (translucent, toggleable).
 import type { Box, Zone } from "@/contract/types";
+import { HMI } from "@/panels/theme";
 
 export function Fixtures({ fixtures }: { fixtures: Box[] }) {
   return (
@@ -20,7 +21,7 @@ export function Fixtures({ fixtures }: { fixtures: Box[] }) {
         return (
           <mesh key={b.id} position={center}>
             <boxGeometry args={size} />
-            <meshStandardMaterial color="#374151" metalness={0.2} roughness={0.8} />
+            <meshStandardMaterial color={HMI.fixture} metalness={0.4} roughness={0.6} />
           </mesh>
         );
       })}
@@ -45,7 +46,7 @@ export function Zones({ zones }: { zones: Zone[] }) {
         return (
           <mesh key={z.id} position={center}>
             <boxGeometry args={size} />
-            <meshStandardMaterial color="#38bdf8" transparent opacity={0.12} depthWrite={false} />
+            <meshStandardMaterial color={HMI.amber} transparent opacity={0.07} depthWrite={false} />
           </mesh>
         );
       })}

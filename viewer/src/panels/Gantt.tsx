@@ -7,12 +7,13 @@ import type { SimRobot, SimSegment, SimulationModel } from "@/data/adapt";
 import { useClock } from "@/sim/clock";
 import { useClockFrame } from "./useClockFrame";
 import { GANTT_LABEL_W } from "./ganttLayout";
+import { HMI, robotTone } from "./theme";
 
 const OP_STYLE: Record<SimSegment["op"], { bg: string; label: string }> = {
   weld: { bg: "", label: "weld" }, // filled with the robot colour
-  travel: { bg: "#475569", label: "travel" },
-  wait: { bg: "#eab308", label: "wait" },
-  home: { bg: "#334155", label: "home move" },
+  travel: { bg: HMI.travel, label: "travel" },
+  wait: { bg: HMI.amber, label: "wait" },
+  home: { bg: HMI.home, label: "home move" },
 };
 
 export function Gantt({
@@ -33,40 +34,50 @@ export function Gantt({
   });
 
   const taktFrac = duration > 0 ? model.takt_s / duration : 0;
+  const available = (model.results as { available_s?: number }).available_s;
+  const availFrac = available !== undefined && duration > 0 ? available / duration : null;
   const derived = model.robots.some((r) => r.segments.some((s) => s.derived));
 
   const rows = useMemo(() => model.robots, [model]);
 
   return (
-    <div className="relative select-none">
+    <div className="relative min-w-[520px] select-none">
       <div className="relative">
         {/* takt marker + playhead overlays span all rows */}
         <div className="pointer-events-none absolute inset-y-0 z-10" style={{ left: GANTT_LABEL_W, right: 0 }}>
-          <div className="absolute inset-y-0 border-l-2 border-dashed border-amber-400/80" style={{ left: `${taktFrac * 100}%` }}>
-            <span className="absolute -top-0.5 left-1 text-[9px] font-semibold text-amber-300">
+          <div className="absolute inset-y-0 border-l border-dashed border-ink-3" style={{ left: `${taktFrac * 100}%` }}>
+            <span className={`num absolute -top-0.5 whitespace-nowrap bg-panel px-0.5 text-[9px] text-ink-3 ${taktFrac > 0.9 ? "right-1" : "left-1"}`}>
               takt {model.takt_s.toFixed(0)} s
             </span>
           </div>
-          <div ref={playheadRef} className="absolute inset-y-0 w-[2px] -translate-x-1/2 bg-sky-400" style={{ left: "0%" }} />
+          {availFrac !== null && (
+            <div className="absolute inset-y-0 border-l border-amber" style={{ left: `${availFrac * 100}%` }}>
+              <span className={`num absolute -top-0.5 whitespace-nowrap bg-panel px-0.5 text-[9px] text-amber ${availFrac > 0.9 ? "right-1" : "left-1"}`}>
+                avail {available!.toFixed(0)} s
+              </span>
+            </div>
+          )}
+          <div ref={playheadRef} className="absolute inset-y-0 w-px -translate-x-1/2 bg-ink" style={{ left: "0%" }} />
         </div>
         {rows.map((r) => (
-          <div key={r.id} className="flex h-8 items-stretch border-b border-slate-800/50">
+          <div key={r.id} className="flex h-8 items-stretch border-b border-rule-2">
             <div
-              className="flex shrink-0 items-center gap-1.5 pr-2 text-[11px] font-semibold"
+              className="flex shrink-0 items-center gap-1.5 pr-2 font-mono text-[11px] text-ink-2"
               style={{ width: GANTT_LABEL_W }}
             >
-              <span className="inline-block h-2 w-2 rounded-full" style={{ background: r.color }} />
-              <span style={{ color: r.color }}>{r.id}</span>
+              <span className="inline-block h-3 w-[3px]" style={{ background: robotTone(r.color) }} />
+              <span>{r.id}</span>
+              {r.result && <span className="num ml-auto text-[9.5px] text-ink-3">{r.result.cycle_s.toFixed(1)}</span>}
             </div>
-            <div className="relative flex-1">
+            <div className="relative flex-1 bg-well">
               {r.segments.map((s, i) => {
                 const left = (s.t_start_s / duration) * 100;
                 const width = Math.max(((s.t_end_s - s.t_start_s) / duration) * 100, 0.15);
-                const bg = s.op === "weld" ? r.color : OP_STYLE[s.op].bg;
+                const bg = s.op === "weld" ? robotTone(r.color) : OP_STYLE[s.op].bg;
                 return (
                   <button
                     key={i}
-                    className="absolute top-1 h-6 cursor-pointer rounded-sm opacity-90 hover:opacity-100 hover:ring-1 hover:ring-white/60"
+                    className="absolute top-1.5 h-5 cursor-pointer hover:outline hover:outline-1 hover:outline-ink"
                     style={{ left: `${left}%`, width: `${width}%`, background: bg }}
                     onClick={() => {
                       useClock.getState().seek(s.t_start_s);
@@ -87,10 +98,10 @@ export function Gantt({
       </div>
       {hover && (
         <div
-          className="pointer-events-none absolute z-20 rounded border border-slate-700 bg-black/90 px-2 py-1 text-[10px] text-slate-200 shadow-lg"
+          className="num pointer-events-none absolute z-20 whitespace-nowrap border border-rule bg-panel-2 px-2 py-1 text-[10px] text-ink"
           style={{ left: Math.min(hover.x + 8, 600), top: hover.y - 34 }}
         >
-          <span className="font-semibold" style={{ color: hover.robot.color }}>{hover.robot.id}</span>{" "}
+          <span className="font-semibold" style={{ color: robotTone(hover.robot.color) }}>{hover.robot.id}</span>{" "}
           {OP_STYLE[hover.seg.op].label}
           {hover.seg.spot ? ` · ${hover.seg.spot}` : ""}
           {hover.seg.zone ? ` · ${hover.seg.zone}` : ""} · {hover.seg.t_start_s.toFixed(1)}–
@@ -98,11 +109,11 @@ export function Gantt({
           {hover.seg.derived ? " · derived" : ""}
         </div>
       )}
-      <div className="mt-1 flex gap-3 pl-2 text-[9px] text-slate-500">
-        <span><span className="mr-1 inline-block h-2 w-2 rounded-sm" style={{ background: "#94a3b8" }} />weld = robot colour</span>
-        <span><span className="mr-1 inline-block h-2 w-2 rounded-sm" style={{ background: "#475569" }} />travel</span>
-        <span><span className="mr-1 inline-block h-2 w-2 rounded-sm" style={{ background: "#eab308" }} />wait</span>
-        <span><span className="mr-1 inline-block h-2 w-2 rounded-sm" style={{ background: "#334155" }} />home move</span>
+      <div className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 font-mono text-[9.5px] text-ink-3" style={{ paddingLeft: GANTT_LABEL_W }}>
+        <span><span className="mr-1 inline-block h-2 w-2 align-[-1px]" style={{ background: HMI.steel }} />weld (robot tone)</span>
+        <span><span className="mr-1 inline-block h-2 w-2 align-[-1px]" style={{ background: HMI.travel }} />travel</span>
+        <span><span className="mr-1 inline-block h-2 w-2 align-[-1px]" style={{ background: HMI.amber }} />wait</span>
+        <span><span className="mr-1 inline-block h-2 w-2 align-[-1px]" style={{ background: HMI.home }} />home move</span>
         {derived && <span className="italic">segments derived from waypoints by the viewer</span>}
       </div>
     </div>
