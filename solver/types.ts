@@ -117,6 +117,13 @@ export interface Cell {
   zones?: Zone[];
   /** Mains frequency for weld-cycle counts. Default 60. */
   mains_hz?: number;
+  /**
+   * Optional work sectors: robot id -> box. A robot is only allocated spots inside its sector (when it
+   * has one). A standard cell-design rule that keeps robots on opposite sides out of each other's way.
+   */
+  sectors?: Record<string, { min_m: Vec3; max_m: Vec3 }>;
+  /** Discretize shared zones into cubes of this size (m). Used when `zones` is absent. Default 0.5. */
+  zone_grid_m?: number;
   /** Retract / approach distance along the spot normal between seams, m. Default 0.05. */
   retract_m?: number;
 }
@@ -142,6 +149,8 @@ export interface RobotResult {
   weld_s: number;
   wait_s: number;
   waypoints?: Waypoint[];
+  /** Gantt rows: what the robot does when. `at` is the move's destination, the spot welded, or where it waits. */
+  timeline?: { kind: "move" | "weld" | "wait"; t0_s: number; t1_s: number; at: string }[];
 }
 
 export interface SpotResult {
@@ -168,7 +177,19 @@ export interface Results {
   robots: RobotResult[];
   spots: SpotResult[];
   unreachable: { spot: string; reason: "out_of_reach" | "joint_limit" | "singular" | "collision"; closest_miss_mm: number | null; detail: string }[];
-  interlocks: { robot: string; zone: string; request_after: string; released_by: string }[];
+  interlocks: { robot: string; zone: string; request_after: string; released_by: string; wait_s?: number; t_request_s?: number; cells?: string[] }[];
+  /** The zones scheduled against (hand-drawn boxes from the cell, or generated grid cubes). */
+  zones_used?: { id: string; min_m: Vec3; max_m: Vec3 }[];
+  /** Zone occupancy chart rows. */
+  occupancy?: { robot: string; zone: string; t0_s: number; t1_s: number }[];
   moves: { spot: string; from: string; to: string; makespan_before_s: number; makespan_after_s: number; kept: boolean }[];
   infeasible: boolean;
+  /** takt_s - transfer_s: the time each robot actually has. */
+  available_s?: number;
+  transfer_s?: number;
+  alloc?: { status: string; milp_estimate_s: number; lower_bound_note: string };
+  /** Zone priority order (highest cycle time first). */
+  zone_priority?: string[];
+  /** What was solved, so `verify` can recompute every check from results.json + these inputs. */
+  inputs?: { body_path: string | null; cell_path: string | null; body_sha256: string; cell_sha256: string; robot_models: string[] };
 }

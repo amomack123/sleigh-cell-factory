@@ -105,6 +105,7 @@ export function loadCell(raw: unknown, file = "cell"): Loaded<Cell> {
   }
   if (raw.mains_hz !== undefined && raw.mains_hz !== 50 && raw.mains_hz !== 60) problems.push("mains_hz must be 50 or 60");
   if (raw.retract_m !== undefined) needNum(raw, "retract_m", "cell", problems, 0);
+  if (raw.zone_grid_m !== undefined) needNum(raw, "zone_grid_m", "cell", problems, 0.05);
   if (raw.fixtures !== undefined) checkBoxes(raw.fixtures, "fixtures", problems);
   if (raw.zones !== undefined) {
     if (!Array.isArray(raw.zones)) problems.push("zones must be an array");

@@ -8,6 +8,10 @@
 
 import highsLoader from "highs";
 
+/** Relative optimality gap accepted by HiGHS. Identical robots make the min-max proof slow; 0.5% is plenty
+ * given the cost model is an estimate. "Optimal" status means optimal within this gap. */
+export const MIP_REL_GAP = 0.005;
+
 let highsP: ReturnType<typeof highsLoader> | null = null;
 const getHighs = () => (highsP ??= highsLoader());
 
@@ -59,7 +63,7 @@ export function buildLp(inp: AllocInput): string {
 export async function allocate(inp: AllocInput): Promise<AllocResult> {
   const lp = buildLp(inp);
   const highs = await getHighs();
-  const sol = highs.solve(lp, { mip_rel_gap: 1e-6, random_seed: 0, threads: 1, time_limit: 30 });
+  const sol = highs.solve(lp, { mip_rel_gap: MIP_REL_GAP, random_seed: 0, threads: 1, time_limit: 20 });
   const assign: (number | null)[] = inp.spots.map((_, s) => {
     for (let r = 0; r < inp.robots.length; r++) {
       if (!inp.A[r][s]) continue;

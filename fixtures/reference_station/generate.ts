@@ -108,7 +108,8 @@ const gun = {
   open_s: 0.1,
   source: "ASSUMPTION: generic servo C-gun geometry and timing, not a vendor gun model",
 };
-const HOME = [0, 0, 0, 0, r4(-90 * deg), 0];
+// home: upper arm tilted back 10 deg, forearm level, wrist down; clear of every shared zone and of the other robots
+const HOME = [0, r4(-10 * deg), 0, 0, r4(-90 * deg), 0];
 const robot = (id: string, x: number, y: number, yawDeg: number): RobotInstance => ({
   id, model: "fanuc_r2000ic_210f",
   base: { p_m: v(x, y, 0.3), rpy_rad: [0, 0, r4(yawDeg * deg)] },
@@ -139,12 +140,16 @@ const cell: Cell = {
     box("clamp_RL", v(-1.62, 0.92, FLOOR_Z - 0.2), v(-1.5, 1.04, FLOOR_Z + 0.2)),
     box("clamp_RR", v(-1.62, -1.04, FLOOR_Z - 0.2), v(-1.5, -0.92, FLOOR_Z + 0.2)),
   ],
-  zones: [
-    { id: "Z_left_mid", box: box("Z_left_mid", v(-0.6, 0.2, FLOOR_Z - 0.1), v(0.4, 2.2, 2.6)) },
-    { id: "Z_right_mid", box: box("Z_right_mid", v(-0.6, -2.2, FLOOR_Z - 0.1), v(0.4, -0.2, 2.6)) },
-    { id: "Z_front_centre", box: box("Z_front_centre", v(0.4, -0.3, FLOOR_Z - 0.1), v(2.4, 0.3, 2.6)) },
-    { id: "Z_rear_centre", box: box("Z_rear_centre", v(-2.4, -0.3, FLOOR_Z - 0.1), v(-0.6, 0.3, 2.6)) },
-  ],
+  // work sectors (quadrants): left/right split at the centreline, front/rear split halfway between the
+  // front and rear bases (x = -0.1 m). Each robot welds only inside its own quadrant.
+  sectors: {
+    R1: { min_m: v(-0.1, 0, -9), max_m: v(9, 9, 9) },
+    R2: { min_m: v(-9, 0, -9), max_m: v(-0.1, 9, 9) },
+    R3: { min_m: v(-0.1, -9, -9), max_m: v(9, 0, 9) },
+    R4: { min_m: v(-9, -9, -9), max_m: v(-0.1, 0, 9) },
+  },
+  // shared zones: generated as 0.5 m cubes reachable by two or more robots (no hand-drawn boxes)
+  zone_grid_m: 0.5,
 };
 
 const write = (name: string, obj: unknown) => writeFileSync(join(here, name), JSON.stringify(sortKeys(obj), null, 2) + "\n");
