@@ -20,14 +20,14 @@ import { ROOT, parseArgs, die, run } from "./lib.mjs";
 import { writeProvenance } from "./provenance.mjs";
 
 export const OVERRIDE_UNSUPPORTED =
-  "override evaluation requires solver support: `cellplan run` has no fixed-assignment mode (checked cli/cellplan.ts and solver/pipeline.ts), so a proposed reassignment cannot be evaluated. No numbers were produced.";
+  "override evaluation needs the real solver: the mock adapter copies fixtures and cannot evaluate a reassignment. No numbers were produced.";
 
 const TSX = join(ROOT, "node_modules", ".bin", "tsx");
 const CLI = join(ROOT, "cli", "cellplan.ts");
 
 /** Runs the solver. Returns { code, bundle, invocation, message }. */
 export function solve({ body, cell, robots, out, override, adapter = "real" }) {
-  if (override) return { code: 3, bundle: null, invocation: null, message: OVERRIDE_UNSUPPORTED };
+  if (override && adapter === "mock") return { code: 3, bundle: null, invocation: null, message: OVERRIDE_UNSUPPORTED };
   mkdirSync(out, { recursive: true });
   if (adapter === "mock") {
     const fx = join(ROOT, "fixtures");
@@ -40,8 +40,12 @@ export function solve({ body, cell, robots, out, override, adapter = "real" }) {
   }
   if (adapter !== "real") return { code: 2, bundle: null, invocation: null, message: `unknown adapter "${adapter}"` };
   if (!existsSync(TSX)) return { code: 2, bundle: null, invocation: null, message: `tsx not found at ${TSX}; run npm ci` };
-  const args = [CLI, "run", "--body", resolve(body), "--cell", resolve(cell), "--robots", resolve(robots ?? join(ROOT, "robots")), "--out", resolve(out)];
-  const invocation = `tsx cli/cellplan.ts run --body ${body} --cell ${cell} --robots ${robots ?? "robots"} --out ${out}`;
+  // --override: the solver pins each proposed spot -> robot pair (cellplan run --assignment), allocates
+  // the rest, and re-times and re-checks the whole plan. Pins a robot cannot reach are not applied and fail
+  // the "assignment overrides ..." check.
+  const args = [CLI, "run", "--body", resolve(body), "--cell", resolve(cell), "--robots", resolve(robots ?? join(ROOT, "robots")), "--out", resolve(out),
+    ...(override ? ["--assignment", resolve(override)] : [])];
+  const invocation = `tsx cli/cellplan.ts run --body ${body} --cell ${cell} --robots ${robots ?? "robots"} --out ${out}${override ? ` --assignment ${override}` : ""}`;
   const r = run(TSX, args);
   writeFileSync(join(out, "solver.log"), `$ ${invocation}\nexit ${r.code}\n${r.stdout}${r.stderr}`);
   const wrote = existsSync(join(out, "results.json")) && existsSync(join(out, "checks.json"));

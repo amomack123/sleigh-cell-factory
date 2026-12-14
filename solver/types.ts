@@ -205,6 +205,8 @@ export interface Results {
   alloc?: { status: string; milp_estimate_s: number; lower_bound_note: string };
   /** Zone priority order (highest cycle time first). */
   zone_priority?: string[];
+  /** Present only when run with fixed spot -> robot pins (cellplan run --assignment). */
+  assignment_override?: { pins: { spot: string; robot: string; honoured: boolean; reason: string }[] };
   /** What was solved, so `verify` can recompute every check from results.json + these inputs. */
   inputs?: { body_path: string | null; cell_path: string | null; body_sha256: string; cell_sha256: string; robot_models: string[] };
 }

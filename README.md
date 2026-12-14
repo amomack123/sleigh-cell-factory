@@ -12,7 +12,7 @@ A planner for spot-welding cells that takes a change request in and gives a chec
 
 Every number in the output comes from a solver: inverse kinematics, a MILP, a time-parameterized trajectory or a distance query. No number is written by a language model. Agents can drive the tool, read its output and explain it, but they never produce the figures.
 
-Every claim the plan makes has a check that can fail. A run writes `checks.json` alongside `results.json`. Each check has a stage, a value, a limit, pass/fail and evidence. `verify` recomputes every check from `results.json` and the inputs alone, and exits non-zero if any check fails, if an input hash has changed, or if a stored verdict doesn't reproduce. Failures are loud: they are listed at the top of the report and are never averaged away.
+Every claim the plan makes has a check that can fail. A run writes `checks.json` alongside `results.json`. Each check has a stage, a value, a limit, pass/fail and evidence. `verify` recomputes every check from `results.json` and the inputs, then re-runs the deterministic solver on the bundle's inputs and requires `results.json` to match field for field, so an edited number (a cycle time, a joint angle) is caught and named. It exits non-zero if any check fails, an input hash has changed, a stored verdict doesn't reproduce, or the replay differs. Failures are loud: they are listed at the top of the report and are never averaged away.
 
 ## Quick start
 
@@ -126,4 +126,4 @@ Person B's repo (contract mirror, JSON schemas, bundle validator, mock fixtures,
 - `npm run validate:out` checks the real bundle against B's schemas and cross-file rules; `npm run validate:fixtures` checks B's mock bundle. Both pass.
 - `results.robots[].segments` uses B's proposed shape (travel / weld / wait / home), so the viewer doesn't need to derive segments.
 - Answers to B's 11 open questions, the list of additive fields, and how the real station differs from the mock: [docs/answers-for-person-b.md](docs/answers-for-person-b.md).
-- Not done yet: the "original plan" mode (evaluate a fixed spot → robot assignment) that B's plan switch needs.
+- `cellplan run --assignment FILE` evaluates fixed spot → robot pins; B's replanning loop uses it to re-run a Droid proposal. Not done yet: writing a full `original/` plan for B's plan switch.

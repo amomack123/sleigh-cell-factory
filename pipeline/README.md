@@ -26,7 +26,7 @@ node pipeline/adapter.mjs verify DIR
 ```
 
 Exit codes: `0` bundle written, all checks pass; `1` bundle written, some checks fail; `2` usage/input error
-or no bundle; `3` override evaluation unsupported. The out dir receives `body.json`, `cell.json`,
+or no bundle; `3` override with the mock adapter (cannot be evaluated). The out dir receives `body.json`, `cell.json`,
 `robots/`, `results.json`, `checks.json`, `report.md`, `solver.log`, `provenance.json`.
 
 **Vercel Sandbox:** nothing else in `pipeline/` imports the solver, so moving the solver into a Sandbox
@@ -34,11 +34,11 @@ means: create a sandbox, copy in `solver/ cli/ robots/ package*.json` plus the i
 `adapter.mjs run ...` line above, copy `--out` back. The interface does not change. This is where heavy
 native solver dependencies should live. Not implemented yet (no Sandbox credentials; TASK deferred).
 
-**`--override`:** `cellplan run` has no fixed-assignment mode (checked `cli/cellplan.ts` and
-`solver/pipeline.ts` at d2cbcb9: allocation always runs the MILP with `fixed` all zero). The adapter
-therefore exits 3 and the loop ends `NEEDS_REVIEW` with the validated proposal attached. When Person A adds
-e.g. `cellplan run --assignment FILE`, only `solve()` in `adapter.mjs` changes; `loop.mjs` already handles
-the rerun-and-repeat path.
+**`--override`:** passed to the solver as `cellplan run --assignment FILE`. Each proposed spot -> robot
+pair is pinned (the MILP allocates the remaining spots, rebalancing never moves a pin), and the whole plan
+is re-timed and re-checked. A pin the robot cannot reach is not applied: `results.assignment_override`
+records it with the reach reason and the check "assignment overrides reachable by their robot and
+applied" fails. The pins are copied into the bundle as `assignment.json`, so `verify` replays the run.
 
 **`--adapter mock`:** development fallback only. Copies the labelled MOCK bundle from `fixtures/`, runs
 nothing, writes `mock: true` provenance; the PR body and reviewer print a MOCK SOLVER OUTPUT banner.

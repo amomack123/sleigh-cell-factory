@@ -21,6 +21,10 @@ export interface RunOptions {
   /** Candidate moves per rebalance step that get a full zone schedule (ranked by zone-free makespan). */
   zoneEvalsPerStep?: number;
   inputs?: { body_path?: string; cell_path?: string };
+  /** Fixed spot -> robot pins (e.g. a validated reassignment proposal). Pinned spots go to that robot only,
+   *  the MILP allocates the rest, rebalancing never moves a pin. A pin the robot cannot reach is NOT
+   *  applied: it is reported in results.assignment_override and fails a check. */
+  assignment?: { spot: string; robot: string; reason?: string }[];
   /** Called with per-stage wall time (ms); kept out of results.json so output stays deterministic. */
   onTiming?: (ms: Record<string, number>) => void;
 }
@@ -101,6 +105,24 @@ export async function run(body: Body, cell: Cell, models: Record<string, RobotMo
   spots.forEach((s, j) => {
     if (R.A.some((row) => row[j]) && !allowed.some((row) => row[j])) R.A.forEach((row, i) => { allowed[i][j] = row[j]; });
   });
+  // fixed pins from --assignment: honoured only where the pinned robot reaches the spot
+  const pins = new Map<number, number>();
+  const pinReport: { spot: string; robot: string; honoured: boolean; reason: string }[] = [];
+  const rIdx = new Map(placed.map((p, i) => [p.inst.id, i]));
+  for (const a of opt.assignment ?? []) {
+    const j = sIdx.get(a.spot), i = rIdx.get(a.robot);
+    if (j === undefined || i === undefined) { pinReport.push({ spot: a.spot, robot: a.robot, honoured: false, reason: j === undefined ? "no such spot in body" : "no such robot in cell" }); continue; }
+    if (pins.has(j)) { pinReport.push({ spot: a.spot, robot: a.robot, honoured: false, reason: "spot pinned more than once; first pin kept" }); continue; }
+    if (!R.A[i][j]) {
+      const c = R.cells[i][j];
+      const kind = (["collision", "singular", "joint_limit", "out_of_reach"] as const).find((k) => c.fails[k] > 0) ?? "out_of_reach";
+      pinReport.push({ spot: a.spot, robot: a.robot, honoured: false, reason: `${a.robot} cannot reach ${a.spot}: ${kind}${c.closest[kind] ? ` (${c.closest[kind]!.detail})` : ""}; pin not applied` });
+      continue;
+    }
+    pins.set(j, i);
+    pinReport.push({ spot: a.spot, robot: a.robot, honoured: true, reason: a.reason ?? "" });
+  }
+  for (const [j, i] of pins) allowed.forEach((row, k) => { row[j] = k === i; });
   const ainp: AllocInput = { robots: placed.map((p) => p.inst.id), spots: spots.map((s) => s.id), A: allowed, cost, fixed: placed.map(() => 0) };
   lap("cost_estimate");
   const alloc = await allocate(ainp);
@@ -146,7 +168,7 @@ export async function run(body: Body, cell: Cell, models: Record<string, RobotMo
     for (const id of orders[bott]) {
       const j = sIdx.get(id)!;
       placed.forEach((_, o) => {
-        if (o === bott || !R.A[o][j]) return;
+        if (o === bott || !R.A[o][j] || pins.has(j)) return;
         const as = [...assign]; as[j] = o;
         const no = orders.map((ord, k) => (k === bott || k === o ? seqFor(k, idsOf(k, as)) : ord));
         const nb = base.map((tl, k) => (k === bott || k === o ? tlOf(k, no[k]) : tl));
@@ -220,6 +242,7 @@ export async function run(body: Body, cell: Cell, models: Record<string, RobotMo
     infeasible,
     zones_used: zoneList.map((z) => ({ id: z.id, min_m: z.box.min_m, max_m: z.box.max_m })),
     available_s: r4(available),
+    ...(opt.assignment ? { assignment_override: { pins: pinReport } } : {}),
     transfer_s: cell.transfer_s,
     alloc: { status: alloc.status, milp_estimate_s: r4(alloc.C_s), lower_bound_note: "estimate-based: each spot at its cheapest robot's estimated cost, spread evenly" },
     zone_priority: Z.priority,
@@ -380,6 +403,12 @@ export function computeChecks(
   add({ stage: "allocation", name: "every reachable spot assigned exactly once", pass: dup.length === 0 && missing.length === 0, value: seen.size, limit: reachable.size, evidence: { duplicates: dup, missing } });
   add({ stage: "allocation", name: "spots only on robots that reach them", pass: wrongRobot.length === 0, value: wrongRobot.length, limit: 0, evidence: wrongRobot });
   add({ stage: "allocation", name: "MILP solver status", pass: res.alloc?.status === "Optimal", value: res.alloc?.status ?? null, limit: "Optimal", evidence: { mip_rel_gap: MIP_REL_GAP, estimate_s: res.alloc?.milp_estimate_s } });
+  const ov = (res as { assignment_override?: { pins: { spot: string; robot: string; honoured: boolean; reason: string }[] } }).assignment_override;
+  if (ov) {
+    const byId = new Map(res.spots.map((s) => [s.spot, s.robot]));
+    const bad = ov.pins.filter((p) => !p.honoured || byId.get(p.spot) !== p.robot);
+    add({ stage: "allocation", name: "assignment overrides reachable by their robot and applied", pass: bad.length === 0, value: bad.length, limit: 0, evidence: { pins: ov.pins.length, not_applied: bad } });
+  }
   add({ stage: "allocation", name: "all spots reachable", pass: res.unreachable.length === 0, value: res.unreachable.length, limit: 0, evidence: res.unreachable });
 
   // zones: interference recomputed from the waypoints alone

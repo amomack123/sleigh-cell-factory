@@ -131,7 +131,7 @@ for (let n = 1; n <= MAX; n++) {
     writeJson(join(dir, "verdict.json"), rec); archiveAttempt(OUT, n, { bundle: OUT }); attempts.push(rec);
     finish("ERROR", `solver rerun failed on attempt ${n}: ${rerun.message}`);
   }
-  // Solver evaluated the override (future path once Person A adds the mode).
+  // Solver evaluated the override (cellplan run --assignment): pins applied, everything re-timed and re-checked.
   const next = digest(join(dir, "bundle"));
   rec.output_metrics = metrics(next);
   rec.status = next.actionable_failing === 0 ? "SUCCESS" : "STILL_FAILING";

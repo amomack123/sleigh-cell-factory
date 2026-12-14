@@ -205,8 +205,11 @@ export function minRobotDistance(robots: PlacedRobot[], timelines: Timeline[], d
 
 // ---------------------------------------------------------------- exact-distance scheduling
 
-export interface DistanceOptions { dt_s: number; safety_m: number; maxWaits: number; waitStep_s: number; maxWait_s: number; lookBack: number }
-export const DEFAULT_DISTANCE: DistanceOptions = { dt_s: 0.05, safety_m: 0.05, maxWaits: 60, waitStep_s: 0.1, maxWait_s: 30, lookBack: 12 };
+/** evalBudget*: deterministic caps on distance evaluations (per conflict's wait search, and per call). The
+ *  reference station peaks at ~210k / ~262k; when a cap is hit the conflict is recorded as unresolved, so a
+ *  plan whose robots cannot be separated by waits fails the zone check loudly instead of searching for hours. */
+export interface DistanceOptions { dt_s: number; safety_m: number; maxWaits: number; waitStep_s: number; maxWait_s: number; lookBack: number; evalBudgetPerConflict?: number; evalBudget?: number }
+export const DEFAULT_DISTANCE: DistanceOptions = { dt_s: 0.05, safety_m: 0.05, maxWaits: 60, waitStep_s: 0.1, maxWait_s: 30, lookBack: 12, evalBudgetPerConflict: 600_000, evalBudget: 1_500_000 };
 
 export interface DistanceWait { robot: string; other: string; at: string; t_s: number; wait_s: number }
 
@@ -222,7 +225,11 @@ export function scheduleByDistance(robots: PlacedRobot[], timelines: Timeline[],
   const waits: DistanceWait[] = [];
   const unresolved: { robot: string; with: string; t_s: number; d_m: number }[] = [];
 
+  let evals = 0, total = 0;
+  const perConflict = opt.evalBudgetPerConflict ?? Infinity, perCall = opt.evalBudget ?? Infinity;
+  const overBudget = () => evals > perConflict || total > perCall;
   const closest = (r: PlacedRobot, q: number[], t: number) => {
+    evals++; total++;
     const mine = capsules(r, q);
     let best = { d: Infinity, other: "" };
     for (const f of fixed) {
@@ -248,17 +255,18 @@ export function scheduleByDistance(robots: PlacedRobot[], timelines: Timeline[],
     for (let n = 0; n < opt.maxWaits; n++) {
       const c = firstConflict(r, tl, from);
       if (!c) break;
+      evals = 0;
       let k = tl.segs.findIndex((s) => c.t <= s.t1 + 1e-12);
       if (k < 0) k = tl.segs.length - 1;
       let fixedIt: { tl: Timeline; k: number; w: number } | null = null;
       // wait before one of the last few moves leading into the conflict (bounded look-back)
       let movesSeen = 0;
-      for (let kk = k; kk >= 0 && !fixedIt && movesSeen < opt.lookBack; kk--) {
+      for (let kk = k; kk >= 0 && !fixedIt && movesSeen < opt.lookBack && !overBudget(); kk--) {
         if (tl.segs[kk].kind !== "move" && kk !== 0) continue;
         movesSeen++;
         const t0 = tl.segs[kk].t0, q = tl.segs[kk].qa;
         let safeUntil = t0 - opt.dt_s; // waiting pose verified safe up to here (incremental)
-        for (let w = opt.waitStep_s; w <= opt.maxWait_s + 1e-9; w += opt.waitStep_s) {
+        for (let w = opt.waitStep_s; w <= opt.maxWait_s + 1e-9 && !overBudget(); w += opt.waitStep_s) {
           let safe = true;
           for (let t = safeUntil + opt.dt_s; t <= t0 + w + 1e-9; t += opt.dt_s) {
             if (closest(r, q, t).d < opt.safety_m) { safe = false; break; }
@@ -271,6 +279,7 @@ export function scheduleByDistance(robots: PlacedRobot[], timelines: Timeline[],
       }
       if (!fixedIt) {
         unresolved.push({ robot: tl.robot, with: c.other, t_s: c.t, d_m: c.d });
+        if (total > perCall) break; // call budget spent: stop resolving this robot (its conflict is recorded)
         from = c.t + opt.dt_s;
         continue;
       }
