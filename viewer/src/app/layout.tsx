@@ -6,8 +6,8 @@ const plexSans = IBM_Plex_Sans({ subsets: ["latin"], weight: ["400", "500", "600
 const plexMono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-plex-mono", display: "swap" });
 
 export const metadata: Metadata = {
-  title: "Santa's Factory",
-  description: "Santa's Factory: the sleigh welding line, re-planned by Droid.",
+  title: "CellPlan — station control",
+  description: "Interactive 3D viewer for the CellPlan robotic weld-cell re-planning bundles.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
