@@ -1,0 +1,3695 @@
+{
+  "body_id": "ref_sedan_underbody_v1",
+  "obstacles": [
+    {
+      "id": "floor_pan",
+      "max_m": [
+        1.4,
+        0.76,
+        0.9
+      ],
+      "min_m": [
+        -1.2,
+        -0.76,
+        0.898
+      ]
+    },
+    {
+      "id": "tunnel",
+      "max_m": [
+        1.4,
+        0.12,
+        1.1
+      ],
+      "min_m": [
+        -1.2,
+        -0.12,
+        0.9
+      ]
+    },
+    {
+      "id": "rocker_L",
+      "max_m": [
+        1.6,
+        0.9,
+        1
+      ],
+      "min_m": [
+        -1.45,
+        0.76,
+        0.84
+      ]
+    },
+    {
+      "id": "rocker_R",
+      "max_m": [
+        1.6,
+        -0.76,
+        1
+      ],
+      "min_m": [
+        -1.45,
+        -0.9,
+        0.84
+      ]
+    },
+    {
+      "id": "dash_lower",
+      "max_m": [
+        1.44,
+        0.76,
+        1.25
+      ],
+      "min_m": [
+        1.4,
+        -0.76,
+        0.898
+      ]
+    },
+    {
+      "id": "front_rail_L",
+      "max_m": [
+        2.3,
+        0.54,
+        1.04
+      ],
+      "min_m": [
+        1.44,
+        0.42,
+        0.9
+      ]
+    },
+    {
+      "id": "front_rail_R",
+      "max_m": [
+        2.3,
+        -0.42,
+        1.04
+      ],
+      "min_m": [
+        1.44,
+        -0.54,
+        0.9
+      ]
+    },
+    {
+      "id": "seat_cross_front",
+      "max_m": [
+        0.24,
+        0.64,
+        0.98
+      ],
+      "min_m": [
+        0.16,
+        -0.64,
+        0.9
+      ]
+    },
+    {
+      "id": "seat_cross_rear",
+      "max_m": [
+        -0.78,
+        0.64,
+        0.98
+      ],
+      "min_m": [
+        -0.86,
+        -0.64,
+        0.9
+      ]
+    },
+    {
+      "id": "kick_up",
+      "max_m": [
+        -1.2,
+        0.76,
+        0.95
+      ],
+      "min_m": [
+        -1.24,
+        -0.76,
+        0.898
+      ]
+    },
+    {
+      "id": "rear_floor",
+      "max_m": [
+        -1.24,
+        0.62,
+        0.95
+      ],
+      "min_m": [
+        -2.3,
+        -0.62,
+        0.948
+      ]
+    },
+    {
+      "id": "rear_rail_L",
+      "max_m": [
+        -1.24,
+        0.62,
+        1.07
+      ],
+      "min_m": [
+        -2.3,
+        0.5,
+        0.95
+      ]
+    },
+    {
+      "id": "rear_rail_R",
+      "max_m": [
+        -1.24,
+        -0.5,
+        1.07
+      ],
+      "min_m": [
+        -2.3,
+        -0.62,
+        0.95
+      ]
+    }
+  ],
+  "schema_version": 1,
+  "spots": [
+    {
+      "id": "RKL01",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        -0.5,
+        0.75,
+        1
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.8
+        },
+        {
+          "material": "22MnB5",
+          "thickness_mm": 1.5
+        }
+      ],
+      "weld_schedule": {
+        "current_kA": 7.5,
+        "force_kN": 4.5,
+        "hold_cycles": 8,
+        "squeeze_cycles": 6,
+        "weld_cycles": 18
+      }
+    },
+    {
+      "id": "RKL02",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        -0.45,
+        0.75,
+        1
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.8
+        },
+        {
+          "material": "22MnB5",
+          "thickness_mm": 1.5
+        }
+      ],
+      "weld_schedule": {
+        "current_kA": 7.5,
+        "force_kN": 4.5,
+        "hold_cycles": 8,
+        "squeeze_cycles": 6,
+        "weld_cycles": 18
+      }
+    },
+    {
+      "id": "RKL03",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        -0.4,
+        0.75,
+        1
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.8
+        },
+        {
+          "material": "22MnB5",
+          "thickness_mm": 1.5
+        }
+      ],
+      "weld_schedule": {
+        "current_kA": 7.5,
+        "force_kN": 4.5,
+        "hold_cycles": 8,
+        "squeeze_cycles": 6,
+        "weld_cycles": 18
+      }
+    },
+    {
+      "id": "RKL04",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        -0.35,
+        0.75,
+        1
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.8
+        },
+        {
+          "material": "22MnB5",
+          "thickness_mm": 1.5
+        }
+      ],
+      "weld_schedule": {
+        "current_kA": 7.5,
+        "force_kN": 4.5,
+        "hold_cycles": 8,
+        "squeeze_cycles": 6,
+        "weld_cycles": 18
+      }
+    },
+    {
+      "id": "RKL05",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        -0.3,
+        0.75,
+        1
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.8
+        },
+        {
+          "material": "22MnB5",
+          "thickness_mm": 1.5
+        }
+      ],
+      "weld_schedule": {
+        "current_kA": 7.5,
+        "force_kN": 4.5,
+        "hold_cycles": 8,
+        "squeeze_cycles": 6,
+        "weld_cycles": 18
+      }
+    },
+    {
+      "id": "RKL06",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        -0.25,
+        0.75,
+        1
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.8
+        },
+        {
+          "material": "22MnB5",
+          "thickness_mm": 1.5
+        }
+      ],
+      "weld_schedule": {
+        "current_kA": 7.5,
+        "force_kN": 4.5,
+        "hold_cycles": 8,
+        "squeeze_cycles": 6,
+        "weld_cycles": 18
+      }
+    },
+    {
+      "id": "RKL07",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        -0.2,
+        0.75,
+        1
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.8
+        },
+        {
+          "material": "22MnB5",
+          "thickness_mm": 1.5
+        }
+      ],
+      "weld_schedule": {
+        "current_kA": 7.5,
+        "force_kN": 4.5,
+        "hold_cycles": 8,
+        "squeeze_cycles": 6,
+        "weld_cycles": 18
+      }
+    },
+    {
+      "id": "RKL08",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        -0.15,
+        0.75,
+        1
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.8
+        },
+        {
+          "material": "22MnB5",
+          "thickness_mm": 1.5
+        }
+      ],
+      "weld_schedule": {
+        "current_kA": 7.5,
+        "force_kN": 4.5,
+        "hold_cycles": 8,
+        "squeeze_cycles": 6,
+        "weld_cycles": 18
+      }
+    },
+    {
+      "id": "RKL09",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        -0.1,
+        0.75,
+        1
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.8
+        },
+        {
+          "material": "22MnB5",
+          "thickness_mm": 1.5
+        }
+      ],
+      "weld_schedule": {
+        "current_kA": 7.5,
+        "force_kN": 4.5,
+        "hold_cycles": 8,
+        "squeeze_cycles": 6,
+        "weld_cycles": 18
+      }
+    },
+    {
+      "id": "RKL10",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        -0.05,
+        0.75,
+        1
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.8
+        },
+        {
+          "material": "22MnB5",
+          "thickness_mm": 1.5
+        }
+      ],
+      "weld_schedule": {
+        "current_kA": 7.5,
+        "force_kN": 4.5,
+        "hold_cycles": 8,
+        "squeeze_cycles": 6,
+        "weld_cycles": 18
+      }
+    },
+    {
+      "id": "RKL11",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        0,
+        0.75,
+        1
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.8
+        },
+        {
+          "material": "22MnB5",
+          "thickness_mm": 1.5
+        }
+      ],
+      "weld_schedule": {
+        "current_kA": 7.5,
+        "force_kN": 4.5,
+        "hold_cycles": 8,
+        "squeeze_cycles": 6,
+        "weld_cycles": 18
+      }
+    },
+    {
+      "id": "RKL12",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        0.05,
+        0.75,
+        1
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.8
+        },
+        {
+          "material": "22MnB5",
+          "thickness_mm": 1.5
+        }
+      ],
+      "weld_schedule": {
+        "current_kA": 7.5,
+        "force_kN": 4.5,
+        "hold_cycles": 8,
+        "squeeze_cycles": 6,
+        "weld_cycles": 18
+      }
+    },
+    {
+      "id": "RKL13",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        0.1,
+        0.75,
+        1
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.8
+        },
+        {
+          "material": "22MnB5",
+          "thickness_mm": 1.5
+        }
+      ],
+      "weld_schedule": {
+        "current_kA": 7.5,
+        "force_kN": 4.5,
+        "hold_cycles": 8,
+        "squeeze_cycles": 6,
+        "weld_cycles": 18
+      }
+    },
+    {
+      "id": "RKL14",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        0.15,
+        0.75,
+        1
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.8
+        },
+        {
+          "material": "22MnB5",
+          "thickness_mm": 1.5
+        }
+      ],
+      "weld_schedule": {
+        "current_kA": 7.5,
+        "force_kN": 4.5,
+        "hold_cycles": 8,
+        "squeeze_cycles": 6,
+        "weld_cycles": 18
+      }
+    },
+    {
+      "id": "RKL15",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        0.2,
+        0.75,
+        1
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.8
+        },
+        {
+          "material": "22MnB5",
+          "thickness_mm": 1.5
+        }
+      ],
+      "weld_schedule": {
+        "current_kA": 7.5,
+        "force_kN": 4.5,
+        "hold_cycles": 8,
+        "squeeze_cycles": 6,
+        "weld_cycles": 18
+      }
+    },
+    {
+      "id": "RKL16",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        0.25,
+        0.75,
+        1
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.8
+        },
+        {
+          "material": "22MnB5",
+          "thickness_mm": 1.5
+        }
+      ],
+      "weld_schedule": {
+        "current_kA": 7.5,
+        "force_kN": 4.5,
+        "hold_cycles": 8,
+        "squeeze_cycles": 6,
+        "weld_cycles": 18
+      }
+    },
+    {
+      "id": "RKL17",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        0.3,
+        0.75,
+        1
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.8
+        },
+        {
+          "material": "22MnB5",
+          "thickness_mm": 1.5
+        }
+      ],
+      "weld_schedule": {
+        "current_kA": 7.5,
+        "force_kN": 4.5,
+        "hold_cycles": 8,
+        "squeeze_cycles": 6,
+        "weld_cycles": 18
+      }
+    },
+    {
+      "id": "RKL18",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        0.35,
+        0.75,
+        1
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.8
+        },
+        {
+          "material": "22MnB5",
+          "thickness_mm": 1.5
+        }
+      ],
+      "weld_schedule": {
+        "current_kA": 7.5,
+        "force_kN": 4.5,
+        "hold_cycles": 8,
+        "squeeze_cycles": 6,
+        "weld_cycles": 18
+      }
+    },
+    {
+      "id": "RKL19",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        0.4,
+        0.75,
+        1
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.8
+        },
+        {
+          "material": "22MnB5",
+          "thickness_mm": 1.5
+        }
+      ],
+      "weld_schedule": {
+        "current_kA": 7.5,
+        "force_kN": 4.5,
+        "hold_cycles": 8,
+        "squeeze_cycles": 6,
+        "weld_cycles": 18
+      }
+    },
+    {
+      "id": "RKL20",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        0.45,
+        0.75,
+        1
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.8
+        },
+        {
+          "material": "22MnB5",
+          "thickness_mm": 1.5
+        }
+      ],
+      "weld_schedule": {
+        "current_kA": 7.5,
+        "force_kN": 4.5,
+        "hold_cycles": 8,
+        "squeeze_cycles": 6,
+        "weld_cycles": 18
+      }
+    },
+    {
+      "id": "RKL21",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        0.5,
+        0.75,
+        1
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.8
+        },
+        {
+          "material": "22MnB5",
+          "thickness_mm": 1.5
+        }
+      ],
+      "weld_schedule": {
+        "current_kA": 7.5,
+        "force_kN": 4.5,
+        "hold_cycles": 8,
+        "squeeze_cycles": 6,
+        "weld_cycles": 18
+      }
+    },
+    {
+      "id": "RKR01",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        -0.5,
+        -0.75,
+        1
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.8
+        },
+        {
+          "material": "22MnB5",
+          "thickness_mm": 1.5
+        }
+      ],
+      "weld_schedule": {
+        "current_kA": 7.5,
+        "force_kN": 4.5,
+        "hold_cycles": 8,
+        "squeeze_cycles": 6,
+        "weld_cycles": 18
+      }
+    },
+    {
+      "id": "RKR02",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        -0.45,
+        -0.75,
+        1
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.8
+        },
+        {
+          "material": "22MnB5",
+          "thickness_mm": 1.5
+        }
+      ],
+      "weld_schedule": {
+        "current_kA": 7.5,
+        "force_kN": 4.5,
+        "hold_cycles": 8,
+        "squeeze_cycles": 6,
+        "weld_cycles": 18
+      }
+    },
+    {
+      "id": "RKR03",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        -0.4,
+        -0.75,
+        1
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.8
+        },
+        {
+          "material": "22MnB5",
+          "thickness_mm": 1.5
+        }
+      ],
+      "weld_schedule": {
+        "current_kA": 7.5,
+        "force_kN": 4.5,
+        "hold_cycles": 8,
+        "squeeze_cycles": 6,
+        "weld_cycles": 18
+      }
+    },
+    {
+      "id": "RKR04",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        -0.35,
+        -0.75,
+        1
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.8
+        },
+        {
+          "material": "22MnB5",
+          "thickness_mm": 1.5
+        }
+      ],
+      "weld_schedule": {
+        "current_kA": 7.5,
+        "force_kN": 4.5,
+        "hold_cycles": 8,
+        "squeeze_cycles": 6,
+        "weld_cycles": 18
+      }
+    },
+    {
+      "id": "RKR05",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        -0.3,
+        -0.75,
+        1
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.8
+        },
+        {
+          "material": "22MnB5",
+          "thickness_mm": 1.5
+        }
+      ],
+      "weld_schedule": {
+        "current_kA": 7.5,
+        "force_kN": 4.5,
+        "hold_cycles": 8,
+        "squeeze_cycles": 6,
+        "weld_cycles": 18
+      }
+    },
+    {
+      "id": "RKR06",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        -0.25,
+        -0.75,
+        1
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.8
+        },
+        {
+          "material": "22MnB5",
+          "thickness_mm": 1.5
+        }
+      ],
+      "weld_schedule": {
+        "current_kA": 7.5,
+        "force_kN": 4.5,
+        "hold_cycles": 8,
+        "squeeze_cycles": 6,
+        "weld_cycles": 18
+      }
+    },
+    {
+      "id": "RKR07",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        -0.2,
+        -0.75,
+        1
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.8
+        },
+        {
+          "material": "22MnB5",
+          "thickness_mm": 1.5
+        }
+      ],
+      "weld_schedule": {
+        "current_kA": 7.5,
+        "force_kN": 4.5,
+        "hold_cycles": 8,
+        "squeeze_cycles": 6,
+        "weld_cycles": 18
+      }
+    },
+    {
+      "id": "RKR08",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        -0.15,
+        -0.75,
+        1
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.8
+        },
+        {
+          "material": "22MnB5",
+          "thickness_mm": 1.5
+        }
+      ],
+      "weld_schedule": {
+        "current_kA": 7.5,
+        "force_kN": 4.5,
+        "hold_cycles": 8,
+        "squeeze_cycles": 6,
+        "weld_cycles": 18
+      }
+    },
+    {
+      "id": "RKR09",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        -0.1,
+        -0.75,
+        1
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.8
+        },
+        {
+          "material": "22MnB5",
+          "thickness_mm": 1.5
+        }
+      ],
+      "weld_schedule": {
+        "current_kA": 7.5,
+        "force_kN": 4.5,
+        "hold_cycles": 8,
+        "squeeze_cycles": 6,
+        "weld_cycles": 18
+      }
+    },
+    {
+      "id": "RKR10",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        -0.05,
+        -0.75,
+        1
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.8
+        },
+        {
+          "material": "22MnB5",
+          "thickness_mm": 1.5
+        }
+      ],
+      "weld_schedule": {
+        "current_kA": 7.5,
+        "force_kN": 4.5,
+        "hold_cycles": 8,
+        "squeeze_cycles": 6,
+        "weld_cycles": 18
+      }
+    },
+    {
+      "id": "RKR11",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        0,
+        -0.75,
+        1
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.8
+        },
+        {
+          "material": "22MnB5",
+          "thickness_mm": 1.5
+        }
+      ],
+      "weld_schedule": {
+        "current_kA": 7.5,
+        "force_kN": 4.5,
+        "hold_cycles": 8,
+        "squeeze_cycles": 6,
+        "weld_cycles": 18
+      }
+    },
+    {
+      "id": "RKR12",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        0.05,
+        -0.75,
+        1
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.8
+        },
+        {
+          "material": "22MnB5",
+          "thickness_mm": 1.5
+        }
+      ],
+      "weld_schedule": {
+        "current_kA": 7.5,
+        "force_kN": 4.5,
+        "hold_cycles": 8,
+        "squeeze_cycles": 6,
+        "weld_cycles": 18
+      }
+    },
+    {
+      "id": "RKR13",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        0.1,
+        -0.75,
+        1
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.8
+        },
+        {
+          "material": "22MnB5",
+          "thickness_mm": 1.5
+        }
+      ],
+      "weld_schedule": {
+        "current_kA": 7.5,
+        "force_kN": 4.5,
+        "hold_cycles": 8,
+        "squeeze_cycles": 6,
+        "weld_cycles": 18
+      }
+    },
+    {
+      "id": "RKR14",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        0.15,
+        -0.75,
+        1
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.8
+        },
+        {
+          "material": "22MnB5",
+          "thickness_mm": 1.5
+        }
+      ],
+      "weld_schedule": {
+        "current_kA": 7.5,
+        "force_kN": 4.5,
+        "hold_cycles": 8,
+        "squeeze_cycles": 6,
+        "weld_cycles": 18
+      }
+    },
+    {
+      "id": "RKR15",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        0.2,
+        -0.75,
+        1
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.8
+        },
+        {
+          "material": "22MnB5",
+          "thickness_mm": 1.5
+        }
+      ],
+      "weld_schedule": {
+        "current_kA": 7.5,
+        "force_kN": 4.5,
+        "hold_cycles": 8,
+        "squeeze_cycles": 6,
+        "weld_cycles": 18
+      }
+    },
+    {
+      "id": "RKR16",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        0.25,
+        -0.75,
+        1
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.8
+        },
+        {
+          "material": "22MnB5",
+          "thickness_mm": 1.5
+        }
+      ],
+      "weld_schedule": {
+        "current_kA": 7.5,
+        "force_kN": 4.5,
+        "hold_cycles": 8,
+        "squeeze_cycles": 6,
+        "weld_cycles": 18
+      }
+    },
+    {
+      "id": "RKR17",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        0.3,
+        -0.75,
+        1
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.8
+        },
+        {
+          "material": "22MnB5",
+          "thickness_mm": 1.5
+        }
+      ],
+      "weld_schedule": {
+        "current_kA": 7.5,
+        "force_kN": 4.5,
+        "hold_cycles": 8,
+        "squeeze_cycles": 6,
+        "weld_cycles": 18
+      }
+    },
+    {
+      "id": "RKR18",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        0.35,
+        -0.75,
+        1
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.8
+        },
+        {
+          "material": "22MnB5",
+          "thickness_mm": 1.5
+        }
+      ],
+      "weld_schedule": {
+        "current_kA": 7.5,
+        "force_kN": 4.5,
+        "hold_cycles": 8,
+        "squeeze_cycles": 6,
+        "weld_cycles": 18
+      }
+    },
+    {
+      "id": "RKR19",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        0.4,
+        -0.75,
+        1
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.8
+        },
+        {
+          "material": "22MnB5",
+          "thickness_mm": 1.5
+        }
+      ],
+      "weld_schedule": {
+        "current_kA": 7.5,
+        "force_kN": 4.5,
+        "hold_cycles": 8,
+        "squeeze_cycles": 6,
+        "weld_cycles": 18
+      }
+    },
+    {
+      "id": "RKR20",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        0.45,
+        -0.75,
+        1
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.8
+        },
+        {
+          "material": "22MnB5",
+          "thickness_mm": 1.5
+        }
+      ],
+      "weld_schedule": {
+        "current_kA": 7.5,
+        "force_kN": 4.5,
+        "hold_cycles": 8,
+        "squeeze_cycles": 6,
+        "weld_cycles": 18
+      }
+    },
+    {
+      "id": "RKR21",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        0.5,
+        -0.75,
+        1
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.8
+        },
+        {
+          "material": "22MnB5",
+          "thickness_mm": 1.5
+        }
+      ],
+      "weld_schedule": {
+        "current_kA": 7.5,
+        "force_kN": 4.5,
+        "hold_cycles": 8,
+        "squeeze_cycles": 6,
+        "weld_cycles": 18
+      }
+    },
+    {
+      "id": "FRL01",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        1.6,
+        0.48,
+        1.04
+      ],
+      "sheet_stack": [
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.2
+        },
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.6
+        }
+      ]
+    },
+    {
+      "id": "FRL02",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        1.65,
+        0.48,
+        1.04
+      ],
+      "sheet_stack": [
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.2
+        },
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.6
+        }
+      ]
+    },
+    {
+      "id": "FRL03",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        1.7,
+        0.48,
+        1.04
+      ],
+      "sheet_stack": [
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.2
+        },
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.6
+        }
+      ]
+    },
+    {
+      "id": "FRL04",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        1.75,
+        0.48,
+        1.04
+      ],
+      "sheet_stack": [
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.2
+        },
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.6
+        }
+      ]
+    },
+    {
+      "id": "FRL05",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        1.8,
+        0.48,
+        1.04
+      ],
+      "sheet_stack": [
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.2
+        },
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.6
+        }
+      ]
+    },
+    {
+      "id": "FRL06",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        1.85,
+        0.48,
+        1.04
+      ],
+      "sheet_stack": [
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.2
+        },
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.6
+        }
+      ]
+    },
+    {
+      "id": "FRL07",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        1.9,
+        0.48,
+        1.04
+      ],
+      "sheet_stack": [
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.2
+        },
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.6
+        }
+      ]
+    },
+    {
+      "id": "FRL08",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        1.95,
+        0.48,
+        1.04
+      ],
+      "sheet_stack": [
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.2
+        },
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.6
+        }
+      ]
+    },
+    {
+      "id": "FRL09",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        2,
+        0.48,
+        1.04
+      ],
+      "sheet_stack": [
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.2
+        },
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.6
+        }
+      ]
+    },
+    {
+      "id": "FRL10",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        2.05,
+        0.48,
+        1.04
+      ],
+      "sheet_stack": [
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.2
+        },
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.6
+        }
+      ]
+    },
+    {
+      "id": "FRL11",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        2.1,
+        0.48,
+        1.04
+      ],
+      "sheet_stack": [
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.2
+        },
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.6
+        }
+      ]
+    },
+    {
+      "id": "FRR01",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        1.6,
+        -0.48,
+        1.04
+      ],
+      "sheet_stack": [
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.2
+        },
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.6
+        }
+      ]
+    },
+    {
+      "id": "FRR02",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        1.65,
+        -0.48,
+        1.04
+      ],
+      "sheet_stack": [
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.2
+        },
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.6
+        }
+      ]
+    },
+    {
+      "id": "FRR03",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        1.7,
+        -0.48,
+        1.04
+      ],
+      "sheet_stack": [
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.2
+        },
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.6
+        }
+      ]
+    },
+    {
+      "id": "FRR04",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        1.75,
+        -0.48,
+        1.04
+      ],
+      "sheet_stack": [
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.2
+        },
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.6
+        }
+      ]
+    },
+    {
+      "id": "FRR05",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        1.8,
+        -0.48,
+        1.04
+      ],
+      "sheet_stack": [
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.2
+        },
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.6
+        }
+      ]
+    },
+    {
+      "id": "FRR06",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        1.85,
+        -0.48,
+        1.04
+      ],
+      "sheet_stack": [
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.2
+        },
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.6
+        }
+      ]
+    },
+    {
+      "id": "FRR07",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        1.9,
+        -0.48,
+        1.04
+      ],
+      "sheet_stack": [
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.2
+        },
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.6
+        }
+      ]
+    },
+    {
+      "id": "FRR08",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        1.95,
+        -0.48,
+        1.04
+      ],
+      "sheet_stack": [
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.2
+        },
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.6
+        }
+      ]
+    },
+    {
+      "id": "FRR09",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        2,
+        -0.48,
+        1.04
+      ],
+      "sheet_stack": [
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.2
+        },
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.6
+        }
+      ]
+    },
+    {
+      "id": "FRR10",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        2.05,
+        -0.48,
+        1.04
+      ],
+      "sheet_stack": [
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.2
+        },
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.6
+        }
+      ]
+    },
+    {
+      "id": "FRR11",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        2.1,
+        -0.48,
+        1.04
+      ],
+      "sheet_stack": [
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.2
+        },
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.6
+        }
+      ]
+    },
+    {
+      "id": "RRL01",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        -2.2,
+        0.56,
+        1.07
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.7
+        },
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.4
+        }
+      ]
+    },
+    {
+      "id": "RRL02",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        -2.15,
+        0.56,
+        1.07
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.7
+        },
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.4
+        }
+      ]
+    },
+    {
+      "id": "RRL03",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        -2.1,
+        0.56,
+        1.07
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.7
+        },
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.4
+        }
+      ]
+    },
+    {
+      "id": "RRL04",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        -2.05,
+        0.56,
+        1.07
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.7
+        },
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.4
+        }
+      ]
+    },
+    {
+      "id": "RRL05",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        -2,
+        0.56,
+        1.07
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.7
+        },
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.4
+        }
+      ]
+    },
+    {
+      "id": "RRL06",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        -1.95,
+        0.56,
+        1.07
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.7
+        },
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.4
+        }
+      ]
+    },
+    {
+      "id": "RRL07",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        -1.9,
+        0.56,
+        1.07
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.7
+        },
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.4
+        }
+      ]
+    },
+    {
+      "id": "RRL08",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        -1.85,
+        0.56,
+        1.07
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.7
+        },
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.4
+        }
+      ]
+    },
+    {
+      "id": "RRL09",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        -1.8,
+        0.56,
+        1.07
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.7
+        },
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.4
+        }
+      ]
+    },
+    {
+      "id": "RRL10",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        -1.75,
+        0.56,
+        1.07
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.7
+        },
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.4
+        }
+      ]
+    },
+    {
+      "id": "RRL11",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        -1.7,
+        0.56,
+        1.07
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.7
+        },
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.4
+        }
+      ]
+    },
+    {
+      "id": "RRL12",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        -1.65,
+        0.56,
+        1.07
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.7
+        },
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.4
+        }
+      ]
+    },
+    {
+      "id": "RRL13",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        -1.6,
+        0.56,
+        1.07
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.7
+        },
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.4
+        }
+      ]
+    },
+    {
+      "id": "RRR01",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        -2.2,
+        -0.56,
+        1.07
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.7
+        },
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.4
+        }
+      ]
+    },
+    {
+      "id": "RRR02",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        -2.15,
+        -0.56,
+        1.07
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.7
+        },
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.4
+        }
+      ]
+    },
+    {
+      "id": "RRR03",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        -2.1,
+        -0.56,
+        1.07
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.7
+        },
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.4
+        }
+      ]
+    },
+    {
+      "id": "RRR04",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        -2.05,
+        -0.56,
+        1.07
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.7
+        },
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.4
+        }
+      ]
+    },
+    {
+      "id": "RRR05",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        -2,
+        -0.56,
+        1.07
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.7
+        },
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.4
+        }
+      ]
+    },
+    {
+      "id": "RRR06",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        -1.95,
+        -0.56,
+        1.07
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.7
+        },
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.4
+        }
+      ]
+    },
+    {
+      "id": "RRR07",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        -1.9,
+        -0.56,
+        1.07
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.7
+        },
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.4
+        }
+      ]
+    },
+    {
+      "id": "RRR08",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        -1.85,
+        -0.56,
+        1.07
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.7
+        },
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.4
+        }
+      ]
+    },
+    {
+      "id": "RRR09",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        -1.8,
+        -0.56,
+        1.07
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.7
+        },
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.4
+        }
+      ]
+    },
+    {
+      "id": "RRR10",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        -1.75,
+        -0.56,
+        1.07
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.7
+        },
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.4
+        }
+      ]
+    },
+    {
+      "id": "RRR11",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        -1.7,
+        -0.56,
+        1.07
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.7
+        },
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.4
+        }
+      ]
+    },
+    {
+      "id": "RRR12",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        -1.65,
+        -0.56,
+        1.07
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.7
+        },
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.4
+        }
+      ]
+    },
+    {
+      "id": "RRR13",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        -1.6,
+        -0.56,
+        1.07
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.7
+        },
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.4
+        }
+      ]
+    },
+    {
+      "id": "XFL01",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        0.2,
+        0.3,
+        0.98
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.8
+        },
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.2
+        }
+      ]
+    },
+    {
+      "id": "XFL02",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        0.2,
+        0.35,
+        0.98
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.8
+        },
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.2
+        }
+      ]
+    },
+    {
+      "id": "XFL03",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        0.2,
+        0.4,
+        0.98
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.8
+        },
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.2
+        }
+      ]
+    },
+    {
+      "id": "XFL04",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        0.2,
+        0.45,
+        0.98
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.8
+        },
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.2
+        }
+      ]
+    },
+    {
+      "id": "XFL05",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        0.2,
+        0.5,
+        0.98
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.8
+        },
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.2
+        }
+      ]
+    },
+    {
+      "id": "XFL06",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        0.2,
+        0.55,
+        0.98
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.8
+        },
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.2
+        }
+      ]
+    },
+    {
+      "id": "XFL07",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        0.2,
+        0.6,
+        0.98
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.8
+        },
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.2
+        }
+      ]
+    },
+    {
+      "id": "XFR01",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        0.2,
+        -0.6,
+        0.98
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.8
+        },
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.2
+        }
+      ]
+    },
+    {
+      "id": "XFR02",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        0.2,
+        -0.55,
+        0.98
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.8
+        },
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.2
+        }
+      ]
+    },
+    {
+      "id": "XFR03",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        0.2,
+        -0.5,
+        0.98
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.8
+        },
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.2
+        }
+      ]
+    },
+    {
+      "id": "XFR04",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        0.2,
+        -0.45,
+        0.98
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.8
+        },
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.2
+        }
+      ]
+    },
+    {
+      "id": "XFR05",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        0.2,
+        -0.4,
+        0.98
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.8
+        },
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.2
+        }
+      ]
+    },
+    {
+      "id": "XFR06",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        0.2,
+        -0.35,
+        0.98
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.8
+        },
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.2
+        }
+      ]
+    },
+    {
+      "id": "XFR07",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        0.2,
+        -0.3,
+        0.98
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.8
+        },
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.2
+        }
+      ]
+    },
+    {
+      "id": "XRL01",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        -0.82,
+        0.3,
+        0.98
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.8
+        },
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.2
+        }
+      ]
+    },
+    {
+      "id": "XRL02",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        -0.82,
+        0.35,
+        0.98
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.8
+        },
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.2
+        }
+      ]
+    },
+    {
+      "id": "XRL03",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        -0.82,
+        0.4,
+        0.98
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.8
+        },
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.2
+        }
+      ]
+    },
+    {
+      "id": "XRL04",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        -0.82,
+        0.45,
+        0.98
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.8
+        },
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.2
+        }
+      ]
+    },
+    {
+      "id": "XRL05",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        -0.82,
+        0.5,
+        0.98
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.8
+        },
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.2
+        }
+      ]
+    },
+    {
+      "id": "XRL06",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        -0.82,
+        0.55,
+        0.98
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.8
+        },
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.2
+        }
+      ]
+    },
+    {
+      "id": "XRL07",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        -0.82,
+        0.6,
+        0.98
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.8
+        },
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.2
+        }
+      ]
+    },
+    {
+      "id": "XRR01",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        -0.82,
+        -0.6,
+        0.98
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.8
+        },
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.2
+        }
+      ]
+    },
+    {
+      "id": "XRR02",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        -0.82,
+        -0.55,
+        0.98
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.8
+        },
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.2
+        }
+      ]
+    },
+    {
+      "id": "XRR03",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        -0.82,
+        -0.5,
+        0.98
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.8
+        },
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.2
+        }
+      ]
+    },
+    {
+      "id": "XRR04",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        -0.82,
+        -0.45,
+        0.98
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.8
+        },
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.2
+        }
+      ]
+    },
+    {
+      "id": "XRR05",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        -0.82,
+        -0.4,
+        0.98
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.8
+        },
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.2
+        }
+      ]
+    },
+    {
+      "id": "XRR06",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        -0.82,
+        -0.35,
+        0.98
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.8
+        },
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.2
+        }
+      ]
+    },
+    {
+      "id": "XRR07",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        -0.82,
+        -0.3,
+        0.98
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.8
+        },
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.2
+        }
+      ]
+    },
+    {
+      "id": "TNL01",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        -0.1,
+        0.14,
+        0.902
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.8
+        },
+        {
+          "material": "DC04",
+          "thickness_mm": 0.8
+        },
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.2
+        }
+      ]
+    },
+    {
+      "id": "TNL02",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        -0.05,
+        0.14,
+        0.902
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.8
+        },
+        {
+          "material": "DC04",
+          "thickness_mm": 0.8
+        },
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.2
+        }
+      ]
+    },
+    {
+      "id": "TNL03",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        0,
+        0.14,
+        0.902
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.8
+        },
+        {
+          "material": "DC04",
+          "thickness_mm": 0.8
+        },
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.2
+        }
+      ]
+    },
+    {
+      "id": "TNL04",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        0.05,
+        0.14,
+        0.902
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.8
+        },
+        {
+          "material": "DC04",
+          "thickness_mm": 0.8
+        },
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.2
+        }
+      ]
+    },
+    {
+      "id": "TNL05",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        0.1,
+        0.14,
+        0.902
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.8
+        },
+        {
+          "material": "DC04",
+          "thickness_mm": 0.8
+        },
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.2
+        }
+      ]
+    },
+    {
+      "id": "TNR01",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        -0.1,
+        -0.14,
+        0.902
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.8
+        },
+        {
+          "material": "DC04",
+          "thickness_mm": 0.8
+        },
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.2
+        }
+      ]
+    },
+    {
+      "id": "TNR02",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        -0.05,
+        -0.14,
+        0.902
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.8
+        },
+        {
+          "material": "DC04",
+          "thickness_mm": 0.8
+        },
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.2
+        }
+      ]
+    },
+    {
+      "id": "TNR03",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        0,
+        -0.14,
+        0.902
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.8
+        },
+        {
+          "material": "DC04",
+          "thickness_mm": 0.8
+        },
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.2
+        }
+      ]
+    },
+    {
+      "id": "TNR04",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        0.05,
+        -0.14,
+        0.902
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.8
+        },
+        {
+          "material": "DC04",
+          "thickness_mm": 0.8
+        },
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.2
+        }
+      ]
+    },
+    {
+      "id": "TNR05",
+      "n": [
+        0,
+        0,
+        1
+      ],
+      "p_m": [
+        0.1,
+        -0.14,
+        0.902
+      ],
+      "sheet_stack": [
+        {
+          "material": "DC04",
+          "thickness_mm": 0.8
+        },
+        {
+          "material": "DC04",
+          "thickness_mm": 0.8
+        },
+        {
+          "material": "HC340LA",
+          "thickness_mm": 1.2
+        }
+      ]
+    },
+    {
+      "id": "RLU01",
+      "n": [
+        0,
+        0,
+        -1
+      ],
+      "p_m": [
+        -1.3,
+        0.9,
+        0.84
+      ],
+      "sheet_stack": [
+        {
+          "material": "22MnB5",
+          "thickness_mm": 1.5
+        },
+        {
+          "material": "22MnB5",
+          "thickness_mm": 1.5
+        }
+      ],
+      "weld_schedule": {
+        "current_kA": 7.5,
+        "force_kN": 4.5,
+        "hold_cycles": 8,
+        "squeeze_cycles": 6,
+        "weld_cycles": 18
+      }
+    },
+    {
+      "id": "RLU02",
+      "n": [
+        0,
+        0,
+        -1
+      ],
+      "p_m": [
+        -1.25,
+        0.9,
+        0.84
+      ],
+      "sheet_stack": [
+        {
+          "material": "22MnB5",
+          "thickness_mm": 1.5
+        },
+        {
+          "material": "22MnB5",
+          "thickness_mm": 1.5
+        }
+      ],
+      "weld_schedule": {
+        "current_kA": 7.5,
+        "force_kN": 4.5,
+        "hold_cycles": 8,
+        "squeeze_cycles": 6,
+        "weld_cycles": 18
+      }
+    },
+    {
+      "id": "RLU03",
+      "n": [
+        0,
+        0,
+        -1
+      ],
+      "p_m": [
+        -1.2,
+        0.9,
+        0.84
+      ],
+      "sheet_stack": [
+        {
+          "material": "22MnB5",
+          "thickness_mm": 1.5
+        },
+        {
+          "material": "22MnB5",
+          "thickness_mm": 1.5
+        }
+      ],
+      "weld_schedule": {
+        "current_kA": 7.5,
+        "force_kN": 4.5,
+        "hold_cycles": 8,
+        "squeeze_cycles": 6,
+        "weld_cycles": 18
+      }
+    },
+    {
+      "id": "RLU04",
+      "n": [
+        0,
+        0,
+        -1
+      ],
+      "p_m": [
+        -1.15,
+        0.9,
+        0.84
+      ],
+      "sheet_stack": [
+        {
+          "material": "22MnB5",
+          "thickness_mm": 1.5
+        },
+        {
+          "material": "22MnB5",
+          "thickness_mm": 1.5
+        }
+      ],
+      "weld_schedule": {
+        "current_kA": 7.5,
+        "force_kN": 4.5,
+        "hold_cycles": 8,
+        "squeeze_cycles": 6,
+        "weld_cycles": 18
+      }
+    },
+    {
+      "id": "RRU01",
+      "n": [
+        0,
+        0,
+        -1
+      ],
+      "p_m": [
+        -1.3,
+        -0.9,
+        0.84
+      ],
+      "sheet_stack": [
+        {
+          "material": "22MnB5",
+          "thickness_mm": 1.5
+        },
+        {
+          "material": "22MnB5",
+          "thickness_mm": 1.5
+        }
+      ],
+      "weld_schedule": {
+        "current_kA": 7.5,
+        "force_kN": 4.5,
+        "hold_cycles": 8,
+        "squeeze_cycles": 6,
+        "weld_cycles": 18
+      }
+    },
+    {
+      "id": "RRU02",
+      "n": [
+        0,
+        0,
+        -1
+      ],
+      "p_m": [
+        -1.25,
+        -0.9,
+        0.84
+      ],
+      "sheet_stack": [
+        {
+          "material": "22MnB5",
+          "thickness_mm": 1.5
+        },
+        {
+          "material": "22MnB5",
+          "thickness_mm": 1.5
+        }
+      ],
+      "weld_schedule": {
+        "current_kA": 7.5,
+        "force_kN": 4.5,
+        "hold_cycles": 8,
+        "squeeze_cycles": 6,
+        "weld_cycles": 18
+      }
+    },
+    {
+      "id": "RRU03",
+      "n": [
+        0,
+        0,
+        -1
+      ],
+      "p_m": [
+        -1.2,
+        -0.9,
+        0.84
+      ],
+      "sheet_stack": [
+        {
+          "material": "22MnB5",
+          "thickness_mm": 1.5
+        },
+        {
+          "material": "22MnB5",
+          "thickness_mm": 1.5
+        }
+      ],
+      "weld_schedule": {
+        "current_kA": 7.5,
+        "force_kN": 4.5,
+        "hold_cycles": 8,
+        "squeeze_cycles": 6,
+        "weld_cycles": 18
+      }
+    },
+    {
+      "id": "RRU04",
+      "n": [
+        0,
+        0,
+        -1
+      ],
+      "p_m": [
+        -1.15,
+        -0.9,
+        0.84
+      ],
+      "sheet_stack": [
+        {
+          "material": "22MnB5",
+          "thickness_mm": 1.5
+        },
+        {
+          "material": "22MnB5",
+          "thickness_mm": 1.5
+        }
+      ],
+      "weld_schedule": {
+        "current_kA": 7.5,
+        "force_kN": 4.5,
+        "hold_cycles": 8,
+        "squeeze_cycles": 6,
+        "weld_cycles": 18
+      }
+    }
+  ]
+}
