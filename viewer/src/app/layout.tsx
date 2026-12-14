@@ -6,7 +6,7 @@ const plexSans = IBM_Plex_Sans({ subsets: ["latin"], weight: ["400", "500", "600
 const plexMono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-plex-mono", display: "swap" });
 
 export const metadata: Metadata = {
-  title: "CellPlan — station control",
+  title: "Santa's Factory",
   description: "Interactive 3D viewer for the CellPlan robotic weld-cell re-planning bundles.",
 };
 

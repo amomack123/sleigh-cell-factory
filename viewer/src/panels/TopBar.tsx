@@ -36,7 +36,7 @@ export function TopBar({
   return (
     <header className="flex flex-wrap items-stretch border-b border-rule bg-panel">
       <div className="flex items-center gap-3 px-4 py-2">
-        <span className="text-[13px] font-semibold tracking-[0.18em] text-ink">CELLPLAN</span>
+        <span className="text-[13px] font-semibold tracking-[0.18em] text-ink">SANTA&apos;S FACTORY</span>
         <span className="hidden h-3 w-px bg-rule sm:block" />
         <span className="label hidden sm:block">Station control</span>
       </div>
@@ -91,7 +91,7 @@ export function TopBar({
         </div>
         {model.mock && (
           <div className="flex items-center border-l border-amber bg-amber px-3 font-mono text-[11px] font-semibold tracking-wider text-bg">
-            MOCK DATA
+            🎅 ELVES ARE WORKING
           </div>
         )}
       </div>
