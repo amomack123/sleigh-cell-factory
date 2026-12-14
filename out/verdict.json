@@ -1,0 +1,145 @@
+{
+  "schema": "cellplan.verdict.v1",
+  "status": "NEEDS_REVIEW",
+  "reason": "still failing after 5 attempts",
+  "request_id": "ref_sedan_underbody_v1-49192153345",
+  "body_id": "ref_sedan_underbody_v1",
+  "cell_id": "ref_underbody_respot_4r",
+  "adapter": "real",
+  "mock": false,
+  "proposer": "droid",
+  "attempts_made": 5,
+  "max_attempts": 5,
+  "attempts": [
+    {
+      "attempt": 1,
+      "input_metrics": {
+        "makespan_s": 36.5721,
+        "available_s": 42,
+        "takt_s": 52,
+        "checks_passing": 30,
+        "checks_total": 33,
+        "actionable_failing": 3
+      },
+      "output_metrics": {
+        "makespan_s": 36.5721,
+        "available_s": 42,
+        "takt_s": 52,
+        "checks_passing": 31,
+        "checks_total": 34,
+        "actionable_failing": 3
+      },
+      "status": "STILL_FAILING"
+    },
+    {
+      "attempt": 2,
+      "input_metrics": {
+        "makespan_s": 36.5721,
+        "available_s": 42,
+        "takt_s": 52,
+        "checks_passing": 31,
+        "checks_total": 34,
+        "actionable_failing": 3
+      },
+      "output_metrics": {
+        "makespan_s": 36.5721,
+        "available_s": 42,
+        "takt_s": 52,
+        "checks_passing": 31,
+        "checks_total": 34,
+        "actionable_failing": 3
+      },
+      "status": "STILL_FAILING"
+    },
+    {
+      "attempt": 3,
+      "input_metrics": {
+        "makespan_s": 36.5721,
+        "available_s": 42,
+        "takt_s": 52,
+        "checks_passing": 31,
+        "checks_total": 34,
+        "actionable_failing": 3
+      },
+      "output_metrics": {
+        "makespan_s": 36.5721,
+        "available_s": 42,
+        "takt_s": 52,
+        "checks_passing": 31,
+        "checks_total": 34,
+        "actionable_failing": 3
+      },
+      "status": "STILL_FAILING"
+    },
+    {
+      "attempt": 4,
+      "input_metrics": {
+        "makespan_s": 36.5721,
+        "available_s": 42,
+        "takt_s": 52,
+        "checks_passing": 31,
+        "checks_total": 34,
+        "actionable_failing": 3
+      },
+      "output_metrics": {
+        "makespan_s": 36.5721,
+        "available_s": 42,
+        "takt_s": 52,
+        "checks_passing": 31,
+        "checks_total": 34,
+        "actionable_failing": 3
+      },
+      "status": "STILL_FAILING"
+    },
+    {
+      "attempt": 5,
+      "input_metrics": {
+        "makespan_s": 36.5721,
+        "available_s": 42,
+        "takt_s": 52,
+        "checks_passing": 31,
+        "checks_total": 34,
+        "actionable_failing": 3
+      },
+      "output_metrics": {
+        "makespan_s": 36.5721,
+        "available_s": 42,
+        "takt_s": 52,
+        "checks_passing": 31,
+        "checks_total": 34,
+        "actionable_failing": 3
+      },
+      "status": "STILL_FAILING"
+    }
+  ],
+  "numbers_source": "Every number here is copied from results.json/checks.json written by the adapter; none is model-generated.",
+  "metrics": {
+    "makespan_s": 36.5721,
+    "available_s": 42,
+    "takt_s": 52,
+    "checks_passing": 31,
+    "checks_total": 34,
+    "actionable_failing": 3
+  },
+  "questions": [
+    "[from droid exec (analyze-failure.md)] Tunnel spots TNL01-TNL05 and TNR01-TNR05 fail with gun vs tunnel collisions 66 mm short of the 20 mm clearance margin. Should these spots get a different gun geometry, a different approach orientation, or a separate station, or should the clearance margin be reviewed for the tunnel?",
+    "[from droid exec (analyze-failure.md)] Each tunnel spot's evidence names only the closest-miss robot. Can the solver confirm that every robot (R1-R4) collides on every tunnel spot, so we know no assignment can reach them?",
+    "[from droid exec (analyze-failure.md)] The R2 path clearance (gun vs rocker_L, forearm vs rocker_L) and R4 path clearance (forearm vs floor_pan, gun vs rocker_R) sections are marked as needing a sampling planner. Should the sampling planner run on those sections before any reassignment is considered?",
+    "[from droid exec (analyze-failure.md)] All 10 tunnel spots (TNL01-TNL05, TNR01-TNR05) fail with gun vs tunnel, 66 mm short of the 20 mm clearance margin. Does this hold for every robot, or only for the closest-missing robot named in each detail? If every robot fails, these spots need a different gun (for example a longer or offset C-gun), a different approach orientation, or a move to another station. Which of these is acceptable?",
+    "[from droid exec (analyze-failure.md)] Can the 20 mm gun-vs-tunnel clearance margin be reviewed for these spots, or is it a fixed requirement?",
+    "[from droid exec (analyze-failure.md)] The R2 and R4 path clearance checks flag sections against rocker_L, rocker_R and floor_pan (worst -180 mm). Should these sections go to a sampling planner, or should the via-points or approach for the affected moves be revised?",
+    "[from droid exec (analyze-failure.md)] The tunnel spots TNL01-TNL05 and TNR01-TNR05 cannot be reached by any robot because the gun collides with the tunnel. Should they get a different gun or approach (a change to geometry or tooling), be moved to another station, or have their weld positions reviewed by the process engineer?",
+    "[from droid exec (analyze-failure.md)] The R2 and R4 path clearance failures are marked as needing a sampling planner. Should the solver run a sampling planner on those sections, or add via points to the paths, before anyone tries spot reassignment?",
+    "[from droid exec (analyze-failure.md)] Can the solver report which spot-to-spot moves fall inside the flagged R2 and R4 path sections? If one spot is the cause, it could be moved to another robot or placed at a different point in the sequence.",
+    "[from droid exec (analyze-failure.md)] All ten tunnel spots (TNL01-TNL05, TNR01-TNR05) collide gun-vs-tunnel on every robot that came closest. Does the cell need a different gun (a C-gun with a different throat depth or arm shape), a dedicated tunnel robot or station, or an engineering review of the tunnel weld approach? These are geometry or tooling decisions outside reassignment.",
+    "[from droid exec (analyze-failure.md)] R2 (gun and forearm vs rocker_L) and R4 (forearm vs floor_pan, gun vs rocker_R) have path sections flagged as needing a sampling planner. Should the solver run a sampling-based path planner or add via-points for these moves before anyone considers changing the assignment?",
+    "[from droid exec (analyze-failure.md)] Could the solver report which spot-to-spot transitions the flagged R2 and R4 path sections belong to? With that, a targeted reassignment or change of sequence could be judged on evidence.",
+    "[from droid exec (analyze-failure.md)] The tunnel spots TNL01-TNL05 and TNR01-TNR05 are unreachable for every robot because of gun vs tunnel collision against the 20 mm clearance margin. Should these spots use a different gun (for example a C-gun with a longer or offset throat), get a dedicated pedestal or tunnel-specific robot, or move to another station?",
+    "[from droid exec (analyze-failure.md)] Can the tunnel spots' approach normals or gun orientation be reviewed by process engineering? The solver may not change approved weld geometry, but a human can decide whether a different gun approach is allowed.",
+    "[from droid exec (analyze-failure.md)] The flagged sections on R2 (gun vs rocker_L, forearm vs rocker_L) and R4 (forearm vs floor_pan, gun vs rocker_R) are marked as needing a sampling planner. Should a sampling-based path planner or added via-points be enabled for these transitions, rather than changing the spot allocation?",
+    "[from droid exec (analyze-failure.md)] Which spot-to-spot transitions on R2 and R4 match the flagged time windows? If the solver can report that mapping, a targeted reassignment could be evaluated in the next attempt.",
+    "Reachability: \"all spots reachable\" fails (value 10, limit 0). Can these spots be welded with a different gun, a relaxed approach tolerance, or a fixture change? Weld coordinates were not altered.",
+    "Collision: \"R2 path clearance (conservative advancement, min step 0.1 deg)\" fails (value 2, limit 0). Does this path need a sampling planner or a via-point change?",
+    "Collision: \"R4 path clearance (conservative advancement, min step 0.1 deg)\" fails (value 2, limit 0). Does this path need a sampling planner or a via-point change?"
+  ]
+}
