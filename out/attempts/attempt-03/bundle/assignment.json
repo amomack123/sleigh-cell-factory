@@ -1,0 +1,14 @@
+{
+  "assignments": [
+    {
+      "reason": "Continues R1's adjacent rocker run (RKL09-RKL13) and may remove R2's move from the rocker to RLU04, which is the suspected source of the gun-vs-rocker_L section in 'R2 path clearance'.",
+      "robot": "R1",
+      "spot": "RKL08"
+    },
+    {
+      "reason": "Continues R3's adjacent rocker run (RKR09-RKR13) and may remove R4's move from RRU04 to the rocker, which is the suspected source of the gun-vs-rocker_R section in 'R4 path clearance'; R3 has the lowest cycle_s.",
+      "robot": "R3",
+      "spot": "RKR08"
+    }
+  ]
+}
