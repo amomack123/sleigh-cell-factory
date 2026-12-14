@@ -7,3 +7,4 @@ handoff/
 .next
 /viewer/out/
 /viewer/public/data/
+.vercel
