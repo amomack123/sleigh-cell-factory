@@ -1,0 +1,196 @@
+# CellPlan: re-plan the weld cell when a body file changes.
+# Agents orchestrate, solvers decide: Droid Exec analyses and proposes; only cli/cellplan.ts produces numbers.
+# Setup (secrets, repo settings, Vercel): see SETUP.md.
+name: cellplan-plan
+
+on:
+  push:
+    branches: [main]
+    paths: ["bodies/**"]
+  workflow_dispatch:
+    inputs:
+      body:
+        description: "Body file to plan, e.g. bodies/ref_sedan_underbody_v1.json"
+        required: true
+      base_ref:
+        description: "Git ref holding the previous version of the body (for the change summary)"
+        required: false
+        default: "HEAD~1"
+      adapter:
+        description: "Solver adapter: real, or mock (labelled development fallback)"
+        required: false
+        default: "real"
+        type: choice
+        options: [real, mock]
+
+# Nothing by default; each job asks for the minimum it needs.
+permissions: {}
+
+jobs:
+  detect:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      bodies: ${{ steps.find.outputs.bodies }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: find
+        env:
+          EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+          INPUT_BODY: ${{ inputs.body }}
+        run: |
+          if [ "$EVENT" = "workflow_dispatch" ]; then
+            [ -f "$INPUT_BODY" ] || { echo "::error::body file '$INPUT_BODY' not found"; exit 1; }
+            list="$INPUT_BODY"
+          elif [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
+            list=$(git ls-files 'bodies/*.json' | grep -v '\.cell\.json$' || true)
+          else
+            list=$(git diff --name-only --diff-filter=AM "$BEFORE" "$GITHUB_SHA" -- 'bodies/*.json' | grep -v '\.cell\.json$' || true)
+          fi
+          json=$(printf '%s\n' $list | jq -R . | jq -cs 'map(select(length > 0))')
+          echo "bodies=$json" >> "$GITHUB_OUTPUT"
+          echo "bodies to plan: $json"
+
+  plan:
+    needs: detect
+    if: needs.detect.outputs.bodies != '[]'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write        # push the plan/* branch with out/
+      pull-requests: write   # open the draft PR
+    strategy:
+      fail-fast: false
+      matrix:
+        body: ${{ fromJSON(needs.detect.outputs.bodies) }}
+    concurrency:
+      group: plan-${{ matrix.body }}
+      cancel-in-progress: false
+    env:
+      FACTORY_API_KEY: ${{ secrets.FACTORY_API_KEY }}
+      BOARD_TOKEN: ${{ secrets.BOARD_TOKEN }}
+      CELLPLAN_BOARD_CHANNEL: ${{ vars.CELLPLAN_BOARD_CHANNEL }}
+      CELLPLAN_BOARD_NAME: ${{ vars.CELLPLAN_BOARD_NAME }}
+      CELLPLAN_DROID_MODEL: ${{ vars.CELLPLAN_DROID_MODEL }}
+      FACTORY_DROID_AUTO_UPDATE_ENABLED: "false"
+      BODY: ${{ matrix.body }}
+      ADAPTER: ${{ inputs.adapter || 'real' }}
+    steps:
+      - name: Require FACTORY_API_KEY
+        run: |
+          if [ -z "$FACTORY_API_KEY" ]; then
+            echo "::error title=Missing secret::FACTORY_API_KEY is not set. Add it under Settings > Secrets and variables > Actions (see SETUP.md). Droid Exec cannot run without it."
+            exit 1
+          fi
+
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install (solver, tsx, droid CLI from package-lock)
+        run: npm ci --no-audit --no-fund
+
+      - name: Install Vercel CLI for Board tracking
+        if: env.BOARD_TOKEN != ''
+        run: npm install -g vercel@68.10.0
+
+      - name: Resolve inputs
+        id: inputs
+        env:
+          EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+          BASE_REF: ${{ inputs.base_ref }}
+        run: |
+          id=$(basename "$BODY" .json)
+          cell="bodies/$id.cell.json"; [ -f "$cell" ] || cell="fixtures/reference_station/cell.json"
+          base_ref="$BASE_REF"; [ "$EVENT" = "push" ] && base_ref="$BEFORE"
+          mkdir -p .cellplan
+          if [ -n "$base_ref" ] && git show "$base_ref:$BODY" > .cellplan/base-body.json 2>/dev/null; then
+            echo "base=.cellplan/base-body.json" >> "$GITHUB_OUTPUT"
+          else
+            echo "base=" >> "$GITHUB_OUTPUT"
+          fi
+          echo "id=$id" >> "$GITHUB_OUTPUT"
+          echo "cell=$cell" >> "$GITHUB_OUTPUT"
+          echo "branch=plan/$id-${GITHUB_SHA::7}-$GITHUB_RUN_NUMBER" >> "$GITHUB_OUTPUT"
+
+      - name: Plan (diff -> solve -> Droid analysis -> validate -> rerun, max 5)
+        env:
+          CELL: ${{ steps.inputs.outputs.cell }}
+          BASE: ${{ steps.inputs.outputs.base }}
+          REQ: ${{ steps.inputs.outputs.id }}-${{ github.run_id }}
+        run: |
+          rm -rf out/attempts out/baseline out/board-log.jsonl
+          node pipeline/loop.mjs --body "$BODY" --cell "$CELL" --robots robots --out out \
+            --adapter "$ADAPTER" --proposer droid --max-attempts 5 --request-id "$REQ" \
+            ${BASE:+--base-body "$BASE"}
+
+      - name: Validate final bundle against the contract
+        run: node contract/validate.mjs out
+
+      - name: Build PR body
+        run: node pipeline/pr-body.mjs out --narrate --out .cellplan/pr-body.md
+
+      - name: Commit out/ to the planning branch and open a draft PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ steps.inputs.outputs.branch }}
+          ID: ${{ steps.inputs.outputs.id }}
+        run: |
+          status=$(jq -r .status out/verdict.json)
+          git config user.name "cellplan-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$BRANCH"
+          git add out
+          git commit -m "Plan $ID: $status [skip ci]" -m "Generated by pipeline/loop.mjs (adapter $ADAPTER) from $BODY."
+          git push origin "$BRANCH"
+          gh pr create --draft --base main --head "$BRANCH" \
+            --title "CellPlan: $ID - $status" --body-file .cellplan/pr-body.md
+
+  review:
+    needs: [detect, plan]
+    if: needs.detect.outputs.bodies != '[]'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read         # check out the plan/* branch
+      pull-requests: write   # post the review comment
+    strategy:
+      fail-fast: false
+      matrix:
+        body: ${{ fromJSON(needs.detect.outputs.bodies) }}
+    env:
+      FACTORY_API_KEY: ${{ secrets.FACTORY_API_KEY }}
+      CELLPLAN_DROID_MODEL: ${{ vars.CELLPLAN_DROID_MODEL }}
+      FACTORY_DROID_AUTO_UPDATE_ENABLED: "false"
+      GH_TOKEN: ${{ github.token }}
+      BODY: ${{ matrix.body }}
+    steps:
+      - name: Resolve planning branch
+        id: b
+        run: echo "branch=plan/$(basename "$BODY" .json)-${GITHUB_SHA::7}-$GITHUB_RUN_NUMBER" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.b.outputs.branch }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: cellplan verify + independent reviewer Droid (read-only)
+        env:
+          BRANCH: ${{ steps.b.outputs.branch }}
+        run: |
+          set +e
+          node pipeline/review-comment.mjs out --droid --out review.md
+          code=$?
+          set -e
+          gh pr comment "$BRANCH" --body-file review.md
+          echo "cellplan verify exit: $code (1 = failing checks present; the verdict and PR say why)"
