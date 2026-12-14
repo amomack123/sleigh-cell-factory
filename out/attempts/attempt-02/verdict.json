@@ -1,0 +1,20 @@
+{
+  "attempt": 2,
+  "input_metrics": {
+    "makespan_s": 36.5721,
+    "available_s": 42,
+    "takt_s": 52,
+    "checks_passing": 31,
+    "checks_total": 34,
+    "actionable_failing": 3
+  },
+  "output_metrics": {
+    "makespan_s": 36.5721,
+    "available_s": 42,
+    "takt_s": 52,
+    "checks_passing": 31,
+    "checks_total": 34,
+    "actionable_failing": 3
+  },
+  "status": "STILL_FAILING"
+}

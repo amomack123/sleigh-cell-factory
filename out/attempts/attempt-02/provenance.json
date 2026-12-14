@@ -1,0 +1,10 @@
+{
+  "schema": "cellplan.provenance.v1",
+  "adapter": "real",
+  "adapter_version": "1.0.0",
+  "mock": false,
+  "solver_invocation": "tsx cli/cellplan.ts run --body bodies/ref_sedan_underbody_v1.json --cell fixtures/reference_station/cell.json --robots robots --out out/attempts/attempt-02/bundle --assignment out/attempts/attempt-02/proposal.json",
+  "solver_exit_code": 1,
+  "git_sha": "fa62d33d69c7a2fc0ec289799c8e985375a2bfa9",
+  "generated_at": "2026-12-14T01:32:19.352Z"
+}

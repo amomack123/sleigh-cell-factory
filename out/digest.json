@@ -1,0 +1,373 @@
+{
+  "schema": "cellplan.digest.v1",
+  "source_dir": "out",
+  "mock": false,
+  "body_id": "ref_sedan_underbody_v1",
+  "cell_id": "ref_underbody_respot_4r",
+  "takt_s": 52,
+  "transfer_s": 10,
+  "available_s": 42,
+  "makespan_s": 36.5721,
+  "lower_bound_s": 31.6053,
+  "infeasible": false,
+  "checks_total": 33,
+  "checks_passing": 30,
+  "checks_failing": 3,
+  "actionable_failing": 3,
+  "failing_by_bucket": {
+    "takt": [],
+    "reachability": [
+      {
+        "stage": "allocation",
+        "name": "all spots reachable",
+        "value": 10,
+        "limit": 0,
+        "evidence": [
+          {
+            "closest_miss_mm": 66.0577,
+            "detail": "R4: gun vs tunnel: 66 mm short of the 20 mm clearance margin",
+            "reason": "collision",
+            "spot": "TNL01"
+          },
+          {
+            "closest_miss_mm": 66.0577,
+            "detail": "R1: gun vs tunnel: 66 mm short of the 20 mm clearance margin",
+            "reason": "collision",
+            "spot": "TNL02"
+          },
+          {
+            "closest_miss_mm": 66.0577,
+            "detail": "R1: gun vs tunnel: 66 mm short of the 20 mm clearance margin",
+            "reason": "collision",
+            "spot": "TNL03"
+          },
+          {
+            "closest_miss_mm": 66.0577,
+            "detail": "R1: gun vs tunnel: 66 mm short of the 20 mm clearance margin",
+            "reason": "collision",
+            "spot": "TNL04"
+          },
+          {
+            "closest_miss_mm": 66.0577,
+            "detail": "R2: gun vs tunnel: 66 mm short of the 20 mm clearance margin",
+            "reason": "collision",
+            "spot": "TNL05"
+          },
+          {
+            "closest_miss_mm": 66.0577,
+            "detail": "R3: gun vs tunnel: 66 mm short of the 20 mm clearance margin",
+            "reason": "collision",
+            "spot": "TNR01"
+          },
+          {
+            "closest_miss_mm": 66.0577,
+            "detail": "R4: gun vs tunnel: 66 mm short of the 20 mm clearance margin",
+            "reason": "collision",
+            "spot": "TNR02"
+          },
+          {
+            "closest_miss_mm": 66.0577,
+            "detail": "R3: gun vs tunnel: 66 mm short of the 20 mm clearance margin",
+            "reason": "collision",
+            "spot": "TNR03"
+          },
+          {
+            "closest_miss_mm": 66.0577,
+            "detail": "R4: gun vs tunnel: 66 mm short of the 20 mm clearance margin",
+            "reason": "collision",
+            "spot": "TNR04"
+          },
+          {
+            "closest_miss_mm": 66.0577,
+            "detail": "R4: gun vs tunnel: 66 mm short of the 20 mm clearance margin",
+            "reason": "collision",
+            "spot": "TNR05"
+          }
+        ]
+      }
+    ],
+    "collision": [
+      {
+        "stage": "clearance",
+        "name": "R2 path clearance (conservative advancement, min step 0.1 deg)",
+        "value": 2,
+        "limit": 0,
+        "evidence": {
+          "flagged_steps": 174,
+          "min_clearance_mm": -180,
+          "sections": [
+            {
+              "hit": "gun vs rocker_L",
+              "t0_s": 16.2379,
+              "t1_s": 16.6579,
+              "worst_mm": -150
+            },
+            {
+              "hit": "forearm vs rocker_L",
+              "t0_s": 21.9122,
+              "t1_s": 22.344,
+              "worst_mm": -180
+            }
+          ],
+          "unit": "path sections needing a sampling planner"
+        }
+      },
+      {
+        "stage": "clearance",
+        "name": "R4 path clearance (conservative advancement, min step 0.1 deg)",
+        "value": 2,
+        "limit": 0,
+        "evidence": {
+          "flagged_steps": 174,
+          "min_clearance_mm": -180,
+          "sections": [
+            {
+              "hit": "forearm vs floor_pan",
+              "t0_s": 14.2281,
+              "t1_s": 14.6599,
+              "worst_mm": -180
+            },
+            {
+              "hit": "gun vs rocker_R",
+              "t0_s": 19.9142,
+              "t1_s": 20.3341,
+              "worst_mm": -150
+            }
+          ],
+          "unit": "path sections needing a sampling planner"
+        }
+      }
+    ],
+    "other": []
+  },
+  "robots": [
+    {
+      "robot": "R1",
+      "spot_count": 31,
+      "spots": [
+        "FRL11",
+        "FRL10",
+        "FRL09",
+        "FRL08",
+        "FRL07",
+        "FRL06",
+        "FRL05",
+        "FRL04",
+        "FRL03",
+        "FRL02",
+        "FRL01",
+        "RKL21",
+        "RKL20",
+        "RKL19",
+        "RKL18",
+        "RKL17",
+        "RKL16",
+        "RKL15",
+        "RKL14",
+        "XFL07",
+        "XFL06",
+        "XFL05",
+        "XFL04",
+        "XFL03",
+        "XFL02",
+        "XFL01",
+        "RKL09",
+        "RKL10",
+        "RKL11",
+        "RKL12",
+        "RKL13"
+      ],
+      "cycle_s": 36.4073,
+      "travel_s": 11.0863,
+      "weld_s": 24.721,
+      "wait_s": 0.6
+    },
+    {
+      "robot": "R2",
+      "spot_count": 32,
+      "spots": [
+        "XRL07",
+        "XRL06",
+        "XRL05",
+        "XRL04",
+        "XRL03",
+        "XRL02",
+        "XRL01",
+        "RKL01",
+        "RKL02",
+        "RKL03",
+        "RKL04",
+        "RKL05",
+        "RKL06",
+        "RKL07",
+        "RKL08",
+        "RLU04",
+        "RLU03",
+        "RLU02",
+        "RLU01",
+        "RRL11",
+        "RRL12",
+        "RRL13",
+        "RRL09",
+        "RRL08",
+        "RRL07",
+        "RRL06",
+        "RRL01",
+        "RRL02",
+        "RRL03",
+        "RRL04",
+        "RRL05",
+        "RRL10"
+      ],
+      "cycle_s": 36.5721,
+      "travel_s": 12.4058,
+      "weld_s": 24.1663,
+      "wait_s": 0
+    },
+    {
+      "robot": "R3",
+      "spot_count": 31,
+      "spots": [
+        "RKR13",
+        "RKR12",
+        "RKR11",
+        "RKR10",
+        "RKR09",
+        "XFR07",
+        "XFR06",
+        "XFR05",
+        "XFR04",
+        "XFR03",
+        "XFR02",
+        "XFR01",
+        "RKR14",
+        "RKR15",
+        "RKR16",
+        "RKR17",
+        "RKR18",
+        "RKR19",
+        "RKR20",
+        "RKR21",
+        "FRR01",
+        "FRR02",
+        "FRR03",
+        "FRR04",
+        "FRR05",
+        "FRR06",
+        "FRR07",
+        "FRR08",
+        "FRR09",
+        "FRR10",
+        "FRR11"
+      ],
+      "cycle_s": 35.8073,
+      "travel_s": 11.0863,
+      "weld_s": 24.721,
+      "wait_s": 0
+    },
+    {
+      "robot": "R4",
+      "spot_count": 32,
+      "spots": [
+        "RRR10",
+        "RRR05",
+        "RRR04",
+        "RRR03",
+        "RRR02",
+        "RRR01",
+        "RRR06",
+        "RRR07",
+        "RRR08",
+        "RRR09",
+        "RRR13",
+        "RRR12",
+        "RRR11",
+        "RRU01",
+        "RRU02",
+        "RRU03",
+        "RRU04",
+        "RKR08",
+        "RKR07",
+        "RKR06",
+        "RKR05",
+        "RKR04",
+        "RKR03",
+        "RKR02",
+        "RKR01",
+        "XRR07",
+        "XRR06",
+        "XRR05",
+        "XRR04",
+        "XRR03",
+        "XRR02",
+        "XRR01"
+      ],
+      "cycle_s": 36.5721,
+      "travel_s": 12.4058,
+      "weld_s": 24.1663,
+      "wait_s": 0
+    }
+  ],
+  "unreachable": [
+    {
+      "closest_miss_mm": 66.0577,
+      "detail": "R4: gun vs tunnel: 66 mm short of the 20 mm clearance margin",
+      "reason": "collision",
+      "spot": "TNL01"
+    },
+    {
+      "closest_miss_mm": 66.0577,
+      "detail": "R1: gun vs tunnel: 66 mm short of the 20 mm clearance margin",
+      "reason": "collision",
+      "spot": "TNL02"
+    },
+    {
+      "closest_miss_mm": 66.0577,
+      "detail": "R1: gun vs tunnel: 66 mm short of the 20 mm clearance margin",
+      "reason": "collision",
+      "spot": "TNL03"
+    },
+    {
+      "closest_miss_mm": 66.0577,
+      "detail": "R1: gun vs tunnel: 66 mm short of the 20 mm clearance margin",
+      "reason": "collision",
+      "spot": "TNL04"
+    },
+    {
+      "closest_miss_mm": 66.0577,
+      "detail": "R2: gun vs tunnel: 66 mm short of the 20 mm clearance margin",
+      "reason": "collision",
+      "spot": "TNL05"
+    },
+    {
+      "closest_miss_mm": 66.0577,
+      "detail": "R3: gun vs tunnel: 66 mm short of the 20 mm clearance margin",
+      "reason": "collision",
+      "spot": "TNR01"
+    },
+    {
+      "closest_miss_mm": 66.0577,
+      "detail": "R4: gun vs tunnel: 66 mm short of the 20 mm clearance margin",
+      "reason": "collision",
+      "spot": "TNR02"
+    },
+    {
+      "closest_miss_mm": 66.0577,
+      "detail": "R3: gun vs tunnel: 66 mm short of the 20 mm clearance margin",
+      "reason": "collision",
+      "spot": "TNR03"
+    },
+    {
+      "closest_miss_mm": 66.0577,
+      "detail": "R4: gun vs tunnel: 66 mm short of the 20 mm clearance margin",
+      "reason": "collision",
+      "spot": "TNR04"
+    },
+    {
+      "closest_miss_mm": 66.0577,
+      "detail": "R4: gun vs tunnel: 66 mm short of the 20 mm clearance margin",
+      "reason": "collision",
+      "spot": "TNR05"
+    }
+  ]
+}
