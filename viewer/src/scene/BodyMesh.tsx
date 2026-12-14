@@ -9,8 +9,9 @@ import * as THREE from "three";
 import type { Box } from "@/contract/types";
 import { HMI } from "@/panels/theme";
 
-const BODY_RED = HMI.body; // primer grey (name kept from the original palette)
-const GOLD = HMI.steel;    // brushed steel trim
+const BODY_RED = "#b3121f"; // sleigh red
+const GOLD = "#d4a537";     // gold trim
+void HMI;
 
 function RedBox({ box }: { box: Box }) {
   const { size, center } = useMemo(() => {
@@ -31,10 +32,10 @@ function RedBox({ box }: { box: Box }) {
     <group position={center}>
       <mesh>
         <boxGeometry args={size} />
-        <meshStandardMaterial color={BODY_RED} metalness={0.15} roughness={0.75} transparent opacity={0.92} />
+        <meshStandardMaterial color={BODY_RED} metalness={0.3} roughness={0.45} />
       </mesh>
       <lineSegments geometry={edges}>
-        <lineBasicMaterial color={HMI.bodyEdge} transparent opacity={0.5} />
+        <lineBasicMaterial color={GOLD} transparent opacity={0.9} />
       </lineSegments>
     </group>
   );

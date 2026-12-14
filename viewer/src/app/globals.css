@@ -7,16 +7,18 @@
   --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, "SF Mono", Menlo, monospace;
 
-  --color-bg: #0c0e10;
-  --color-panel: #121519;
-  --color-panel-2: #171b20;
-  --color-well: #0e1013;
-  --color-rule: #262b31;
-  --color-rule-2: #1c2025;
-  --color-ink: #dfe3e7;
-  --color-ink-2: #a2aab3;
-  --color-ink-3: #6c757f;
-  --color-amber: #f0a500;
+  --color-bg: #0b1410;
+  --color-panel: #0f1c16;
+  --color-panel-2: #14261d;
+  --color-well: #0a120e;
+  --color-rule: #23392d;
+  --color-rule-2: #1a2b22;
+  --color-ink: #f4efe4;
+  --color-ink-2: #c9c1ae;
+  --color-ink-3: #8a8a78;
+  --color-amber: #d4a537;
+  --color-berry: #c8102e;
+  --color-pine: #2f7d4f;
   --color-amber-dim: #6b4a06;
   --color-fail: #e5484d;
   --color-fail-dim: #3a1517;
@@ -26,7 +28,7 @@
 
 html,
 body {
-  background: var(--color-bg);
+  background: radial-gradient(1200px 600px at 20% -10%, #17301f 0%, transparent 60%), var(--color-bg);
   color: var(--color-ink);
 }
 
