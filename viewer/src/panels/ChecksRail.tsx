@@ -5,6 +5,7 @@
 import { useState } from "react";
 import type { CheckRecord } from "@/contract/types";
 import type { SimulationModel } from "@/data/adapt";
+import { DroidPR } from "./DroidPR";
 
 const STAGE_ORDER = ["inputs", "ik", "clearance", "allocation", "zones", "timing", "takt"];
 
@@ -58,6 +59,7 @@ export function ChecksRail({ model }: { model: SimulationModel }) {
 
   return (
     <aside className="flex max-h-[70svh] shrink-0 flex-col border-t border-rule bg-panel lg:max-h-none lg:w-[360px] lg:border-l lg:border-t-0">
+      <DroidPR />
       <div className="flex border-b border-rule">
         {(
           [
