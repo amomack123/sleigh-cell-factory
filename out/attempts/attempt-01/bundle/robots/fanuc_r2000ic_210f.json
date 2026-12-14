@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "model_id": "fanuc_r2000ic_210f",
+  "name": "FANUC R-2000iC/210F",
+  "payload_kg": 210,
+  "reach_m": 2.655,
+  "mass_kg": 1090,
+  "kinematics": {
+    "type": "opw",
+    "a1_m": 0.312,
+    "a2_m": -0.225,
+    "b_m": 0.0,
+    "c1_m": 0.67,
+    "c2_m": 1.075,
+    "c3_m": 1.28,
+    "c4_m": 0.215,
+    "offsets_rad": [
+      0,
+      0,
+      -1.5707963267948966,
+      0,
+      0,
+      3.141592653589793
+    ],
+    "sign_corrections": [
+      1,
+      1,
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    "source": "ros-industrial/fanuc melodic-devel fanuc_r2000ic_support/config/opw_parameters_r2000ic165f.yaml; the support package states /210F shares kinematic structure and OPW parameters with /165F"
+  },
+  "joints": [
+    {
+      "name": "J1",
+      "min_rad": -3.2288591161895095,
+      "max_rad": 3.2288591161895095,
+      "vmax_rad_s": 2.0943951023931953,
+      "source": {
+        "limits": "fanuc_r2000ic_support/urdf/r2000ic210f_macro.xacro joint_1: -185..185 deg",
+        "vmax": "FANUC R-2000iC datasheet: 120 deg/s (URDF agrees)"
+      }
+    },
+    {
+      "name": "J2",
+      "min_rad": -1.0471975511965976,
+      "max_rad": 1.3264502315156903,
+      "vmax_rad_s": 1.8325957145940461,
+      "source": {
+        "limits": "r2000ic210f_macro.xacro joint_2: -60..76 deg (datasheet total 136 deg)",
+        "vmax": "datasheet: 105 deg/s"
+      }
+    },
+    {
+      "name": "J3",
+      "min_rad": -2.303834612632515,
+      "max_rad": 3.141592653589793,
+      "vmax_rad_s": 1.9198621771937625,
+      "source": {
+        "limits": "r2000ic210f_macro.xacro joint_3: -132..180 deg (datasheet total 312 deg)",
+        "vmax": "datasheet: 110 deg/s"
+      }
+    },
+    {
+      "name": "J4",
+      "min_rad": -6.283185307179586,
+      "max_rad": 6.283185307179586,
+      "vmax_rad_s": 2.443460952792061,
+      "source": {
+        "limits": "r2000ic210f_macro.xacro joint_4: -360..360 deg (datasheet total 720 deg)",
+        "vmax": "datasheet: 140 deg/s"
+      }
+    },
+    {
+      "name": "J5",
+      "min_rad": -2.1816615649929116,
+      "max_rad": 2.1816615649929116,
+      "vmax_rad_s": 2.443460952792061,
+      "source": {
+        "limits": "r2000ic210f_macro.xacro joint_5: -125..125 deg (datasheet total 250 deg)",
+        "vmax": "datasheet: 140 deg/s"
+      }
+    },
+    {
+      "name": "J6",
+      "min_rad": -6.283185307179586,
+      "max_rad": 6.283185307179586,
+      "vmax_rad_s": 3.839724354387525,
+      "source": {
+        "limits": "r2000ic210f_macro.xacro joint_6: -360..360 deg (datasheet total 720 deg)",
+        "vmax": "datasheet: 220 deg/s"
+      }
+    }
+  ],
+  "link_radii_m": {
+    "base": 0.45,
+    "upper_arm": 0.22,
+    "forearm": 0.18,
+    "wrist": 0.15,
+    "source": "ASSUMPTION: collision-capsule radii estimated from the datasheet outline drawing; conservative, not vendor data"
+  },
+  "timing": {
+    "t_acc_s": 0.3,
+    "settle_s": 0.2953,
+    "calibration": "r2000ic-50mm-0.412s v1",
+    "source": {
+      "t_acc_s": "ASSUMPTION: time to full speed, same for all joints (a_max_j = vmax_j / t_acc). FANUC does not publish acceleration limits.",
+      "settle_s": "CALIBRATED: per-stop overhead so that 10 spots at 50 mm pitch (robot at origin, seam x=1.8 m z=0.8 m along +y, welded from above, default gun) average 0.412 s per move, FANUC's published R-2000iC figure. Motion alone is ~0.117 s at t_acc 0.3 s.",
+      "why_two_parameters": "A trapezoid alone cannot match 0.412 s for a ~1 deg move without t_acc ~3.5 s, which would make a 90 deg J1 move take ~3.4 s. The benchmark is dominated by per-stop overhead, not acceleration."
+    }
+  }
+}
