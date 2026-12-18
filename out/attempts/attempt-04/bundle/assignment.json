@@ -1,0 +1,9 @@
+{
+  "assignments": [
+    {
+      "reason": "R4 already owns RKR09 and RKR07 on both sides of RKR08; moving it ends the R3/R4 alternation in the right rocker zone that likely causes R3's wait_s",
+      "robot": "R4",
+      "spot": "RKR08"
+    }
+  ]
+}
